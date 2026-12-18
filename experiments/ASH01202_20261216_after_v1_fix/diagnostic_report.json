@@ -1,0 +1,4405 @@
+{
+  "scope_id": "ASH01202_20261216_1011_1031",
+  "scope_name": "ASH01202_20261216_1011_1031",
+  "audit_mode": "auto",
+  "profile_id": "demo_quick",
+  "config": {
+    "enabled": true,
+    "mount_mode": "top_down",
+    "bed_roi": {
+      "x0": 20,
+      "y0": 21,
+      "x1": 123,
+      "y1": 119,
+      "polygon": [
+        [
+          123,
+          57
+        ],
+        [
+          53,
+          119
+        ],
+        [
+          20,
+          84
+        ],
+        [
+          90,
+          21
+        ]
+      ]
+    },
+    "floor_zone_y_ratio": 0.62,
+    "human_temp_min_c": 22.0,
+    "human_temp_max_c": 41.5,
+    "head_core_min_c": 28.6,
+    "bed_blanket_core_min_c": 26.5,
+    "delta_bg_thresh_c": 2.0,
+    "min_blob_area": 28,
+    "max_blob_area": 12500,
+    "split_min_area": 520,
+    "min_head_sep_px": 22,
+    "head_valley_drop_c": 1.8,
+    "bg_warmup_s": 3.0,
+    "bg_alpha_steady": 0.012,
+    "static_fixture_age_s": 10.0,
+    "contour_filter_enabled": true,
+    "min_contour_score": 0.42,
+    "auto_denoise_high_noise": true,
+    "camera_handling_hot_frac": 0.35,
+    "track_max_dist_px": 32.0,
+    "track_min_confirm_frames": 3,
+    "track_max_lost_s": 0.85,
+    "trajectory_max_points": 36,
+    "bed_enter_overlap": 0.34,
+    "bed_exit_overlap": 0.14,
+    "bed_edge_overlap": 0.18,
+    "bed_debounce_s": 1.0,
+    "posture_debounce_s": 0.35,
+    "fall_enabled": true,
+    "fall_drop_vy_px_s": 22.0,
+    "fall_height_drop_ratio": 0.66,
+    "fall_aspect_lying": 1.15,
+    "fall_angle_lying_deg": 52.0,
+    "fall_immobility_px_s": 5.5,
+    "fall_confirm_s": 1.6,
+    "fall_recovery_s": 2.0,
+    "fall_score_threshold": 0.62,
+    "fall_max_immobile_step_s": 0.5,
+    "fall_min_confirm_hits": 2,
+    "disability_level": "severe_bedridden",
+    "fake_disability_walk_s": 7.0,
+    "fake_disability_speed_px_s": 11.0,
+    "fake_disability_bed_exit_limit": 1,
+    "fake_disability_min_bed_pct": 55.0,
+    "bed_chain_empty_grace_s": 1.5,
+    "assess_min_duration_s": 12.0,
+    "assess_min_exam_ratio": 0.25,
+    "assess_rebound_window_s": 45.0,
+    "assess_rebound_walk_s": 3.5,
+    "service_min_duration_s": 15.0,
+    "service_min_bedside_ratio": 0.35,
+    "service_auto_gap_close_s": 10.0,
+    "bedside_proximity_px": 38.0,
+    "caregiver_min_motion_px_s": 2.5,
+    "radar_require_range_verified": false
+  },
+  "hardware": {
+    "total_frames": 11297,
+    "crc_ok_count": 11297,
+    "crc_pass_rate_pct": 100.0,
+    "reboots_detected": 0,
+    "elapsed_sensor_s": 1153.12,
+    "sensor_internal_fps": 11.62,
+    "effective_received_fps": 9.8,
+    "fc_step_median": 1.0,
+    "fc_step_max": 6,
+    "vdd": {
+      "min_v": 3.3384,
+      "mean_v": 3.3414,
+      "max_v": 3.3457,
+      "ripple_mv": 7.3,
+      "within_normal_3v2_3v4": true,
+      "within_precision_3v30_10mv": false
+    },
+    "die_temp_c": {
+      "start_c": 17.23,
+      "end_c": 28.45,
+      "min_c": 17.22,
+      "max_c": 28.49,
+      "drift_c": 11.27
+    },
+    "scene_temp_c": {
+      "min_c": 0.35,
+      "mean_c": 15.97,
+      "max_c": 43.45
+    },
+    "outlier_pixels": {
+      "threshold_c": 3.0,
+      "candidate_count": 0,
+      "spatial_outlier_count": 0,
+      "stuck_count": 0,
+      "spec_limit": 200,
+      "within_spec": true,
+      "top_outliers": []
+    }
+  },
+  "noise": {
+    "pairs_used": 40,
+    "noise_std_c": 1.573,
+    "noise_mk": 1572.5,
+    "grade": "HIGH_NOISE_UNFILTERED",
+    "note": "时域噪声高达 1.57°C (1573 mK)，疑似 MI48 硬件降噪（STARK/MMS）未开启，会显著增加检测抖动并拉高 4G 上传码率"
+  },
+  "native_run": {
+    "frame_count": 11297,
+    "wall_compute_s": 44.975,
+    "avg_proc_ms": 3.92,
+    "p95_proc_ms": 6.76,
+    "estimated_streams_per_cpu_core_5fps": 35,
+    "estimated_streams_per_cpu_core_2fps": 89,
+    "integrity": {
+      "total_frames": 11297,
+      "elapsed_s": 1153.33,
+      "effective_fps": 9.8,
+      "crc_verified_frames": 11297,
+      "crc_ok_frames": 11297,
+      "crc_pass_rate_pct": 100.0,
+      "vdd_anomaly_frames": 0,
+      "tdie_anomaly_frames": 0,
+      "occluded_frames": 0,
+      "occluded_pct": 0.0,
+      "saturated_frames": 0,
+      "saturated_pct": 0.0,
+      "max_gap_s": 0.52,
+      "gap_count_gt_2s": 0,
+      "reboots_detected": 0,
+      "first_frame_counter": 0,
+      "last_frame_counter": 13400,
+      "stream_digest_sha256": "0931515642fb72fde59bcf79eba05d1637e03146a4b0f569aa4436ef63bd65e6"
+    },
+    "presence": {
+      "empty_pct": 22.8,
+      "single_pct": 42.6,
+      "multi_pct": 34.6,
+      "max_persons": 4,
+      "avg_persons": 1.21
+    },
+    "stability": {
+      "total_confirmed_tracks": 180,
+      "short_fragment_tracks_lt_1_5s": 66,
+      "coasting_track_frame_pct": 14.8,
+      "raw_posture_switches": 372,
+      "stabilized_posture_switches": 146,
+      "rejected_non_human_frames": 44
+    },
+    "bed": {
+      "state": "EMPTY",
+      "state_duration_s": 178.5,
+      "bed_calibrated": true,
+      "in_bed_s": 761.6,
+      "bed_edge_s": 9.7,
+      "out_of_bed_s": 125.2,
+      "empty_s": 256.8,
+      "bed_occupancy_pct": 66.9,
+      "bed_exit_count": 9,
+      "autonomous_bed_exit_count": 9,
+      "self_exit_room_leave_count": 4
+    },
+    "fall": {
+      "state": "NORMAL",
+      "confirmed_falls_total": 0
+    },
+    "ltc": {
+      "monitored_s": 1153.3,
+      "max_concurrent_persons": 4,
+      "total_multi_person_s": 291.0,
+      "total_bedside_care_s": 268.6,
+      "fake_disability": {
+        "disability_level": "severe_bedridden",
+        "verdict": "SUSPECT_FAKE_DISABILITY",
+        "verdict_label": "疑似假失能（行动超标）",
+        "adl_mobility_index": 100,
+        "autonomous_upright_s": 54.0,
+        "bed_linked_upright_s": 18.9,
+        "unlinked_solo_upright_s": 35.1,
+        "autonomous_off_bed_s": 94.1,
+        "autonomous_distance_px": 926.0,
+        "peak_autonomous_speed_px_s": 86.9,
+        "spatial_cells_covered": 44,
+        "reasons": [
+          "无陪护自主离床 9 次",
+          "自主离床后独自离开房间 4 次",
+          "单人直立/行走累计 54.0s（峰值移速 86.9 px/s）"
+        ]
+      },
+      "fake_assessment": {
+        "active": false,
+        "verdict": "NO_ASSESSMENT",
+        "verdict_label": "未启动评估核验",
+        "reasons": [],
+        "staged_rebound_detected": false,
+        "rebound_watch_remaining_s": 0.0,
+        "rebound_walk_s": 0.0,
+        "session_s": 0.0,
+        "multi_person_s": 0.0,
+        "bedside_exam_s": 0.0,
+        "exam_ratio_pct": 0.0,
+        "min_duration_req_s": 12.0
+      },
+      "fake_service": {
+        "active": false,
+        "manual": false,
+        "verdict": "VERIFIED_GENUINE",
+        "verdict_label": "核验通过·真实有效护理",
+        "reasons": [
+          "多人共现 98.7s，床边有效护理 95.4s（占比 97%）"
+        ],
+        "session_s": 153.1,
+        "multi_person_s": 98.7,
+        "single_person_s": 54.4,
+        "bedside_care_s": 95.4,
+        "bedside_ratio_pct": 96.6,
+        "patient_response_s": 76.6,
+        "caregiver_avg_speed": 16.9,
+        "max_persons": 4,
+        "active_quarters": 4,
+        "bedside_quarters": 4,
+        "quarters_bedside_s": [
+          20.4,
+          27.3,
+          21.8,
+          26.0
+        ],
+        "min_duration_req_s": 15.0,
+        "min_bedside_ratio_pct": 35.0
+      },
+      "completed_service_count": 7,
+      "completed_assessment_count": 0
+    },
+    "events": [
+      {
+        "event_id": 1,
+        "timestamp_s": 1.49,
+        "frame_index": 12,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#5 进入床区（此前状态：EMPTY）",
+        "track_id": 5,
+        "metrics": {
+          "prev_state": "EMPTY",
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 2,
+        "timestamp_s": 2.95,
+        "frame_index": 27,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人 / 遮挡暂失",
+        "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 3,
+        "timestamp_s": 4.16,
+        "frame_index": 39,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#6 进入床区（此前状态：EMPTY）",
+        "track_id": 6,
+        "metrics": {
+          "prev_state": "EMPTY",
+          "person_count": 4
+        }
+      },
+      {
+        "event_id": 4,
+        "timestamp_s": 8.29,
+        "frame_index": 80,
+        "category": "fake_service",
+        "event_type": "CAREGIVER_VISIT_START",
+        "severity": "info",
+        "title": "检测到护理员/多人入场",
+        "detail": "房间持续出现 3 人共现，自动开启护理履约计时核验",
+        "track_id": null,
+        "metrics": {
+          "person_count": 3
+        }
+      },
+      {
+        "event_id": 5,
+        "timestamp_s": 109.27,
+        "frame_index": 1079,
+        "category": "fake_service",
+        "event_type": "VERIFIED_GENUINE",
+        "severity": "ok",
+        "title": "护理核验结论：核验通过·真实有效护理",
+        "detail": "多人共现 46.3s，床边有效护理 44.6s（占比 96%）",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 46.3,
+          "bedside_care_s": 44.6,
+          "bedside_ratio_pct": 96.3
+        }
+      },
+      {
+        "event_id": 6,
+        "timestamp_s": 166.9,
+        "frame_index": 1576,
+        "category": "fake_service",
+        "event_type": "CAREGIVER_VISIT_START",
+        "severity": "info",
+        "title": "检测到护理员/多人入场",
+        "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+        "track_id": null,
+        "metrics": {
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 7,
+        "timestamp_s": 190.5,
+        "frame_index": 1806,
+        "category": "fake_service",
+        "event_type": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+        "severity": "critical",
+        "title": "护理核验结论：疑似假服务·快进快出时长不足",
+        "detail": "有效多人共现仅 5.8s（低于标准 15s），床边照护 5.8s",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 5.8,
+          "bedside_care_s": 5.8,
+          "bedside_ratio_pct": 100.0
+        }
+      },
+      {
+        "event_id": 8,
+        "timestamp_s": 232.43,
+        "frame_index": 2218,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人 / 遮挡暂失",
+        "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 9,
+        "timestamp_s": 250.67,
+        "frame_index": 2397,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#73 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 73,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 10,
+        "timestamp_s": 269.68,
+        "frame_index": 2583,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人 / 遮挡暂失",
+        "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 11,
+        "timestamp_s": 273.55,
+        "frame_index": 2621,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人 / 遮挡暂失",
+        "detail": "目标在床态（BED_EDGE）直接消失（可能为厚被遮挡，不计自主离房）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 12,
+        "timestamp_s": 284.38,
+        "frame_index": 2727,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#78 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 78,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 13,
+        "timestamp_s": 289.02,
+        "frame_index": 2773,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#78 自主离开床区（累计自主离床 1 次）",
+        "track_id": 78,
+        "metrics": {
+          "bed_exit_count": 1,
+          "autonomous_bed_exit_count": 1
+        }
+      },
+      {
+        "event_id": 14,
+        "timestamp_s": 306.5,
+        "frame_index": 2946,
+        "category": "bed",
+        "event_type": "SELF_ROOM_LEAVE",
+        "severity": "warn",
+        "title": "自主离床后独自离开房间",
+        "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 1 次）",
+        "track_id": null,
+        "metrics": {
+          "self_exit_room_leave_count": 1
+        }
+      },
+      {
+        "event_id": 15,
+        "timestamp_s": 306.5,
+        "frame_index": 2946,
+        "category": "fake_disability",
+        "event_type": "FAKE_DISABILITY_RISK",
+        "severity": "critical",
+        "title": "⚠ 疑似假失能（日常自主行动能力远超申报等级）",
+        "detail": "无陪护自主离床 1 次；自主离床后独自离开房间 1 次",
+        "track_id": null,
+        "metrics": {
+          "disability_level": "severe_bedridden",
+          "adl_mobility_index": 68,
+          "autonomous_upright_s": 3.4,
+          "autonomous_bed_exits": 1,
+          "peak_speed_px_s": 57.6
+        }
+      },
+      {
+        "event_id": 16,
+        "timestamp_s": 313.72,
+        "frame_index": 3017,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人",
+        "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 17,
+        "timestamp_s": 316.39,
+        "frame_index": 3042,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#81 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.62）",
+        "track_id": 81,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.62,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.64
+        }
+      },
+      {
+        "event_id": 18,
+        "timestamp_s": 332.48,
+        "frame_index": 3201,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#81 出现快速下坠与水平倒地姿态（下坠评分 0.74，姿态 0.72）",
+        "track_id": 81,
+        "metrics": {
+          "descent_score": 0.74,
+          "posture_score": 0.72,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.62
+        }
+      },
+      {
+        "event_id": 19,
+        "timestamp_s": 338.07,
+        "frame_index": 3256,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#86 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.56）",
+        "track_id": 86,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.56,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.65
+        }
+      },
+      {
+        "event_id": 20,
+        "timestamp_s": 342.54,
+        "frame_index": 3301,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人",
+        "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 21,
+        "timestamp_s": 350.1,
+        "frame_index": 3376,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人",
+        "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 22,
+        "timestamp_s": 355.96,
+        "frame_index": 3434,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#88 自主离开床区（累计自主离床 2 次）",
+        "track_id": 88,
+        "metrics": {
+          "bed_exit_count": 2,
+          "autonomous_bed_exit_count": 2
+        }
+      },
+      {
+        "event_id": 23,
+        "timestamp_s": 359.57,
+        "frame_index": 3468,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#89 进入床区（此前状态：BED_EDGE）",
+        "track_id": 89,
+        "metrics": {
+          "prev_state": "BED_EDGE",
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 24,
+        "timestamp_s": 371.87,
+        "frame_index": 3590,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人 / 遮挡暂失",
+        "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 25,
+        "timestamp_s": 378.07,
+        "frame_index": 3652,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人",
+        "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 26,
+        "timestamp_s": 389.68,
+        "frame_index": 3766,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#96 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 96,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 27,
+        "timestamp_s": 399.14,
+        "frame_index": 3860,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#96 自主离开床区（累计自主离床 3 次）",
+        "track_id": 96,
+        "metrics": {
+          "bed_exit_count": 3,
+          "autonomous_bed_exit_count": 3
+        }
+      },
+      {
+        "event_id": 28,
+        "timestamp_s": 407.65,
+        "frame_index": 3944,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#103 出现快速下坠与水平倒地姿态（下坠评分 0.60，姿态 0.68）",
+        "track_id": 103,
+        "metrics": {
+          "descent_score": 0.6,
+          "posture_score": 0.68,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.63
+        }
+      },
+      {
+        "event_id": 29,
+        "timestamp_s": 409.8,
+        "frame_index": 3966,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#106 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 106,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 30,
+        "timestamp_s": 427.01,
+        "frame_index": 4135,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#109 自主离开床区（累计自主离床 4 次）",
+        "track_id": 109,
+        "metrics": {
+          "bed_exit_count": 4,
+          "autonomous_bed_exit_count": 4
+        }
+      },
+      {
+        "event_id": 31,
+        "timestamp_s": 430.45,
+        "frame_index": 4169,
+        "category": "bed",
+        "event_type": "SELF_ROOM_LEAVE",
+        "severity": "warn",
+        "title": "自主离床后独自离开房间",
+        "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 2 次）",
+        "track_id": null,
+        "metrics": {
+          "self_exit_room_leave_count": 2
+        }
+      },
+      {
+        "event_id": 32,
+        "timestamp_s": 437.07,
+        "frame_index": 4235,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#110 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+        "track_id": 110,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 1.0,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.55
+        }
+      },
+      {
+        "event_id": 33,
+        "timestamp_s": 438.2,
+        "frame_index": 4247,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#110 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 110,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 34,
+        "timestamp_s": 447.67,
+        "frame_index": 4341,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#112 自主离开床区（累计自主离床 5 次）",
+        "track_id": 112,
+        "metrics": {
+          "bed_exit_count": 5,
+          "autonomous_bed_exit_count": 5
+        }
+      },
+      {
+        "event_id": 35,
+        "timestamp_s": 449.81,
+        "frame_index": 4363,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#116 出现快速下坠与水平倒地姿态（下坠评分 0.64，姿态 0.57）",
+        "track_id": 116,
+        "metrics": {
+          "descent_score": 0.64,
+          "posture_score": 0.57,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.65
+        }
+      },
+      {
+        "event_id": 36,
+        "timestamp_s": 454.46,
+        "frame_index": 4409,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#116 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.58）",
+        "track_id": 116,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.58,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.65
+        }
+      },
+      {
+        "event_id": 37,
+        "timestamp_s": 459.96,
+        "frame_index": 4464,
+        "category": "bed",
+        "event_type": "SELF_ROOM_LEAVE",
+        "severity": "warn",
+        "title": "自主离床后独自离开房间",
+        "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 3 次）",
+        "track_id": null,
+        "metrics": {
+          "self_exit_room_leave_count": 3
+        }
+      },
+      {
+        "event_id": 38,
+        "timestamp_s": 464.96,
+        "frame_index": 4513,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人",
+        "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 39,
+        "timestamp_s": 471.41,
+        "frame_index": 4576,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#123 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 123,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 40,
+        "timestamp_s": 474.85,
+        "frame_index": 4609,
+        "category": "fake_service",
+        "event_type": "CAREGIVER_VISIT_START",
+        "severity": "info",
+        "title": "检测到护理员/多人入场",
+        "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+        "track_id": null,
+        "metrics": {
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 41,
+        "timestamp_s": 486.97,
+        "frame_index": 4728,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#123 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.66）",
+        "track_id": 123,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.66,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.63
+        }
+      },
+      {
+        "event_id": 42,
+        "timestamp_s": 499.79,
+        "frame_index": 4855,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#123 自主离开床区（累计自主离床 6 次）",
+        "track_id": 123,
+        "metrics": {
+          "bed_exit_count": 6,
+          "autonomous_bed_exit_count": 6
+        }
+      },
+      {
+        "event_id": 43,
+        "timestamp_s": 502.37,
+        "frame_index": 4880,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#130 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 130,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 44,
+        "timestamp_s": 504.52,
+        "frame_index": 4902,
+        "category": "fake_service",
+        "event_type": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+        "severity": "critical",
+        "title": "护理核验结论：疑似假服务·快进快出时长不足",
+        "detail": "有效多人共现仅 8.6s（低于标准 15s），床边照护 8.6s",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 8.6,
+          "bedside_care_s": 8.6,
+          "bedside_ratio_pct": 100.0
+        }
+      },
+      {
+        "event_id": 45,
+        "timestamp_s": 508.48,
+        "frame_index": 4941,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#133 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.86）",
+        "track_id": 133,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.86,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.6
+        }
+      },
+      {
+        "event_id": 46,
+        "timestamp_s": 519.15,
+        "frame_index": 5047,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#136 自主离开床区（累计自主离床 7 次）",
+        "track_id": 136,
+        "metrics": {
+          "bed_exit_count": 7,
+          "autonomous_bed_exit_count": 7
+        }
+      },
+      {
+        "event_id": 47,
+        "timestamp_s": 520.26,
+        "frame_index": 5058,
+        "category": "bed",
+        "event_type": "SELF_ROOM_LEAVE",
+        "severity": "warn",
+        "title": "自主离床后独自离开房间",
+        "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 4 次）",
+        "track_id": null,
+        "metrics": {
+          "self_exit_room_leave_count": 4
+        }
+      },
+      {
+        "event_id": 48,
+        "timestamp_s": 521.9,
+        "frame_index": 5075,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#137 进入床区（此前状态：EMPTY）",
+        "track_id": 137,
+        "metrics": {
+          "prev_state": "EMPTY",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 49,
+        "timestamp_s": 529.3,
+        "frame_index": 5147,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#139 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.61）",
+        "track_id": 139,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.61,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.64
+        }
+      },
+      {
+        "event_id": 50,
+        "timestamp_s": 529.98,
+        "frame_index": 5153,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#139 自主离开床区（累计自主离床 8 次）",
+        "track_id": 139,
+        "metrics": {
+          "bed_exit_count": 8,
+          "autonomous_bed_exit_count": 8
+        }
+      },
+      {
+        "event_id": 51,
+        "timestamp_s": 533.43,
+        "frame_index": 5188,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#141 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+        "track_id": 141,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 1.0,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.54
+        }
+      },
+      {
+        "event_id": 52,
+        "timestamp_s": 541.08,
+        "frame_index": 5261,
+        "category": "fake_service",
+        "event_type": "CAREGIVER_VISIT_START",
+        "severity": "info",
+        "title": "检测到护理员/多人入场",
+        "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+        "track_id": null,
+        "metrics": {
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 53,
+        "timestamp_s": 544.95,
+        "frame_index": 5299,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#143 进入床区（此前状态：BED_EDGE）",
+        "track_id": 143,
+        "metrics": {
+          "prev_state": "BED_EDGE",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 54,
+        "timestamp_s": 573.62,
+        "frame_index": 5584,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#154 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+        "track_id": 154,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 1.0,
+          "floor_score": 1.0,
+          "aspect_ratio": 2.44
+        }
+      },
+      {
+        "event_id": 55,
+        "timestamp_s": 577.83,
+        "frame_index": 5625,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#143 出现快速下坠与水平倒地姿态（下坠评分 0.62，姿态 0.82）",
+        "track_id": 143,
+        "metrics": {
+          "descent_score": 0.62,
+          "posture_score": 0.82,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.6
+        }
+      },
+      {
+        "event_id": 56,
+        "timestamp_s": 594.17,
+        "frame_index": 5787,
+        "category": "fake_service",
+        "event_type": "VERIFIED_GENUINE",
+        "severity": "ok",
+        "title": "护理核验结论：核验通过·真实有效护理",
+        "detail": "多人共现 33.5s，床边有效护理 29.5s（占比 88%）",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 33.5,
+          "bedside_care_s": 29.5,
+          "bedside_ratio_pct": 88.2
+        }
+      },
+      {
+        "event_id": 57,
+        "timestamp_s": 608.61,
+        "frame_index": 5931,
+        "category": "fake_service",
+        "event_type": "CAREGIVER_VISIT_START",
+        "severity": "info",
+        "title": "检测到护理员/多人入场",
+        "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+        "track_id": null,
+        "metrics": {
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 58,
+        "timestamp_s": 625.64,
+        "frame_index": 6097,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#169 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.58）",
+        "track_id": 169,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.58,
+          "floor_score": 1.0,
+          "aspect_ratio": 1.54
+        }
+      },
+      {
+        "event_id": 59,
+        "timestamp_s": 627.62,
+        "frame_index": 6117,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#169 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.57）",
+        "track_id": 169,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.57,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.65
+        }
+      },
+      {
+        "event_id": 60,
+        "timestamp_s": 636.3,
+        "frame_index": 6204,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#170 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+        "track_id": 170,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 1.0,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.56
+        }
+      },
+      {
+        "event_id": 61,
+        "timestamp_s": 668.54,
+        "frame_index": 6522,
+        "category": "fake_service",
+        "event_type": "VERIFIED_GENUINE",
+        "severity": "ok",
+        "title": "护理核验结论：核验通过·真实有效护理",
+        "detail": "多人共现 36.1s，床边有效护理 33.6s（占比 93%）",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 36.1,
+          "bedside_care_s": 33.6,
+          "bedside_ratio_pct": 93.1
+        }
+      },
+      {
+        "event_id": 62,
+        "timestamp_s": 694.61,
+        "frame_index": 6781,
+        "category": "fake_service",
+        "event_type": "CAREGIVER_VISIT_START",
+        "severity": "info",
+        "title": "检测到护理员/多人入场",
+        "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+        "track_id": null,
+        "metrics": {
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 63,
+        "timestamp_s": 714.72,
+        "frame_index": 6980,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#196 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.64）",
+        "track_id": 196,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.64,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.64
+        }
+      },
+      {
+        "event_id": 64,
+        "timestamp_s": 720.75,
+        "frame_index": 7039,
+        "category": "bed",
+        "event_type": "AUTONOMOUS_BED_EXIT",
+        "severity": "warn",
+        "title": "单人自主离床",
+        "detail": "无陪护人员在场，目标 ID#188 自主离开床区（累计自主离床 9 次）",
+        "track_id": 188,
+        "metrics": {
+          "bed_exit_count": 9,
+          "autonomous_bed_exit_count": 9
+        }
+      },
+      {
+        "event_id": 65,
+        "timestamp_s": 732.54,
+        "frame_index": 7153,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#203 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 203,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 66,
+        "timestamp_s": 768.15,
+        "frame_index": 7503,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#207 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.62）",
+        "track_id": 207,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.62,
+          "floor_score": 1.0,
+          "aspect_ratio": 1.56
+        }
+      },
+      {
+        "event_id": 67,
+        "timestamp_s": 831.45,
+        "frame_index": 8125,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#229 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+        "track_id": 229,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 1.0,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.52
+        }
+      },
+      {
+        "event_id": 68,
+        "timestamp_s": 855.72,
+        "frame_index": 8364,
+        "category": "fake_service",
+        "event_type": "VERIFIED_GENUINE",
+        "severity": "ok",
+        "title": "护理核验结论：核验通过·真实有效护理",
+        "detail": "多人共现 98.7s，床边有效护理 95.4s（占比 97%）",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 98.7,
+          "bedside_care_s": 95.4,
+          "bedside_ratio_pct": 96.6
+        }
+      },
+      {
+        "event_id": 69,
+        "timestamp_s": 867.07,
+        "frame_index": 8475,
+        "category": "fake_service",
+        "event_type": "CAREGIVER_VISIT_START",
+        "severity": "info",
+        "title": "检测到护理员/多人入场",
+        "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+        "track_id": null,
+        "metrics": {
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 70,
+        "timestamp_s": 889.0,
+        "frame_index": 8693,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#246 出现快速下坠与水平倒地姿态（下坠评分 0.58，姿态 1.00）",
+        "track_id": 246,
+        "metrics": {
+          "descent_score": 0.58,
+          "posture_score": 1.0,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.44
+        }
+      },
+      {
+        "event_id": 71,
+        "timestamp_s": 902.02,
+        "frame_index": 8822,
+        "category": "fall",
+        "event_type": "FALL_SUSPECTED",
+        "severity": "warn",
+        "title": "疑似跌倒（进入倒地滞留确认）",
+        "detail": "目标 ID#248 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.84）",
+        "track_id": 248,
+        "metrics": {
+          "descent_score": 1.0,
+          "posture_score": 0.84,
+          "floor_score": 1.0,
+          "aspect_ratio": 0.6
+        }
+      },
+      {
+        "event_id": 72,
+        "timestamp_s": 932.81,
+        "frame_index": 9127,
+        "category": "fake_service",
+        "event_type": "VERIFIED_GENUINE",
+        "severity": "ok",
+        "title": "护理核验结论：核验通过·真实有效护理",
+        "detail": "多人共现 37.7s，床边有效护理 28.7s（占比 76%）",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 37.7,
+          "bedside_care_s": 28.7,
+          "bedside_ratio_pct": 76.3
+        }
+      },
+      {
+        "event_id": 73,
+        "timestamp_s": 959.22,
+        "frame_index": 9387,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人 / 遮挡暂失",
+        "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+        "track_id": null,
+        "metrics": {}
+      },
+      {
+        "event_id": 74,
+        "timestamp_s": 971.97,
+        "frame_index": 9512,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#259 进入床区（此前状态：OUT_OF_BED）",
+        "track_id": 259,
+        "metrics": {
+          "prev_state": "OUT_OF_BED",
+          "person_count": 2
+        }
+      },
+      {
+        "event_id": 75,
+        "timestamp_s": 975.83,
+        "frame_index": 9551,
+        "category": "bed",
+        "event_type": "ROOM_EMPTY",
+        "severity": "info",
+        "title": "房间无人 / 遮挡暂失",
+        "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+        "track_id": null,
+        "metrics": {}
+      }
+    ],
+    "compliance_demo": {
+      "engine_version": "LTC-DETERMINISTIC-V1.0",
+      "certificate_id": "LTC-20261216-FCC2EE165A99",
+      "audit_fingerprint_sha256": "fcc2ee165a99d31b33747ef42d6f2863496c323dffb624253d8b2915a5705c10",
+      "generated_at_iso": "2026-12-16T03:59:54.337838+00:00",
+      "scope_id": "ASH01202_20261216_1011_1031",
+      "scope_name": "ASH01202_20261216_1011_1031",
+      "audit_mode": "auto",
+      "profile": {
+        "profile_id": "demo_quick",
+        "name": "快速核验标准（短样本 / 现场演示）",
+        "description": "适配 15~120 秒实测或仿真片段的确定性规则集，完整执行 5 项防篡改门禁、床链假失能核验、评估反差排查与服务履约分段核验。",
+        "min_crc_pass_rate_pct": 99.0,
+        "max_occluded_pct": 10.0,
+        "max_saturated_pct": 6.0,
+        "min_eval_duration_s": 8.0,
+        "min_effective_fps": 1.0,
+        "fd_hard_bed_linked_walk_s": 5.5,
+        "fd_hard_bed_exits": 1,
+        "fd_soft_unlinked_walk_s": 6.0,
+        "fd_min_bed_occupancy_pct": 55.0,
+        "fd_peak_speed_px_s": 10.5,
+        "fa_min_duration_s": 12.0,
+        "fa_hard_short_ratio": 0.5,
+        "fa_min_exam_ratio": 0.25,
+        "fa_hard_no_exam_ratio": 0.1,
+        "fa_rebound_window_s": 45.0,
+        "fa_rebound_walk_s": 3.5,
+        "fs_min_duration_s": 12.0,
+        "fs_hard_short_ratio": 0.55,
+        "fs_min_bedside_ratio": 0.35,
+        "fs_hard_idle_ratio": 0.15,
+        "fs_min_bedside_quarters": 2,
+        "fs_min_presence_floor_s": 2.0
+      },
+      "overall_verdict": "DETERMINISTIC_FAIL",
+      "overall_verdict_label": "确定性违规 / 异常",
+      "tamper_detected": false,
+      "integrity_sufficient": true,
+      "integrity": {
+        "total_frames": 11297,
+        "elapsed_s": 1153.33,
+        "effective_fps": 9.8,
+        "crc_verified_frames": 11297,
+        "crc_ok_frames": 11297,
+        "crc_pass_rate_pct": 100.0,
+        "vdd_anomaly_frames": 0,
+        "tdie_anomaly_frames": 0,
+        "occluded_frames": 0,
+        "occluded_pct": 0.0,
+        "saturated_frames": 0,
+        "saturated_pct": 0.0,
+        "max_gap_s": 0.52,
+        "gap_count_gt_2s": 0,
+        "reboots_detected": 0,
+        "first_frame_counter": 0,
+        "last_frame_counter": 13400,
+        "stream_digest_sha256": "0931515642fb72fde59bcf79eba05d1637e03146a4b0f569aa4436ef63bd65e6"
+      },
+      "data_gates": [
+        {
+          "clause_id": "G1_CRC_INTEGRITY",
+          "name": "硬件帧 CRC-16 完整性校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "≥ 99.0%",
+          "observed": "100.00% (11297 帧已验)",
+          "explanation": "原始 SPI 帧头 CRC-16/CCITT-FALSE 校验通过，数据链路无篡改与错包",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G2_SENSOR_HEALTH",
+          "name": "传感器供电与结温健康校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "异常帧率 ≤ 2.0% (VDD 3.0~3.6V)",
+          "observed": "VDD异常 0 帧 · Tdie异常 0 帧 (0.0%)",
+          "explanation": "MI48xx 供电与芯片结温处于规范工作区间",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G3_ANTI_OCCLUSION",
+          "name": "镜头防遮挡与防热饱和作弊检测",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "遮挡 ≤ 10% 且热饱和 ≤ 6%",
+          "observed": "低梯度遮挡 0.0% · 高温饱和 0.0%",
+          "explanation": "全程视野空间热梯度正常，未发现镜头遮挡或人为遮盖",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G4_COVERAGE_SUFFICIENCY",
+          "name": "有效观测时长与帧率完备性",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "时长 ≥ 8s 且 ≥ 1.0 FPS",
+          "observed": "时长 1153.3s · 有效帧率 9.80 FPS (11297 帧)",
+          "explanation": "观测窗口时长与帧率满足确定性规则样本量门槛",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G5_CALIBRATION_READY",
+          "name": "床位监控区（Bed ROI）标定校验",
+          "level": "SOFT",
+          "status": "PASS",
+          "threshold": "已标定有效床区像素坐标",
+          "observed": "已标定床区",
+          "explanation": "已完成床区标定，支持在离床轨迹与床边护理精准判定",
+          "evidence_frames": []
+        }
+      ],
+      "pillars": {
+        "fake_disability": {
+          "verdict": "DETERMINISTIC_FAIL",
+          "verdict_label": "确定性违规 / 异常",
+          "objective_adl_reference": {
+            "tier_code": "INDEPENDENT_AMBULATORY_REF_0_1",
+            "tier_label": "自主离床行走特征（参考 0~1 级轻度/正常移动能力）",
+            "summary": "观测到无陪护从床区自主起身并连续直立行走 18.9s（自主离床 9 次、覆盖 44 个空间网格），显著高于重度完全卧床特征。"
+          },
+          "metrics": {
+            "disability_level": "severe_bedridden",
+            "verdict": "SUSPECT_FAKE_DISABILITY",
+            "verdict_label": "疑似假失能（行动超标）",
+            "adl_mobility_index": 100,
+            "autonomous_upright_s": 54.0,
+            "bed_linked_upright_s": 18.9,
+            "unlinked_solo_upright_s": 35.1,
+            "autonomous_off_bed_s": 94.1,
+            "autonomous_distance_px": 926.0,
+            "peak_autonomous_speed_px_s": 86.9,
+            "spatial_cells_covered": 44,
+            "reasons": [
+              "无陪护自主离床 9 次",
+              "自主离床后独自离开房间 4 次",
+              "单人直立/行走累计 54.0s（峰值移速 86.9 px/s）"
+            ]
+          },
+          "clauses": [
+            {
+              "clause_id": "FD_H1_BED_LINKED_WALK",
+              "name": "重度卧床·无陪护床链连续离床行走（硬证据）",
+              "level": "HARD",
+              "status": "FAIL",
+              "threshold": "床链自主直立 < 6s 且自主离床 < 1 次",
+              "observed": "床链直立 18.9s · 自主离床 9 次 · 独自离房 4 次",
+              "explanation": "观测到同一目标无陪护直接从标定床区自主起身并连续直立行走，物理运动能力与“重度完全卧床”申报存在确定性矛盾",
+              "evidence_frames": [
+                2773,
+                2946,
+                3434,
+                3860,
+                4135,
+                4169,
+                4341,
+                4464
+              ]
+            },
+            {
+              "clause_id": "FD_S1_UNLINKED_SOLO_WALK",
+              "name": "非床链单人室内直立活动（防误判分离条款）",
+              "level": "SOFT",
+              "status": "PASS",
+              "threshold": "< 6s",
+              "observed": "35.1s（总单人直立 54.0s）",
+              "explanation": "无异常非床链单人活动",
+              "evidence_frames": []
+            },
+            {
+              "clause_id": "FD_S2_BED_OCCUPANCY_BASELINE",
+              "name": "重度卧床在床率基线核对",
+              "level": "SOFT",
+              "status": "PASS",
+              "threshold": "在床率 ≥ 55%",
+              "observed": "在床率 66.9% · ADL 机动指数 100/100",
+              "explanation": "在床占比与重度失能卧床基线吻合",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_assessment": {
+          "verdict": "DETERMINISTIC_PASS",
+          "verdict_label": "确定性合规",
+          "metrics": {
+            "active": false,
+            "verdict": "NO_ASSESSMENT",
+            "verdict_label": "未启动评估核验",
+            "reasons": [],
+            "staged_rebound_detected": false,
+            "rebound_watch_remaining_s": 0.0,
+            "rebound_walk_s": 0.0,
+            "session_s": 0.0,
+            "multi_person_s": 0.0,
+            "bedside_exam_s": 0.0,
+            "exam_ratio_pct": 0.0,
+            "min_duration_req_s": 12.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FA_H3_STAGED_REBOUND",
+              "name": "评估离场反差核验（防“演戏装失能”）",
+              "level": "HARD",
+              "status": "PASS",
+              "threshold": "访客/评估员离开 45s 内不出现无协助起身直立 ≥ 3.5s",
+              "observed": "未检出评估离场后瞬间自主起身反差",
+              "explanation": "未发现评估前后行为剧烈反差",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_service": {
+          "verdict": "DETERMINISTIC_PASS",
+          "verdict_label": "确定性合规",
+          "metrics": {
+            "active": false,
+            "manual": false,
+            "verdict": "VERIFIED_GENUINE",
+            "verdict_label": "核验通过·真实有效护理",
+            "reasons": [
+              "多人共现 98.7s，床边有效护理 95.4s（占比 97%）"
+            ],
+            "session_s": 153.1,
+            "multi_person_s": 98.7,
+            "single_person_s": 54.4,
+            "bedside_care_s": 95.4,
+            "bedside_ratio_pct": 96.6,
+            "patient_response_s": 76.6,
+            "caregiver_avg_speed": 16.9,
+            "max_persons": 4,
+            "active_quarters": 4,
+            "bedside_quarters": 4,
+            "quarters_bedside_s": [
+              20.4,
+              27.3,
+              21.8,
+              26.0
+            ],
+            "min_duration_req_s": 15.0,
+            "min_bedside_ratio_pct": 35.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FS_H1_CAREGIVER_PRESENCE_DURATION",
+              "name": "护理员真实入户共现时长核验",
+              "level": "HARD",
+              "status": "PASS",
+              "threshold": "共现 ≥ 12s（硬红线 ≥ 7s）",
+              "observed": "有效多人共现 98.7s",
+              "explanation": "护理员入户有效共现时长达标",
+              "evidence_frames": [
+                80,
+                1079,
+                1576,
+                1806,
+                4609,
+                4902,
+                5261,
+                5787
+              ]
+            },
+            {
+              "clause_id": "FS_H2_BEDSIDE_ACTIVE_CARE",
+              "name": "床边近身有效照护动作占比核验",
+              "level": "HARD",
+              "status": "PASS",
+              "threshold": "床边有效照护占比 ≥ 35%（硬红线 ≥ 15%）",
+              "observed": "床边照护 95.4s (96.6%) · 被照护人互动响应 76.6s",
+              "explanation": "床边近身有效照护动作时长与占比均符合履约标准",
+              "evidence_frames": [
+                80,
+                1079,
+                1576,
+                1806,
+                4609,
+                4902,
+                5261,
+                5787
+              ]
+            },
+            {
+              "clause_id": "FS_S3_QUARTILE_CONTINUITY",
+              "name": "服务全过程四分段覆盖均匀度（防前段摆拍+后段挂机）",
+              "level": "SOFT",
+              "status": "PASS",
+              "threshold": "4 个时间段至少 2 段有有效床边照护",
+              "observed": "达标 4/4 段（各段照护秒数：[20.4, 27.3, 21.8, 26.0]）",
+              "explanation": "照护互动在服务全过程分布均匀，无集中摆拍特征",
+              "evidence_frames": []
+            }
+          ]
+        }
+      },
+      "stakeholder_views": {
+        "medical_insurance": {
+          "role": "医保部门（基金监管与支付裁定）",
+          "decision_code": "REJECT_AND_AUDIT",
+          "decision_label": "确定性异常 · 建议拒付并启动稽核立案",
+          "risk_level": "high",
+          "action_recommendation": "数据完整性门禁已全部通过，已触发硬性否决条款。建议冻结本笔费用结算，导出无隐私纯人像证据帧与 SHA-256 核验单转入现场稽核程序。"
+        },
+        "insurer_assessor": {
+          "role": "商保公司 / 评估公司（失能核保与评估质控）",
+          "decision_code": "ASSESSMENT_DISCREPANCY_CONFIRMED",
+          "decision_label": "确定性失能/评估不符 · 建议重新指派复评",
+          "risk_level": "high",
+          "objective_adl_reference": {
+            "tier_code": "INDEPENDENT_AMBULATORY_REF_0_1",
+            "tier_label": "自主离床行走特征（参考 0~1 级轻度/正常移动能力）",
+            "summary": "观测到无陪护从床区自主起身并连续直立行走 18.9s（自主离床 9 次、覆盖 44 个空间网格），显著高于重度完全卧床特征。"
+          },
+          "action_recommendation": "物理观测显示被评估人存在确定性床链自主离床行走或评估离场演戏反差（或评估员未按规到场查体），建议作废原评估结论并启动第三方盲评复核。"
+        },
+        "service_provider": {
+          "role": "第三方服务公司（上门护理履约与防拒付自证）",
+          "decision_code": "SLA_FULFILLED_CERTIFIED",
+          "decision_label": "履约确定性达标 · 已生成防拒付结算自证凭证",
+          "risk_level": "low",
+          "action_recommendation": "护理员入户时长、床边有效照护占比与分段均匀度均满足 SLA 标准，本核验单可作为向医保/商保申领结算及抗辩无故拒付的确定性电子凭证。"
+        }
+      },
+      "bed_summary": {
+        "state": "EMPTY",
+        "state_duration_s": 178.5,
+        "bed_calibrated": true,
+        "in_bed_s": 761.6,
+        "bed_edge_s": 9.7,
+        "out_of_bed_s": 125.2,
+        "empty_s": 256.8,
+        "bed_occupancy_pct": 66.9,
+        "bed_exit_count": 9,
+        "autonomous_bed_exit_count": 9,
+        "self_exit_room_leave_count": 4
+      },
+      "fall_summary": {
+        "state": "NORMAL",
+        "confirmed_falls_total": 0
+      },
+      "physical_boundaries": [
+        "【可确定性证明】① 设备原始帧 CRC-16 无篡改与在线时长；② 镜头是否被遮挡/热饱和；③ 房间在场人数、多人共现精确时长与四分段分布；④ 已标定床区下的在离床轨迹、床边近身照护动作及从床起身后的连续直立行走能力；⑤ 评估员离场后瞬间起身走动的行为反差；⑥ 地面跌倒事件。",
+        "【物理边界与协同补齐】热成像为无隐私低分辨率（160×120）辐射轮廓，不采集人脸，故无法单靠热像辨认“进门护理员/评估员的实名身份”及“非床链单人走动者是否为家属”。实际落地须将本设备时间戳与工单系统的「实名定位/NFC打卡」绑定，即可闭环 100% 实名+实景确定性监管。"
+      ],
+      "events": [
+        {
+          "event_id": 1,
+          "timestamp_s": 1.49,
+          "frame_index": 12,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#5 进入床区（此前状态：EMPTY）",
+          "track_id": 5,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 2,
+          "timestamp_s": 2.95,
+          "frame_index": 27,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 3,
+          "timestamp_s": 4.16,
+          "frame_index": 39,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#6 进入床区（此前状态：EMPTY）",
+          "track_id": 6,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 4
+          }
+        },
+        {
+          "event_id": 4,
+          "timestamp_s": 8.29,
+          "frame_index": 80,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 3 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 3
+          }
+        },
+        {
+          "event_id": 5,
+          "timestamp_s": 109.27,
+          "frame_index": 1079,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 46.3s，床边有效护理 44.6s（占比 96%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 46.3,
+            "bedside_care_s": 44.6,
+            "bedside_ratio_pct": 96.3
+          }
+        },
+        {
+          "event_id": 6,
+          "timestamp_s": 166.9,
+          "frame_index": 1576,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 7,
+          "timestamp_s": 190.5,
+          "frame_index": 1806,
+          "category": "fake_service",
+          "event_type": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+          "severity": "critical",
+          "title": "护理核验结论：疑似假服务·快进快出时长不足",
+          "detail": "有效多人共现仅 5.8s（低于标准 15s），床边照护 5.8s",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 5.8,
+            "bedside_care_s": 5.8,
+            "bedside_ratio_pct": 100.0
+          }
+        },
+        {
+          "event_id": 8,
+          "timestamp_s": 232.43,
+          "frame_index": 2218,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 9,
+          "timestamp_s": 250.67,
+          "frame_index": 2397,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#73 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 73,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 10,
+          "timestamp_s": 269.68,
+          "frame_index": 2583,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 11,
+          "timestamp_s": 273.55,
+          "frame_index": 2621,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（BED_EDGE）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 12,
+          "timestamp_s": 284.38,
+          "frame_index": 2727,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#78 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 78,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 13,
+          "timestamp_s": 289.02,
+          "frame_index": 2773,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#78 自主离开床区（累计自主离床 1 次）",
+          "track_id": 78,
+          "metrics": {
+            "bed_exit_count": 1,
+            "autonomous_bed_exit_count": 1
+          }
+        },
+        {
+          "event_id": 14,
+          "timestamp_s": 306.5,
+          "frame_index": 2946,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 1 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 1
+          }
+        },
+        {
+          "event_id": 15,
+          "timestamp_s": 306.5,
+          "frame_index": 2946,
+          "category": "fake_disability",
+          "event_type": "FAKE_DISABILITY_RISK",
+          "severity": "critical",
+          "title": "⚠ 疑似假失能（日常自主行动能力远超申报等级）",
+          "detail": "无陪护自主离床 1 次；自主离床后独自离开房间 1 次",
+          "track_id": null,
+          "metrics": {
+            "disability_level": "severe_bedridden",
+            "adl_mobility_index": 68,
+            "autonomous_upright_s": 3.4,
+            "autonomous_bed_exits": 1,
+            "peak_speed_px_s": 57.6
+          }
+        },
+        {
+          "event_id": 16,
+          "timestamp_s": 313.72,
+          "frame_index": 3017,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 17,
+          "timestamp_s": 316.39,
+          "frame_index": 3042,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#81 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.62）",
+          "track_id": 81,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.62,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.64
+          }
+        },
+        {
+          "event_id": 18,
+          "timestamp_s": 332.48,
+          "frame_index": 3201,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#81 出现快速下坠与水平倒地姿态（下坠评分 0.74，姿态 0.72）",
+          "track_id": 81,
+          "metrics": {
+            "descent_score": 0.74,
+            "posture_score": 0.72,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.62
+          }
+        },
+        {
+          "event_id": 19,
+          "timestamp_s": 338.07,
+          "frame_index": 3256,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#86 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.56）",
+          "track_id": 86,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.56,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 20,
+          "timestamp_s": 342.54,
+          "frame_index": 3301,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 21,
+          "timestamp_s": 350.1,
+          "frame_index": 3376,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 22,
+          "timestamp_s": 355.96,
+          "frame_index": 3434,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#88 自主离开床区（累计自主离床 2 次）",
+          "track_id": 88,
+          "metrics": {
+            "bed_exit_count": 2,
+            "autonomous_bed_exit_count": 2
+          }
+        },
+        {
+          "event_id": 23,
+          "timestamp_s": 359.57,
+          "frame_index": 3468,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#89 进入床区（此前状态：BED_EDGE）",
+          "track_id": 89,
+          "metrics": {
+            "prev_state": "BED_EDGE",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 24,
+          "timestamp_s": 371.87,
+          "frame_index": 3590,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 25,
+          "timestamp_s": 378.07,
+          "frame_index": 3652,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 26,
+          "timestamp_s": 389.68,
+          "frame_index": 3766,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#96 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 96,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 27,
+          "timestamp_s": 399.14,
+          "frame_index": 3860,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#96 自主离开床区（累计自主离床 3 次）",
+          "track_id": 96,
+          "metrics": {
+            "bed_exit_count": 3,
+            "autonomous_bed_exit_count": 3
+          }
+        },
+        {
+          "event_id": 28,
+          "timestamp_s": 407.65,
+          "frame_index": 3944,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#103 出现快速下坠与水平倒地姿态（下坠评分 0.60，姿态 0.68）",
+          "track_id": 103,
+          "metrics": {
+            "descent_score": 0.6,
+            "posture_score": 0.68,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.63
+          }
+        },
+        {
+          "event_id": 29,
+          "timestamp_s": 409.8,
+          "frame_index": 3966,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#106 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 106,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 30,
+          "timestamp_s": 427.01,
+          "frame_index": 4135,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#109 自主离开床区（累计自主离床 4 次）",
+          "track_id": 109,
+          "metrics": {
+            "bed_exit_count": 4,
+            "autonomous_bed_exit_count": 4
+          }
+        },
+        {
+          "event_id": 31,
+          "timestamp_s": 430.45,
+          "frame_index": 4169,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 2 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 2
+          }
+        },
+        {
+          "event_id": 32,
+          "timestamp_s": 437.07,
+          "frame_index": 4235,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#110 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 110,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.55
+          }
+        },
+        {
+          "event_id": 33,
+          "timestamp_s": 438.2,
+          "frame_index": 4247,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#110 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 110,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 34,
+          "timestamp_s": 447.67,
+          "frame_index": 4341,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#112 自主离开床区（累计自主离床 5 次）",
+          "track_id": 112,
+          "metrics": {
+            "bed_exit_count": 5,
+            "autonomous_bed_exit_count": 5
+          }
+        },
+        {
+          "event_id": 35,
+          "timestamp_s": 449.81,
+          "frame_index": 4363,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#116 出现快速下坠与水平倒地姿态（下坠评分 0.64，姿态 0.57）",
+          "track_id": 116,
+          "metrics": {
+            "descent_score": 0.64,
+            "posture_score": 0.57,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 36,
+          "timestamp_s": 454.46,
+          "frame_index": 4409,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#116 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.58）",
+          "track_id": 116,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.58,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 37,
+          "timestamp_s": 459.96,
+          "frame_index": 4464,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 3 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 3
+          }
+        },
+        {
+          "event_id": 38,
+          "timestamp_s": 464.96,
+          "frame_index": 4513,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 39,
+          "timestamp_s": 471.41,
+          "frame_index": 4576,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#123 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 123,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 40,
+          "timestamp_s": 474.85,
+          "frame_index": 4609,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 41,
+          "timestamp_s": 486.97,
+          "frame_index": 4728,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#123 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.66）",
+          "track_id": 123,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.66,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.63
+          }
+        },
+        {
+          "event_id": 42,
+          "timestamp_s": 499.79,
+          "frame_index": 4855,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#123 自主离开床区（累计自主离床 6 次）",
+          "track_id": 123,
+          "metrics": {
+            "bed_exit_count": 6,
+            "autonomous_bed_exit_count": 6
+          }
+        },
+        {
+          "event_id": 43,
+          "timestamp_s": 502.37,
+          "frame_index": 4880,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#130 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 130,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 44,
+          "timestamp_s": 504.52,
+          "frame_index": 4902,
+          "category": "fake_service",
+          "event_type": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+          "severity": "critical",
+          "title": "护理核验结论：疑似假服务·快进快出时长不足",
+          "detail": "有效多人共现仅 8.6s（低于标准 15s），床边照护 8.6s",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 8.6,
+            "bedside_care_s": 8.6,
+            "bedside_ratio_pct": 100.0
+          }
+        },
+        {
+          "event_id": 45,
+          "timestamp_s": 508.48,
+          "frame_index": 4941,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#133 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.86）",
+          "track_id": 133,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.86,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.6
+          }
+        },
+        {
+          "event_id": 46,
+          "timestamp_s": 519.15,
+          "frame_index": 5047,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#136 自主离开床区（累计自主离床 7 次）",
+          "track_id": 136,
+          "metrics": {
+            "bed_exit_count": 7,
+            "autonomous_bed_exit_count": 7
+          }
+        },
+        {
+          "event_id": 47,
+          "timestamp_s": 520.26,
+          "frame_index": 5058,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 4 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 4
+          }
+        },
+        {
+          "event_id": 48,
+          "timestamp_s": 521.9,
+          "frame_index": 5075,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#137 进入床区（此前状态：EMPTY）",
+          "track_id": 137,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 49,
+          "timestamp_s": 529.3,
+          "frame_index": 5147,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#139 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.61）",
+          "track_id": 139,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.61,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.64
+          }
+        },
+        {
+          "event_id": 50,
+          "timestamp_s": 529.98,
+          "frame_index": 5153,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#139 自主离开床区（累计自主离床 8 次）",
+          "track_id": 139,
+          "metrics": {
+            "bed_exit_count": 8,
+            "autonomous_bed_exit_count": 8
+          }
+        },
+        {
+          "event_id": 51,
+          "timestamp_s": 533.43,
+          "frame_index": 5188,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#141 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 141,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.54
+          }
+        },
+        {
+          "event_id": 52,
+          "timestamp_s": 541.08,
+          "frame_index": 5261,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 53,
+          "timestamp_s": 544.95,
+          "frame_index": 5299,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#143 进入床区（此前状态：BED_EDGE）",
+          "track_id": 143,
+          "metrics": {
+            "prev_state": "BED_EDGE",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 54,
+          "timestamp_s": 573.62,
+          "frame_index": 5584,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#154 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 154,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 2.44
+          }
+        },
+        {
+          "event_id": 55,
+          "timestamp_s": 577.83,
+          "frame_index": 5625,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#143 出现快速下坠与水平倒地姿态（下坠评分 0.62，姿态 0.82）",
+          "track_id": 143,
+          "metrics": {
+            "descent_score": 0.62,
+            "posture_score": 0.82,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.6
+          }
+        },
+        {
+          "event_id": 56,
+          "timestamp_s": 594.17,
+          "frame_index": 5787,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 33.5s，床边有效护理 29.5s（占比 88%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 33.5,
+            "bedside_care_s": 29.5,
+            "bedside_ratio_pct": 88.2
+          }
+        },
+        {
+          "event_id": 57,
+          "timestamp_s": 608.61,
+          "frame_index": 5931,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 58,
+          "timestamp_s": 625.64,
+          "frame_index": 6097,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#169 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.58）",
+          "track_id": 169,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.58,
+            "floor_score": 1.0,
+            "aspect_ratio": 1.54
+          }
+        },
+        {
+          "event_id": 59,
+          "timestamp_s": 627.62,
+          "frame_index": 6117,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#169 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.57）",
+          "track_id": 169,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.57,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 60,
+          "timestamp_s": 636.3,
+          "frame_index": 6204,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#170 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 170,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.56
+          }
+        },
+        {
+          "event_id": 61,
+          "timestamp_s": 668.54,
+          "frame_index": 6522,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 36.1s，床边有效护理 33.6s（占比 93%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 36.1,
+            "bedside_care_s": 33.6,
+            "bedside_ratio_pct": 93.1
+          }
+        },
+        {
+          "event_id": 62,
+          "timestamp_s": 694.61,
+          "frame_index": 6781,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 63,
+          "timestamp_s": 714.72,
+          "frame_index": 6980,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#196 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.64）",
+          "track_id": 196,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.64,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.64
+          }
+        },
+        {
+          "event_id": 64,
+          "timestamp_s": 720.75,
+          "frame_index": 7039,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#188 自主离开床区（累计自主离床 9 次）",
+          "track_id": 188,
+          "metrics": {
+            "bed_exit_count": 9,
+            "autonomous_bed_exit_count": 9
+          }
+        },
+        {
+          "event_id": 65,
+          "timestamp_s": 732.54,
+          "frame_index": 7153,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#203 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 203,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 66,
+          "timestamp_s": 768.15,
+          "frame_index": 7503,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#207 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.62）",
+          "track_id": 207,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.62,
+            "floor_score": 1.0,
+            "aspect_ratio": 1.56
+          }
+        },
+        {
+          "event_id": 67,
+          "timestamp_s": 831.45,
+          "frame_index": 8125,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#229 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 229,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.52
+          }
+        },
+        {
+          "event_id": 68,
+          "timestamp_s": 855.72,
+          "frame_index": 8364,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 98.7s，床边有效护理 95.4s（占比 97%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 98.7,
+            "bedside_care_s": 95.4,
+            "bedside_ratio_pct": 96.6
+          }
+        },
+        {
+          "event_id": 69,
+          "timestamp_s": 867.07,
+          "frame_index": 8475,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 70,
+          "timestamp_s": 889.0,
+          "frame_index": 8693,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#246 出现快速下坠与水平倒地姿态（下坠评分 0.58，姿态 1.00）",
+          "track_id": 246,
+          "metrics": {
+            "descent_score": 0.58,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.44
+          }
+        },
+        {
+          "event_id": 71,
+          "timestamp_s": 902.02,
+          "frame_index": 8822,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#248 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.84）",
+          "track_id": 248,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.84,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.6
+          }
+        },
+        {
+          "event_id": 72,
+          "timestamp_s": 932.81,
+          "frame_index": 9127,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 37.7s，床边有效护理 28.7s（占比 76%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 37.7,
+            "bedside_care_s": 28.7,
+            "bedside_ratio_pct": 76.3
+          }
+        },
+        {
+          "event_id": 73,
+          "timestamp_s": 959.22,
+          "frame_index": 9387,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 74,
+          "timestamp_s": 971.97,
+          "frame_index": 9512,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#259 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 259,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 75,
+          "timestamp_s": 975.83,
+          "frame_index": 9551,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        }
+      ]
+    },
+    "compliance_prod": {
+      "engine_version": "LTC-DETERMINISTIC-V1.0",
+      "certificate_id": "LTC-20261216-B819FF204FA1",
+      "audit_fingerprint_sha256": "b819ff204fa18042b61b91131c78d0763266514559e416fc83fb7fd218a95610",
+      "generated_at_iso": "2026-12-16T03:59:54.337947+00:00",
+      "scope_id": "ASH01202_20261216_1011_1031",
+      "scope_name": "ASH01202_20261216_1011_1031",
+      "audit_mode": "auto",
+      "profile": {
+        "profile_id": "production_ltc",
+        "name": "医保/商保正式监管标准（长护险落地版）",
+        "description": "对齐国家长护险上门护理（30分钟工单）、现场失能评估（10~15分钟）及重度失能日常卧床稽核实务标准的严格确定性规则集。",
+        "min_crc_pass_rate_pct": 99.5,
+        "max_occluded_pct": 8.0,
+        "max_saturated_pct": 5.0,
+        "min_eval_duration_s": 300.0,
+        "min_effective_fps": 1.0,
+        "fd_hard_bed_linked_walk_s": 25.0,
+        "fd_hard_bed_exits": 2,
+        "fd_soft_unlinked_walk_s": 20.0,
+        "fd_min_bed_occupancy_pct": 65.0,
+        "fd_peak_speed_px_s": 12.0,
+        "fa_min_duration_s": 600.0,
+        "fa_hard_short_ratio": 0.35,
+        "fa_min_exam_ratio": 0.25,
+        "fa_hard_no_exam_ratio": 0.1,
+        "fa_rebound_window_s": 300.0,
+        "fa_rebound_walk_s": 15.0,
+        "fs_min_duration_s": 1800.0,
+        "fs_hard_short_ratio": 0.5,
+        "fs_min_bedside_ratio": 0.35,
+        "fs_hard_idle_ratio": 0.15,
+        "fs_min_bedside_quarters": 3,
+        "fs_min_presence_floor_s": 15.0
+      },
+      "overall_verdict": "DETERMINISTIC_FAIL",
+      "overall_verdict_label": "确定性违规 / 异常",
+      "tamper_detected": false,
+      "integrity_sufficient": true,
+      "integrity": {
+        "total_frames": 11297,
+        "elapsed_s": 1153.33,
+        "effective_fps": 9.8,
+        "crc_verified_frames": 11297,
+        "crc_ok_frames": 11297,
+        "crc_pass_rate_pct": 100.0,
+        "vdd_anomaly_frames": 0,
+        "tdie_anomaly_frames": 0,
+        "occluded_frames": 0,
+        "occluded_pct": 0.0,
+        "saturated_frames": 0,
+        "saturated_pct": 0.0,
+        "max_gap_s": 0.52,
+        "gap_count_gt_2s": 0,
+        "reboots_detected": 0,
+        "first_frame_counter": 0,
+        "last_frame_counter": 13400,
+        "stream_digest_sha256": "0931515642fb72fde59bcf79eba05d1637e03146a4b0f569aa4436ef63bd65e6"
+      },
+      "data_gates": [
+        {
+          "clause_id": "G1_CRC_INTEGRITY",
+          "name": "硬件帧 CRC-16 完整性校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "≥ 99.5%",
+          "observed": "100.00% (11297 帧已验)",
+          "explanation": "原始 SPI 帧头 CRC-16/CCITT-FALSE 校验通过，数据链路无篡改与错包",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G2_SENSOR_HEALTH",
+          "name": "传感器供电与结温健康校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "异常帧率 ≤ 2.0% (VDD 3.0~3.6V)",
+          "observed": "VDD异常 0 帧 · Tdie异常 0 帧 (0.0%)",
+          "explanation": "MI48xx 供电与芯片结温处于规范工作区间",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G3_ANTI_OCCLUSION",
+          "name": "镜头防遮挡与防热饱和作弊检测",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "遮挡 ≤ 8% 且热饱和 ≤ 5%",
+          "observed": "低梯度遮挡 0.0% · 高温饱和 0.0%",
+          "explanation": "全程视野空间热梯度正常，未发现镜头遮挡或人为遮盖",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G4_COVERAGE_SUFFICIENCY",
+          "name": "有效观测时长与帧率完备性",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "时长 ≥ 300s 且 ≥ 1.0 FPS",
+          "observed": "时长 1153.3s · 有效帧率 9.80 FPS (11297 帧)",
+          "explanation": "观测窗口时长与帧率满足确定性规则样本量门槛",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G5_CALIBRATION_READY",
+          "name": "床位监控区（Bed ROI）标定校验",
+          "level": "SOFT",
+          "status": "PASS",
+          "threshold": "已标定有效床区像素坐标",
+          "observed": "已标定床区",
+          "explanation": "已完成床区标定，支持在离床轨迹与床边护理精准判定",
+          "evidence_frames": []
+        }
+      ],
+      "pillars": {
+        "fake_disability": {
+          "verdict": "DETERMINISTIC_FAIL",
+          "verdict_label": "确定性违规 / 异常",
+          "objective_adl_reference": {
+            "tier_code": "INDEPENDENT_AMBULATORY_REF_0_1",
+            "tier_label": "自主离床行走特征（参考 0~1 级轻度/正常移动能力）",
+            "summary": "观测到无陪护从床区自主起身并连续直立行走 18.9s（自主离床 9 次、覆盖 44 个空间网格），显著高于重度完全卧床特征。"
+          },
+          "metrics": {
+            "disability_level": "severe_bedridden",
+            "verdict": "SUSPECT_FAKE_DISABILITY",
+            "verdict_label": "疑似假失能（行动超标）",
+            "adl_mobility_index": 100,
+            "autonomous_upright_s": 54.0,
+            "bed_linked_upright_s": 18.9,
+            "unlinked_solo_upright_s": 35.1,
+            "autonomous_off_bed_s": 94.1,
+            "autonomous_distance_px": 926.0,
+            "peak_autonomous_speed_px_s": 86.9,
+            "spatial_cells_covered": 44,
+            "reasons": [
+              "无陪护自主离床 9 次",
+              "自主离床后独自离开房间 4 次",
+              "单人直立/行走累计 54.0s（峰值移速 86.9 px/s）"
+            ]
+          },
+          "clauses": [
+            {
+              "clause_id": "FD_H1_BED_LINKED_WALK",
+              "name": "重度卧床·无陪护床链连续离床行走（硬证据）",
+              "level": "HARD",
+              "status": "FAIL",
+              "threshold": "床链自主直立 < 25s 且自主离床 < 2 次",
+              "observed": "床链直立 18.9s · 自主离床 9 次 · 独自离房 4 次",
+              "explanation": "观测到同一目标无陪护直接从标定床区自主起身并连续直立行走，物理运动能力与“重度完全卧床”申报存在确定性矛盾",
+              "evidence_frames": [
+                2773,
+                2946,
+                3434,
+                3860,
+                4135,
+                4169,
+                4341,
+                4464
+              ]
+            },
+            {
+              "clause_id": "FD_S1_UNLINKED_SOLO_WALK",
+              "name": "非床链单人室内直立活动（防误判分离条款）",
+              "level": "SOFT",
+              "status": "PASS",
+              "threshold": "< 20s",
+              "observed": "35.1s（总单人直立 54.0s）",
+              "explanation": "无异常非床链单人活动",
+              "evidence_frames": []
+            },
+            {
+              "clause_id": "FD_S2_BED_OCCUPANCY_BASELINE",
+              "name": "重度卧床在床率基线核对",
+              "level": "SOFT",
+              "status": "PASS",
+              "threshold": "在床率 ≥ 65%",
+              "observed": "在床率 66.9% · ADL 机动指数 100/100",
+              "explanation": "在床占比与重度失能卧床基线吻合",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_assessment": {
+          "verdict": "DETERMINISTIC_PASS",
+          "verdict_label": "确定性合规",
+          "metrics": {
+            "active": false,
+            "verdict": "NO_ASSESSMENT",
+            "verdict_label": "未启动评估核验",
+            "reasons": [],
+            "staged_rebound_detected": false,
+            "rebound_watch_remaining_s": 0.0,
+            "rebound_walk_s": 0.0,
+            "session_s": 0.0,
+            "multi_person_s": 0.0,
+            "bedside_exam_s": 0.0,
+            "exam_ratio_pct": 0.0,
+            "min_duration_req_s": 12.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FA_H3_STAGED_REBOUND",
+              "name": "评估离场反差核验（防“演戏装失能”）",
+              "level": "HARD",
+              "status": "PASS",
+              "threshold": "访客/评估员离开 300s 内不出现无协助起身直立 ≥ 15.0s",
+              "observed": "未检出评估离场后瞬间自主起身反差",
+              "explanation": "未发现评估前后行为剧烈反差",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_service": {
+          "verdict": "DETERMINISTIC_FAIL",
+          "verdict_label": "确定性违规 / 异常",
+          "metrics": {
+            "active": false,
+            "manual": false,
+            "verdict": "VERIFIED_GENUINE",
+            "verdict_label": "核验通过·真实有效护理",
+            "reasons": [
+              "多人共现 98.7s，床边有效护理 95.4s（占比 97%）"
+            ],
+            "session_s": 153.1,
+            "multi_person_s": 98.7,
+            "single_person_s": 54.4,
+            "bedside_care_s": 95.4,
+            "bedside_ratio_pct": 96.6,
+            "patient_response_s": 76.6,
+            "caregiver_avg_speed": 16.9,
+            "max_persons": 4,
+            "active_quarters": 4,
+            "bedside_quarters": 4,
+            "quarters_bedside_s": [
+              20.4,
+              27.3,
+              21.8,
+              26.0
+            ],
+            "min_duration_req_s": 15.0,
+            "min_bedside_ratio_pct": 35.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FS_H1_CAREGIVER_PRESENCE_DURATION",
+              "name": "护理员真实入户共现时长核验",
+              "level": "HARD",
+              "status": "FAIL",
+              "threshold": "共现 ≥ 1800s（硬红线 ≥ 900s）",
+              "observed": "有效多人共现 98.7s",
+              "explanation": "护理员入户共现时长不足标准 50%~55% 硬红线，确定性判定为快进快出假服务",
+              "evidence_frames": [
+                80,
+                1079,
+                1576,
+                1806,
+                4609,
+                4902,
+                5261,
+                5787
+              ]
+            },
+            {
+              "clause_id": "FS_H2_BEDSIDE_ACTIVE_CARE",
+              "name": "床边近身有效照护动作占比核验",
+              "level": "HARD",
+              "status": "PASS",
+              "threshold": "床边有效照护占比 ≥ 35%（硬红线 ≥ 15%）",
+              "observed": "床边照护 95.4s (96.6%) · 被照护人互动响应 76.6s",
+              "explanation": "床边近身有效照护动作时长与占比均符合履约标准",
+              "evidence_frames": [
+                80,
+                1079,
+                1576,
+                1806,
+                4609,
+                4902,
+                5261,
+                5787
+              ]
+            },
+            {
+              "clause_id": "FS_S3_QUARTILE_CONTINUITY",
+              "name": "服务全过程四分段覆盖均匀度（防前段摆拍+后段挂机）",
+              "level": "SOFT",
+              "status": "SKIPPED",
+              "threshold": "4 个时间段至少 3 段有有效床边照护",
+              "observed": "达标 4/4 段（各段照护秒数：[20.4, 27.3, 21.8, 26.0]）",
+              "explanation": "照护互动在服务全过程分布均匀，无集中摆拍特征",
+              "evidence_frames": []
+            }
+          ]
+        }
+      },
+      "stakeholder_views": {
+        "medical_insurance": {
+          "role": "医保部门（基金监管与支付裁定）",
+          "decision_code": "REJECT_AND_AUDIT",
+          "decision_label": "确定性异常 · 建议拒付并启动稽核立案",
+          "risk_level": "high",
+          "action_recommendation": "数据完整性门禁已全部通过，已触发硬性否决条款。建议冻结本笔费用结算，导出无隐私纯人像证据帧与 SHA-256 核验单转入现场稽核程序。"
+        },
+        "insurer_assessor": {
+          "role": "商保公司 / 评估公司（失能核保与评估质控）",
+          "decision_code": "ASSESSMENT_DISCREPANCY_CONFIRMED",
+          "decision_label": "确定性失能/评估不符 · 建议重新指派复评",
+          "risk_level": "high",
+          "objective_adl_reference": {
+            "tier_code": "INDEPENDENT_AMBULATORY_REF_0_1",
+            "tier_label": "自主离床行走特征（参考 0~1 级轻度/正常移动能力）",
+            "summary": "观测到无陪护从床区自主起身并连续直立行走 18.9s（自主离床 9 次、覆盖 44 个空间网格），显著高于重度完全卧床特征。"
+          },
+          "action_recommendation": "物理观测显示被评估人存在确定性床链自主离床行走或评估离场演戏反差（或评估员未按规到场查体），建议作废原评估结论并启动第三方盲评复核。"
+        },
+        "service_provider": {
+          "role": "第三方服务公司（上门护理履约与防拒付自证）",
+          "decision_code": "SLA_BREACH_INTERNAL_ALERT",
+          "decision_label": "确定性履约不达标 · 建议内部追责并禁止申报结算",
+          "risk_level": "high",
+          "action_recommendation": "检测到无护理员入户、快进快出、挂机刷时长或镜头遮挡等硬性违规，请勿将本工单上报医保结算，立即核查对应护理员履约纪律。"
+        }
+      },
+      "bed_summary": {
+        "state": "EMPTY",
+        "state_duration_s": 178.5,
+        "bed_calibrated": true,
+        "in_bed_s": 761.6,
+        "bed_edge_s": 9.7,
+        "out_of_bed_s": 125.2,
+        "empty_s": 256.8,
+        "bed_occupancy_pct": 66.9,
+        "bed_exit_count": 9,
+        "autonomous_bed_exit_count": 9,
+        "self_exit_room_leave_count": 4
+      },
+      "fall_summary": {
+        "state": "NORMAL",
+        "confirmed_falls_total": 0
+      },
+      "physical_boundaries": [
+        "【可确定性证明】① 设备原始帧 CRC-16 无篡改与在线时长；② 镜头是否被遮挡/热饱和；③ 房间在场人数、多人共现精确时长与四分段分布；④ 已标定床区下的在离床轨迹、床边近身照护动作及从床起身后的连续直立行走能力；⑤ 评估员离场后瞬间起身走动的行为反差；⑥ 地面跌倒事件。",
+        "【物理边界与协同补齐】热成像为无隐私低分辨率（160×120）辐射轮廓，不采集人脸，故无法单靠热像辨认“进门护理员/评估员的实名身份”及“非床链单人走动者是否为家属”。实际落地须将本设备时间戳与工单系统的「实名定位/NFC打卡」绑定，即可闭环 100% 实名+实景确定性监管。"
+      ],
+      "events": [
+        {
+          "event_id": 1,
+          "timestamp_s": 1.49,
+          "frame_index": 12,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#5 进入床区（此前状态：EMPTY）",
+          "track_id": 5,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 2,
+          "timestamp_s": 2.95,
+          "frame_index": 27,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 3,
+          "timestamp_s": 4.16,
+          "frame_index": 39,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#6 进入床区（此前状态：EMPTY）",
+          "track_id": 6,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 4
+          }
+        },
+        {
+          "event_id": 4,
+          "timestamp_s": 8.29,
+          "frame_index": 80,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 3 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 3
+          }
+        },
+        {
+          "event_id": 5,
+          "timestamp_s": 109.27,
+          "frame_index": 1079,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 46.3s，床边有效护理 44.6s（占比 96%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 46.3,
+            "bedside_care_s": 44.6,
+            "bedside_ratio_pct": 96.3
+          }
+        },
+        {
+          "event_id": 6,
+          "timestamp_s": 166.9,
+          "frame_index": 1576,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 7,
+          "timestamp_s": 190.5,
+          "frame_index": 1806,
+          "category": "fake_service",
+          "event_type": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+          "severity": "critical",
+          "title": "护理核验结论：疑似假服务·快进快出时长不足",
+          "detail": "有效多人共现仅 5.8s（低于标准 15s），床边照护 5.8s",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 5.8,
+            "bedside_care_s": 5.8,
+            "bedside_ratio_pct": 100.0
+          }
+        },
+        {
+          "event_id": 8,
+          "timestamp_s": 232.43,
+          "frame_index": 2218,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 9,
+          "timestamp_s": 250.67,
+          "frame_index": 2397,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#73 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 73,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 10,
+          "timestamp_s": 269.68,
+          "frame_index": 2583,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 11,
+          "timestamp_s": 273.55,
+          "frame_index": 2621,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（BED_EDGE）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 12,
+          "timestamp_s": 284.38,
+          "frame_index": 2727,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#78 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 78,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 13,
+          "timestamp_s": 289.02,
+          "frame_index": 2773,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#78 自主离开床区（累计自主离床 1 次）",
+          "track_id": 78,
+          "metrics": {
+            "bed_exit_count": 1,
+            "autonomous_bed_exit_count": 1
+          }
+        },
+        {
+          "event_id": 14,
+          "timestamp_s": 306.5,
+          "frame_index": 2946,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 1 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 1
+          }
+        },
+        {
+          "event_id": 15,
+          "timestamp_s": 306.5,
+          "frame_index": 2946,
+          "category": "fake_disability",
+          "event_type": "FAKE_DISABILITY_RISK",
+          "severity": "critical",
+          "title": "⚠ 疑似假失能（日常自主行动能力远超申报等级）",
+          "detail": "无陪护自主离床 1 次；自主离床后独自离开房间 1 次",
+          "track_id": null,
+          "metrics": {
+            "disability_level": "severe_bedridden",
+            "adl_mobility_index": 68,
+            "autonomous_upright_s": 3.4,
+            "autonomous_bed_exits": 1,
+            "peak_speed_px_s": 57.6
+          }
+        },
+        {
+          "event_id": 16,
+          "timestamp_s": 313.72,
+          "frame_index": 3017,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 17,
+          "timestamp_s": 316.39,
+          "frame_index": 3042,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#81 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.62）",
+          "track_id": 81,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.62,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.64
+          }
+        },
+        {
+          "event_id": 18,
+          "timestamp_s": 332.48,
+          "frame_index": 3201,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#81 出现快速下坠与水平倒地姿态（下坠评分 0.74，姿态 0.72）",
+          "track_id": 81,
+          "metrics": {
+            "descent_score": 0.74,
+            "posture_score": 0.72,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.62
+          }
+        },
+        {
+          "event_id": 19,
+          "timestamp_s": 338.07,
+          "frame_index": 3256,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#86 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.56）",
+          "track_id": 86,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.56,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 20,
+          "timestamp_s": 342.54,
+          "frame_index": 3301,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 21,
+          "timestamp_s": 350.1,
+          "frame_index": 3376,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 22,
+          "timestamp_s": 355.96,
+          "frame_index": 3434,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#88 自主离开床区（累计自主离床 2 次）",
+          "track_id": 88,
+          "metrics": {
+            "bed_exit_count": 2,
+            "autonomous_bed_exit_count": 2
+          }
+        },
+        {
+          "event_id": 23,
+          "timestamp_s": 359.57,
+          "frame_index": 3468,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#89 进入床区（此前状态：BED_EDGE）",
+          "track_id": 89,
+          "metrics": {
+            "prev_state": "BED_EDGE",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 24,
+          "timestamp_s": 371.87,
+          "frame_index": 3590,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 25,
+          "timestamp_s": 378.07,
+          "frame_index": 3652,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 26,
+          "timestamp_s": 389.68,
+          "frame_index": 3766,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#96 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 96,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 27,
+          "timestamp_s": 399.14,
+          "frame_index": 3860,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#96 自主离开床区（累计自主离床 3 次）",
+          "track_id": 96,
+          "metrics": {
+            "bed_exit_count": 3,
+            "autonomous_bed_exit_count": 3
+          }
+        },
+        {
+          "event_id": 28,
+          "timestamp_s": 407.65,
+          "frame_index": 3944,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#103 出现快速下坠与水平倒地姿态（下坠评分 0.60，姿态 0.68）",
+          "track_id": 103,
+          "metrics": {
+            "descent_score": 0.6,
+            "posture_score": 0.68,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.63
+          }
+        },
+        {
+          "event_id": 29,
+          "timestamp_s": 409.8,
+          "frame_index": 3966,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#106 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 106,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 30,
+          "timestamp_s": 427.01,
+          "frame_index": 4135,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#109 自主离开床区（累计自主离床 4 次）",
+          "track_id": 109,
+          "metrics": {
+            "bed_exit_count": 4,
+            "autonomous_bed_exit_count": 4
+          }
+        },
+        {
+          "event_id": 31,
+          "timestamp_s": 430.45,
+          "frame_index": 4169,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 2 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 2
+          }
+        },
+        {
+          "event_id": 32,
+          "timestamp_s": 437.07,
+          "frame_index": 4235,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#110 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 110,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.55
+          }
+        },
+        {
+          "event_id": 33,
+          "timestamp_s": 438.2,
+          "frame_index": 4247,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#110 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 110,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 34,
+          "timestamp_s": 447.67,
+          "frame_index": 4341,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#112 自主离开床区（累计自主离床 5 次）",
+          "track_id": 112,
+          "metrics": {
+            "bed_exit_count": 5,
+            "autonomous_bed_exit_count": 5
+          }
+        },
+        {
+          "event_id": 35,
+          "timestamp_s": 449.81,
+          "frame_index": 4363,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#116 出现快速下坠与水平倒地姿态（下坠评分 0.64，姿态 0.57）",
+          "track_id": 116,
+          "metrics": {
+            "descent_score": 0.64,
+            "posture_score": 0.57,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 36,
+          "timestamp_s": 454.46,
+          "frame_index": 4409,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#116 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.58）",
+          "track_id": 116,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.58,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 37,
+          "timestamp_s": 459.96,
+          "frame_index": 4464,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 3 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 3
+          }
+        },
+        {
+          "event_id": 38,
+          "timestamp_s": 464.96,
+          "frame_index": 4513,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人",
+          "detail": "目标离开视野（此前状态：OUT_OF_BED）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 39,
+          "timestamp_s": 471.41,
+          "frame_index": 4576,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#123 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 123,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 40,
+          "timestamp_s": 474.85,
+          "frame_index": 4609,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 41,
+          "timestamp_s": 486.97,
+          "frame_index": 4728,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#123 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.66）",
+          "track_id": 123,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.66,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.63
+          }
+        },
+        {
+          "event_id": 42,
+          "timestamp_s": 499.79,
+          "frame_index": 4855,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#123 自主离开床区（累计自主离床 6 次）",
+          "track_id": 123,
+          "metrics": {
+            "bed_exit_count": 6,
+            "autonomous_bed_exit_count": 6
+          }
+        },
+        {
+          "event_id": 43,
+          "timestamp_s": 502.37,
+          "frame_index": 4880,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#130 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 130,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 44,
+          "timestamp_s": 504.52,
+          "frame_index": 4902,
+          "category": "fake_service",
+          "event_type": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+          "severity": "critical",
+          "title": "护理核验结论：疑似假服务·快进快出时长不足",
+          "detail": "有效多人共现仅 8.6s（低于标准 15s），床边照护 8.6s",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 8.6,
+            "bedside_care_s": 8.6,
+            "bedside_ratio_pct": 100.0
+          }
+        },
+        {
+          "event_id": 45,
+          "timestamp_s": 508.48,
+          "frame_index": 4941,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#133 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.86）",
+          "track_id": 133,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.86,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.6
+          }
+        },
+        {
+          "event_id": 46,
+          "timestamp_s": 519.15,
+          "frame_index": 5047,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#136 自主离开床区（累计自主离床 7 次）",
+          "track_id": 136,
+          "metrics": {
+            "bed_exit_count": 7,
+            "autonomous_bed_exit_count": 7
+          }
+        },
+        {
+          "event_id": 47,
+          "timestamp_s": 520.26,
+          "frame_index": 5058,
+          "category": "bed",
+          "event_type": "SELF_ROOM_LEAVE",
+          "severity": "warn",
+          "title": "自主离床后独自离开房间",
+          "detail": "被照护人自主离床后离开监测视野，房间变为空房（累计 4 次）",
+          "track_id": null,
+          "metrics": {
+            "self_exit_room_leave_count": 4
+          }
+        },
+        {
+          "event_id": 48,
+          "timestamp_s": 521.9,
+          "frame_index": 5075,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#137 进入床区（此前状态：EMPTY）",
+          "track_id": 137,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 49,
+          "timestamp_s": 529.3,
+          "frame_index": 5147,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#139 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.61）",
+          "track_id": 139,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.61,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.64
+          }
+        },
+        {
+          "event_id": 50,
+          "timestamp_s": 529.98,
+          "frame_index": 5153,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#139 自主离开床区（累计自主离床 8 次）",
+          "track_id": 139,
+          "metrics": {
+            "bed_exit_count": 8,
+            "autonomous_bed_exit_count": 8
+          }
+        },
+        {
+          "event_id": 51,
+          "timestamp_s": 533.43,
+          "frame_index": 5188,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#141 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 141,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.54
+          }
+        },
+        {
+          "event_id": 52,
+          "timestamp_s": 541.08,
+          "frame_index": 5261,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 53,
+          "timestamp_s": 544.95,
+          "frame_index": 5299,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#143 进入床区（此前状态：BED_EDGE）",
+          "track_id": 143,
+          "metrics": {
+            "prev_state": "BED_EDGE",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 54,
+          "timestamp_s": 573.62,
+          "frame_index": 5584,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#154 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 154,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 2.44
+          }
+        },
+        {
+          "event_id": 55,
+          "timestamp_s": 577.83,
+          "frame_index": 5625,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#143 出现快速下坠与水平倒地姿态（下坠评分 0.62，姿态 0.82）",
+          "track_id": 143,
+          "metrics": {
+            "descent_score": 0.62,
+            "posture_score": 0.82,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.6
+          }
+        },
+        {
+          "event_id": 56,
+          "timestamp_s": 594.17,
+          "frame_index": 5787,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 33.5s，床边有效护理 29.5s（占比 88%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 33.5,
+            "bedside_care_s": 29.5,
+            "bedside_ratio_pct": 88.2
+          }
+        },
+        {
+          "event_id": 57,
+          "timestamp_s": 608.61,
+          "frame_index": 5931,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 58,
+          "timestamp_s": 625.64,
+          "frame_index": 6097,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#169 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.58）",
+          "track_id": 169,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.58,
+            "floor_score": 1.0,
+            "aspect_ratio": 1.54
+          }
+        },
+        {
+          "event_id": 59,
+          "timestamp_s": 627.62,
+          "frame_index": 6117,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#169 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.57）",
+          "track_id": 169,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.57,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.65
+          }
+        },
+        {
+          "event_id": 60,
+          "timestamp_s": 636.3,
+          "frame_index": 6204,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#170 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 170,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.56
+          }
+        },
+        {
+          "event_id": 61,
+          "timestamp_s": 668.54,
+          "frame_index": 6522,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 36.1s，床边有效护理 33.6s（占比 93%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 36.1,
+            "bedside_care_s": 33.6,
+            "bedside_ratio_pct": 93.1
+          }
+        },
+        {
+          "event_id": 62,
+          "timestamp_s": 694.61,
+          "frame_index": 6781,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 63,
+          "timestamp_s": 714.72,
+          "frame_index": 6980,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#196 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.64）",
+          "track_id": 196,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.64,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.64
+          }
+        },
+        {
+          "event_id": 64,
+          "timestamp_s": 720.75,
+          "frame_index": 7039,
+          "category": "bed",
+          "event_type": "AUTONOMOUS_BED_EXIT",
+          "severity": "warn",
+          "title": "单人自主离床",
+          "detail": "无陪护人员在场，目标 ID#188 自主离开床区（累计自主离床 9 次）",
+          "track_id": 188,
+          "metrics": {
+            "bed_exit_count": 9,
+            "autonomous_bed_exit_count": 9
+          }
+        },
+        {
+          "event_id": 65,
+          "timestamp_s": 732.54,
+          "frame_index": 7153,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#203 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 203,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 66,
+          "timestamp_s": 768.15,
+          "frame_index": 7503,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#207 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.62）",
+          "track_id": 207,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.62,
+            "floor_score": 1.0,
+            "aspect_ratio": 1.56
+          }
+        },
+        {
+          "event_id": 67,
+          "timestamp_s": 831.45,
+          "frame_index": 8125,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#229 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 1.00）",
+          "track_id": 229,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.52
+          }
+        },
+        {
+          "event_id": 68,
+          "timestamp_s": 855.72,
+          "frame_index": 8364,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 98.7s，床边有效护理 95.4s（占比 97%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 98.7,
+            "bedside_care_s": 95.4,
+            "bedside_ratio_pct": 96.6
+          }
+        },
+        {
+          "event_id": 69,
+          "timestamp_s": 867.07,
+          "frame_index": 8475,
+          "category": "fake_service",
+          "event_type": "CAREGIVER_VISIT_START",
+          "severity": "info",
+          "title": "检测到护理员/多人入场",
+          "detail": "房间持续出现 2 人共现，自动开启护理履约计时核验",
+          "track_id": null,
+          "metrics": {
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 70,
+          "timestamp_s": 889.0,
+          "frame_index": 8693,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#246 出现快速下坠与水平倒地姿态（下坠评分 0.58，姿态 1.00）",
+          "track_id": 246,
+          "metrics": {
+            "descent_score": 0.58,
+            "posture_score": 1.0,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.44
+          }
+        },
+        {
+          "event_id": 71,
+          "timestamp_s": 902.02,
+          "frame_index": 8822,
+          "category": "fall",
+          "event_type": "FALL_SUSPECTED",
+          "severity": "warn",
+          "title": "疑似跌倒（进入倒地滞留确认）",
+          "detail": "目标 ID#248 出现快速下坠与水平倒地姿态（下坠评分 1.00，姿态 0.84）",
+          "track_id": 248,
+          "metrics": {
+            "descent_score": 1.0,
+            "posture_score": 0.84,
+            "floor_score": 1.0,
+            "aspect_ratio": 0.6
+          }
+        },
+        {
+          "event_id": 72,
+          "timestamp_s": 932.81,
+          "frame_index": 9127,
+          "category": "fake_service",
+          "event_type": "VERIFIED_GENUINE",
+          "severity": "ok",
+          "title": "护理核验结论：核验通过·真实有效护理",
+          "detail": "多人共现 37.7s，床边有效护理 28.7s（占比 76%）",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 37.7,
+            "bedside_care_s": 28.7,
+            "bedside_ratio_pct": 76.3
+          }
+        },
+        {
+          "event_id": 73,
+          "timestamp_s": 959.22,
+          "frame_index": 9387,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        },
+        {
+          "event_id": 74,
+          "timestamp_s": 971.97,
+          "frame_index": 9512,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#259 进入床区（此前状态：OUT_OF_BED）",
+          "track_id": 259,
+          "metrics": {
+            "prev_state": "OUT_OF_BED",
+            "person_count": 2
+          }
+        },
+        {
+          "event_id": 75,
+          "timestamp_s": 975.83,
+          "frame_index": 9551,
+          "category": "bed",
+          "event_type": "ROOM_EMPTY",
+          "severity": "info",
+          "title": "房间无人 / 遮挡暂失",
+          "detail": "目标在床态（IN_BED）直接消失（可能为厚被遮挡，不计自主离房）",
+          "track_id": null,
+          "metrics": {}
+        }
+      ]
+    },
+    "frame_traces": []
+  },
+  "fps_stress": [
+    {
+      "target_fps": 5.0,
+      "subsampled_frames": 4206,
+      "effective_fps": 3.65,
+      "avg_proc_ms": 3.21,
+      "overall_verdict": "DETERMINISTIC_PASS",
+      "pillar_verdicts": {
+        "fake_disability": "DETERMINISTIC_PASS",
+        "fake_assessment": "DETERMINISTIC_PASS",
+        "fake_service": "DETERMINISTIC_PASS"
+      },
+      "confirmed_falls_total": 1,
+      "bed_occupancy_pct": 64.7,
+      "multi_person_s": 265.4,
+      "verdict_matches_native": false
+    },
+    {
+      "target_fps": 2.0,
+      "subsampled_frames": 2156,
+      "effective_fps": 1.87,
+      "avg_proc_ms": 3.1,
+      "overall_verdict": "DETERMINISTIC_FAIL",
+      "pillar_verdicts": {
+        "fake_disability": "REVIEW_REQUIRED",
+        "fake_assessment": "DETERMINISTIC_FAIL",
+        "fake_service": "DETERMINISTIC_PASS"
+      },
+      "confirmed_falls_total": 0,
+      "bed_occupancy_pct": 63.6,
+      "multi_person_s": 254.6,
+      "verdict_matches_native": false
+    }
+  ],
+  "findings": [
+    {
+      "severity": "ok",
+      "area": "硬件数据完整性",
+      "summary": "CRC-16 校验 100.00%，供电 VDD 与结温状态已核验",
+      "action": "原始帧链路可靠，可直接用于算法研发与合规存证。"
+    },
+    {
+      "severity": "warn",
+      "area": "热像底噪质量",
+      "summary": "时域噪声高达 1.57°C (1573 mK)，疑似 MI48 硬件降噪（STARK/MMS）未开启，会显著增加检测抖动并拉高 4G 上传码率",
+      "action": "优先在设备固件侧打开 MI48 硬件滤波（FILTER_2 STARK + MMS），可同步降低误检与 4G 流量。"
+    },
+    {
+      "severity": "info",
+      "area": "姿态防抖收益",
+      "summary": "单帧原始姿态切换 372 次，经时序防抖后降至 146 次（减少 226 次抖动）",
+      "action": "姿态防抖有效抑制了边界闪烁，同时保持跌倒检测独立即时响应。"
+    },
+    {
+      "severity": "warn",
+      "area": "降帧抗弱网压测",
+      "summary": "降帧至 5.0 FPS, 2.0 FPS 后三假结论与原始帧率出现偏差",
+      "action": "说明当前场景对帧率敏感（通常是短时离床或快进快出边缘案例），需检查对应片段阈值或加强低帧率跟踪。"
+    }
+  ],
+  "source_dir": "d:\\dev\\ts\\data\\samples\\ASH01202_20261216_1011_1031",
+  "invalid_size_bin_files": 0
+}

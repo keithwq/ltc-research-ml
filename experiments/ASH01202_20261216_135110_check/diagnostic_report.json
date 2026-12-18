@@ -1,0 +1,964 @@
+{
+  "scope_id": "ASH01202_20261216_135110",
+  "scope_name": "ASH01202_20261216_135110",
+  "audit_mode": "auto",
+  "profile_id": "demo_quick",
+  "config": {
+    "enabled": true,
+    "mount_mode": "side_angled",
+    "bed_roi": {
+      "x0": 28,
+      "y0": 22,
+      "x1": 81,
+      "y1": 115
+    },
+    "floor_zone_y_ratio": 0.62,
+    "human_temp_min_c": 22.0,
+    "human_temp_max_c": 41.5,
+    "head_core_min_c": 28.6,
+    "bed_blanket_core_min_c": 26.5,
+    "delta_bg_thresh_c": 2.0,
+    "min_blob_area": 28,
+    "max_blob_area": 12500,
+    "split_min_area": 520,
+    "min_head_sep_px": 22,
+    "head_valley_drop_c": 1.8,
+    "bg_warmup_s": 3.0,
+    "bg_alpha_steady": 0.012,
+    "static_fixture_age_s": 10.0,
+    "contour_filter_enabled": true,
+    "min_contour_score": 0.42,
+    "auto_denoise_high_noise": true,
+    "camera_handling_hot_frac": 0.18,
+    "track_max_dist_px": 32.0,
+    "track_min_confirm_frames": 3,
+    "track_max_lost_s": 0.85,
+    "trajectory_max_points": 36,
+    "bed_enter_overlap": 0.34,
+    "bed_exit_overlap": 0.14,
+    "bed_edge_overlap": 0.18,
+    "bed_debounce_s": 1.0,
+    "posture_debounce_s": 0.35,
+    "fall_enabled": true,
+    "fall_drop_vy_px_s": 22.0,
+    "fall_height_drop_ratio": 0.66,
+    "fall_aspect_lying": 1.15,
+    "fall_angle_lying_deg": 52.0,
+    "fall_immobility_px_s": 5.5,
+    "fall_confirm_s": 1.6,
+    "fall_recovery_s": 2.0,
+    "fall_score_threshold": 0.62,
+    "fall_max_immobile_step_s": 0.5,
+    "fall_min_confirm_hits": 2,
+    "disability_level": "severe_bedridden",
+    "fake_disability_walk_s": 7.0,
+    "fake_disability_speed_px_s": 11.0,
+    "fake_disability_bed_exit_limit": 1,
+    "fake_disability_min_bed_pct": 55.0,
+    "bed_chain_empty_grace_s": 1.5,
+    "assess_min_duration_s": 12.0,
+    "assess_min_exam_ratio": 0.25,
+    "assess_rebound_window_s": 45.0,
+    "assess_rebound_walk_s": 3.5,
+    "service_min_duration_s": 15.0,
+    "service_min_bedside_ratio": 0.35,
+    "service_auto_gap_close_s": 10.0,
+    "bedside_proximity_px": 38.0,
+    "caregiver_min_motion_px_s": 2.5,
+    "radar_require_range_verified": false
+  },
+  "hardware": {
+    "total_frames": 581,
+    "crc_ok_count": 581,
+    "crc_pass_rate_pct": 100.0,
+    "reboots_detected": 0,
+    "elapsed_sensor_s": 59.32,
+    "sensor_internal_fps": 11.63,
+    "effective_received_fps": 9.78,
+    "fc_step_median": 1.0,
+    "fc_step_max": 3,
+    "vdd": {
+      "min_v": 3.3363,
+      "mean_v": 3.3368,
+      "max_v": 3.3373,
+      "ripple_mv": 1.0,
+      "within_normal_3v2_3v4": true,
+      "within_precision_3v30_10mv": false
+    },
+    "die_temp_c": {
+      "start_c": 32.25,
+      "end_c": 32.22,
+      "min_c": 32.21,
+      "max_c": 32.28,
+      "drift_c": 0.07
+    },
+    "scene_temp_c": {
+      "min_c": 1.45,
+      "mean_c": 15.5,
+      "max_c": 34.95
+    },
+    "outlier_pixels": {
+      "threshold_c": 3.0,
+      "candidate_count": 0,
+      "spatial_outlier_count": 0,
+      "stuck_count": 0,
+      "spec_limit": 200,
+      "within_spec": true,
+      "top_outliers": []
+    }
+  },
+  "noise": {
+    "pairs_used": 40,
+    "noise_std_c": 1.573,
+    "noise_mk": 1572.5,
+    "grade": "HIGH_NOISE_UNFILTERED",
+    "note": "时域噪声高达 1.57°C (1573 mK)，疑似 MI48 硬件降噪（STARK/MMS）未开启，会显著增加检测抖动并拉高 4G 上传码率"
+  },
+  "native_run": {
+    "frame_count": 581,
+    "wall_compute_s": 3.457,
+    "avg_proc_ms": 5.87,
+    "p95_proc_ms": 7.5,
+    "estimated_streams_per_cpu_core_5fps": 23,
+    "estimated_streams_per_cpu_core_2fps": 59,
+    "integrity": {
+      "total_frames": 581,
+      "elapsed_s": 59.52,
+      "effective_fps": 9.76,
+      "crc_verified_frames": 581,
+      "crc_ok_frames": 581,
+      "crc_pass_rate_pct": 100.0,
+      "vdd_anomaly_frames": 0,
+      "tdie_anomaly_frames": 0,
+      "occluded_frames": 0,
+      "occluded_pct": 0.0,
+      "saturated_frames": 0,
+      "saturated_pct": 0.0,
+      "max_gap_s": 0.26,
+      "gap_count_gt_2s": 0,
+      "reboots_detected": 0,
+      "first_frame_counter": 21835,
+      "last_frame_counter": 22525,
+      "stream_digest_sha256": "0f1bbcb9254c37454ead3c75c853fe4e9ae99c8014a63170179af4c3732e31ec"
+    },
+    "presence": {
+      "empty_pct": 0.3,
+      "single_pct": 79.2,
+      "multi_pct": 20.5,
+      "max_persons": 4,
+      "avg_persons": 1.27
+    },
+    "stability": {
+      "total_confirmed_tracks": 8,
+      "short_fragment_tracks_lt_1_5s": 0,
+      "coasting_track_frame_pct": 9.0,
+      "raw_posture_switches": 7,
+      "stabilized_posture_switches": 3,
+      "rejected_non_human_frames": 3
+    },
+    "bed": {
+      "state": "IN_BED",
+      "state_duration_s": 59.2,
+      "bed_calibrated": true,
+      "in_bed_s": 58.9,
+      "bed_edge_s": 0.0,
+      "out_of_bed_s": 0.0,
+      "empty_s": 0.6,
+      "bed_occupancy_pct": 98.9,
+      "bed_exit_count": 0,
+      "autonomous_bed_exit_count": 0,
+      "self_exit_room_leave_count": 0
+    },
+    "fall": {
+      "state": "NORMAL",
+      "confirmed_falls_total": 0
+    },
+    "ltc": {
+      "monitored_s": 59.5,
+      "max_concurrent_persons": 4,
+      "total_multi_person_s": 6.9,
+      "total_bedside_care_s": 6.2,
+      "fake_disability": {
+        "disability_level": "severe_bedridden",
+        "verdict": "NORMAL_CONSISTENT",
+        "verdict_label": "失能表现吻合",
+        "adl_mobility_index": 0,
+        "autonomous_upright_s": 0.0,
+        "bed_linked_upright_s": 0.0,
+        "unlinked_solo_upright_s": 0.0,
+        "autonomous_off_bed_s": 0.0,
+        "autonomous_distance_px": 0.0,
+        "peak_autonomous_speed_px_s": 0.0,
+        "spatial_cells_covered": 0,
+        "reasons": []
+      },
+      "fake_assessment": {
+        "active": false,
+        "verdict": "NO_ASSESSMENT",
+        "verdict_label": "未启动评估核验",
+        "reasons": [],
+        "staged_rebound_detected": false,
+        "rebound_watch_remaining_s": 0.0,
+        "rebound_walk_s": 0.0,
+        "session_s": 0.0,
+        "multi_person_s": 0.0,
+        "bedside_exam_s": 0.0,
+        "exam_ratio_pct": 0.0,
+        "min_duration_req_s": 12.0
+      },
+      "fake_service": {
+        "active": false,
+        "manual": false,
+        "verdict": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+        "verdict_label": "疑似假服务·无护理员入户",
+        "reasons": [
+          "全程未检测到 ≥2 人有效共现（仅 0.0s），疑似代打卡/未上门"
+        ],
+        "session_s": 0.0,
+        "multi_person_s": 0.0,
+        "single_person_s": 0.0,
+        "bedside_care_s": 0.0,
+        "bedside_ratio_pct": 0.0,
+        "patient_response_s": 0.0,
+        "caregiver_avg_speed": 0.0,
+        "max_persons": 0,
+        "active_quarters": 0,
+        "bedside_quarters": 0,
+        "quarters_bedside_s": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "min_duration_req_s": 15.0,
+        "min_bedside_ratio_pct": 35.0
+      },
+      "completed_service_count": 0,
+      "completed_assessment_count": 0
+    },
+    "events": [
+      {
+        "event_id": 1,
+        "timestamp_s": 0.72,
+        "frame_index": 5,
+        "category": "bed",
+        "event_type": "BED_ENTER",
+        "severity": "info",
+        "title": "进入床区（在床）",
+        "detail": "目标 ID#1 进入床区（此前状态：EMPTY）",
+        "track_id": 1,
+        "metrics": {
+          "prev_state": "EMPTY",
+          "person_count": 1
+        }
+      },
+      {
+        "event_id": 2,
+        "timestamp_s": 59.52,
+        "frame_index": 580,
+        "category": "fake_service",
+        "event_type": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+        "severity": "critical",
+        "title": "护理核验结论：疑似假服务·无护理员入户",
+        "detail": "全程未检测到 ≥2 人有效共现（仅 0.0s），疑似代打卡/未上门",
+        "track_id": null,
+        "metrics": {
+          "multi_person_s": 0.0,
+          "bedside_care_s": 0.0,
+          "bedside_ratio_pct": 0.0
+        }
+      }
+    ],
+    "compliance_demo": {
+      "engine_version": "LTC-DETERMINISTIC-V1.0",
+      "certificate_id": "LTC-20261216-16F6898E6EC8",
+      "audit_fingerprint_sha256": "16f6898e6ec850bd53e481a550f21e0ee2358915f30dafaa06b0280a1b0dde8a",
+      "generated_at_iso": "2026-12-16T06:11:35.822976+00:00",
+      "scope_id": "ASH01202_20261216_135110",
+      "scope_name": "ASH01202_20261216_135110",
+      "audit_mode": "auto",
+      "profile": {
+        "profile_id": "demo_quick",
+        "name": "快速核验标准（短样本 / 现场演示）",
+        "description": "适配 15~120 秒实测或仿真片段的确定性规则集，完整执行 5 项防篡改门禁、床链假失能核验、评估反差排查与服务履约分段核验。",
+        "min_crc_pass_rate_pct": 99.0,
+        "max_occluded_pct": 10.0,
+        "max_saturated_pct": 6.0,
+        "min_eval_duration_s": 8.0,
+        "min_effective_fps": 1.0,
+        "fd_hard_bed_linked_walk_s": 5.5,
+        "fd_hard_bed_exits": 1,
+        "fd_soft_unlinked_walk_s": 6.0,
+        "fd_min_bed_occupancy_pct": 55.0,
+        "fd_peak_speed_px_s": 10.5,
+        "fa_min_duration_s": 12.0,
+        "fa_hard_short_ratio": 0.5,
+        "fa_min_exam_ratio": 0.25,
+        "fa_hard_no_exam_ratio": 0.1,
+        "fa_rebound_window_s": 45.0,
+        "fa_rebound_walk_s": 3.5,
+        "fs_min_duration_s": 12.0,
+        "fs_hard_short_ratio": 0.55,
+        "fs_min_bedside_ratio": 0.35,
+        "fs_hard_idle_ratio": 0.15,
+        "fs_min_bedside_quarters": 2,
+        "fs_min_presence_floor_s": 2.0
+      },
+      "overall_verdict": "DETERMINISTIC_PASS",
+      "overall_verdict_label": "确定性合规",
+      "tamper_detected": false,
+      "integrity_sufficient": true,
+      "integrity": {
+        "total_frames": 581,
+        "elapsed_s": 59.52,
+        "effective_fps": 9.76,
+        "crc_verified_frames": 581,
+        "crc_ok_frames": 581,
+        "crc_pass_rate_pct": 100.0,
+        "vdd_anomaly_frames": 0,
+        "tdie_anomaly_frames": 0,
+        "occluded_frames": 0,
+        "occluded_pct": 0.0,
+        "saturated_frames": 0,
+        "saturated_pct": 0.0,
+        "max_gap_s": 0.26,
+        "gap_count_gt_2s": 0,
+        "reboots_detected": 0,
+        "first_frame_counter": 21835,
+        "last_frame_counter": 22525,
+        "stream_digest_sha256": "0f1bbcb9254c37454ead3c75c853fe4e9ae99c8014a63170179af4c3732e31ec"
+      },
+      "data_gates": [
+        {
+          "clause_id": "G1_CRC_INTEGRITY",
+          "name": "硬件帧 CRC-16 完整性校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "≥ 99.0%",
+          "observed": "100.00% (581 帧已验)",
+          "explanation": "原始 SPI 帧头 CRC-16/CCITT-FALSE 校验通过，数据链路无篡改与错包",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G2_SENSOR_HEALTH",
+          "name": "传感器供电与结温健康校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "异常帧率 ≤ 2.0% (VDD 3.0~3.6V)",
+          "observed": "VDD异常 0 帧 · Tdie异常 0 帧 (0.0%)",
+          "explanation": "MI48xx 供电与芯片结温处于规范工作区间",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G3_ANTI_OCCLUSION",
+          "name": "镜头防遮挡与防热饱和作弊检测",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "遮挡 ≤ 10% 且热饱和 ≤ 6%",
+          "observed": "低梯度遮挡 0.0% · 高温饱和 0.0%",
+          "explanation": "全程视野空间热梯度正常，未发现镜头遮挡或人为遮盖",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G4_COVERAGE_SUFFICIENCY",
+          "name": "有效观测时长与帧率完备性",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "时长 ≥ 8s 且 ≥ 1.0 FPS",
+          "observed": "时长 59.5s · 有效帧率 9.76 FPS (581 帧)",
+          "explanation": "观测窗口时长与帧率满足确定性规则样本量门槛",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G5_CALIBRATION_READY",
+          "name": "床位监控区（Bed ROI）标定校验",
+          "level": "SOFT",
+          "status": "PASS",
+          "threshold": "已标定有效床区像素坐标",
+          "observed": "已标定床区",
+          "explanation": "已完成床区标定，支持在离床轨迹与床边护理精准判定",
+          "evidence_frames": []
+        }
+      ],
+      "pillars": {
+        "fake_disability": {
+          "verdict": "DETERMINISTIC_PASS",
+          "verdict_label": "确定性合规",
+          "objective_adl_reference": {
+            "tier_code": "BEDRIDDEN_CONSISTENT_REF_3_5",
+            "tier_label": "重度卧床依赖特征（参考 3~5 级重度失能移动特征）",
+            "summary": "全程在床率 98.9%，未观测到无陪护自主离床行走，物理运动特征与重度失能申报一致。"
+          },
+          "metrics": {
+            "disability_level": "severe_bedridden",
+            "verdict": "NORMAL_CONSISTENT",
+            "verdict_label": "失能表现吻合",
+            "adl_mobility_index": 0,
+            "autonomous_upright_s": 0.0,
+            "bed_linked_upright_s": 0.0,
+            "unlinked_solo_upright_s": 0.0,
+            "autonomous_off_bed_s": 0.0,
+            "autonomous_distance_px": 0.0,
+            "peak_autonomous_speed_px_s": 0.0,
+            "spatial_cells_covered": 0,
+            "reasons": []
+          },
+          "clauses": [
+            {
+              "clause_id": "FD_H1_BED_LINKED_WALK",
+              "name": "重度卧床·无陪护床链连续离床行走（硬证据）",
+              "level": "HARD",
+              "status": "PASS",
+              "threshold": "床链自主直立 < 6s 且自主离床 < 1 次",
+              "observed": "床链直立 0.0s · 自主离床 0 次 · 独自离房 0 次",
+              "explanation": "未观测到无陪护从床区自主起身并持续直立行走行为",
+              "evidence_frames": []
+            },
+            {
+              "clause_id": "FD_S1_UNLINKED_SOLO_WALK",
+              "name": "非床链单人室内直立活动（防误判分离条款）",
+              "level": "SOFT",
+              "status": "PASS",
+              "threshold": "< 6s",
+              "observed": "0.0s（总单人直立 0.0s）",
+              "explanation": "无异常非床链单人活动",
+              "evidence_frames": []
+            },
+            {
+              "clause_id": "FD_S2_BED_OCCUPANCY_BASELINE",
+              "name": "重度卧床在床率基线核对",
+              "level": "SOFT",
+              "status": "PASS",
+              "threshold": "在床率 ≥ 55%",
+              "observed": "在床率 98.9% · ADL 机动指数 0/100",
+              "explanation": "在床占比与重度失能卧床基线吻合",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_assessment": {
+          "verdict": "DETERMINISTIC_PASS",
+          "verdict_label": "确定性合规",
+          "metrics": {
+            "active": false,
+            "verdict": "NO_ASSESSMENT",
+            "verdict_label": "未启动评估核验",
+            "reasons": [],
+            "staged_rebound_detected": false,
+            "rebound_watch_remaining_s": 0.0,
+            "rebound_walk_s": 0.0,
+            "session_s": 0.0,
+            "multi_person_s": 0.0,
+            "bedside_exam_s": 0.0,
+            "exam_ratio_pct": 0.0,
+            "min_duration_req_s": 12.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FA_H3_STAGED_REBOUND",
+              "name": "评估离场反差核验（防“演戏装失能”）",
+              "level": "HARD",
+              "status": "PASS",
+              "threshold": "访客/评估员离开 45s 内不出现无协助起身直立 ≥ 3.5s",
+              "observed": "未检出评估离场后瞬间自主起身反差",
+              "explanation": "未发现评估前后行为剧烈反差",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_service": {
+          "verdict": "DETERMINISTIC_PASS",
+          "verdict_label": "确定性合规",
+          "metrics": {
+            "active": false,
+            "manual": false,
+            "verdict": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+            "verdict_label": "疑似假服务·无护理员入户",
+            "reasons": [
+              "全程未检测到 ≥2 人有效共现（仅 0.0s），疑似代打卡/未上门"
+            ],
+            "session_s": 0.0,
+            "multi_person_s": 0.0,
+            "single_person_s": 0.0,
+            "bedside_care_s": 0.0,
+            "bedside_ratio_pct": 0.0,
+            "patient_response_s": 0.0,
+            "caregiver_avg_speed": 0.0,
+            "max_persons": 0,
+            "active_quarters": 0,
+            "bedside_quarters": 0,
+            "quarters_bedside_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_duration_req_s": 15.0,
+            "min_bedside_ratio_pct": 35.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FS_INFO_NO_ORDER_OBSERVED",
+              "name": "当前时段上门护理事件检测",
+              "level": "INFO",
+              "status": "PASS",
+              "threshold": "非护理工单模式",
+              "observed": "多人共现 0.0s（未检测到护理入户）",
+              "explanation": "当前为日常综合监测模式且本时段无护理员入户记录；如需核验代打卡请切换「护理工单核验」模式",
+              "evidence_frames": []
+            }
+          ]
+        }
+      },
+      "stakeholder_views": {
+        "medical_insurance": {
+          "role": "医保部门（基金监管与支付裁定）",
+          "decision_code": "APPROVE_SETTLEMENT",
+          "decision_label": "确定性合规 · 建议核准基金结算",
+          "risk_level": "low",
+          "action_recommendation": "设备链完整性校验、防遮挡校验与三假核心规则全部通过，具备客观物理证据支撑，建议直接核准支付并归档凭证。"
+        },
+        "insurer_assessor": {
+          "role": "商保公司 / 评估公司（失能核保与评估质控）",
+          "decision_code": "ASSESSMENT_VERIFIED_COMPLIANT",
+          "decision_label": "失能特征与评估过程确定性合规（可作核保免责凭证）",
+          "risk_level": "low",
+          "objective_adl_reference": {
+            "tier_code": "BEDRIDDEN_CONSISTENT_REF_3_5",
+            "tier_label": "重度卧床依赖特征（参考 3~5 级重度失能移动特征）",
+            "summary": "全程在床率 98.9%，未观测到无陪护自主离床行走，物理运动特征与重度失能申报一致。"
+          },
+          "action_recommendation": "被评估人物理运动特征与申报失能等级吻合，评估过程及离场反差核验均无异常，本报告可作为评估公司合规免责附件归档。"
+        },
+        "service_provider": {
+          "role": "第三方服务公司（上门护理履约与防拒付自证）",
+          "decision_code": "SLA_FULFILLED_CERTIFIED",
+          "decision_label": "履约确定性达标 · 已生成防拒付结算自证凭证",
+          "risk_level": "low",
+          "action_recommendation": "护理员入户时长、床边有效照护占比与分段均匀度均满足 SLA 标准，本核验单可作为向医保/商保申领结算及抗辩无故拒付的确定性电子凭证。"
+        }
+      },
+      "bed_summary": {
+        "state": "IN_BED",
+        "state_duration_s": 59.2,
+        "bed_calibrated": true,
+        "in_bed_s": 58.9,
+        "bed_edge_s": 0.0,
+        "out_of_bed_s": 0.0,
+        "empty_s": 0.6,
+        "bed_occupancy_pct": 98.9,
+        "bed_exit_count": 0,
+        "autonomous_bed_exit_count": 0,
+        "self_exit_room_leave_count": 0
+      },
+      "fall_summary": {
+        "state": "NORMAL",
+        "confirmed_falls_total": 0
+      },
+      "physical_boundaries": [
+        "【可确定性证明】① 设备原始帧 CRC-16 无篡改与在线时长；② 镜头是否被遮挡/热饱和；③ 房间在场人数、多人共现精确时长与四分段分布；④ 已标定床区下的在离床轨迹、床边近身照护动作及从床起身后的连续直立行走能力；⑤ 评估员离场后瞬间起身走动的行为反差；⑥ 地面跌倒事件。",
+        "【物理边界与协同补齐】热成像为无隐私低分辨率（160×120）辐射轮廓，不采集人脸，故无法单靠热像辨认“进门护理员/评估员的实名身份”及“非床链单人走动者是否为家属”。实际落地须将本设备时间戳与工单系统的「实名定位/NFC打卡」绑定，即可闭环 100% 实名+实景确定性监管。"
+      ],
+      "events": [
+        {
+          "event_id": 1,
+          "timestamp_s": 0.72,
+          "frame_index": 5,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#1 进入床区（此前状态：EMPTY）",
+          "track_id": 1,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 2,
+          "timestamp_s": 59.52,
+          "frame_index": 580,
+          "category": "fake_service",
+          "event_type": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+          "severity": "critical",
+          "title": "护理核验结论：疑似假服务·无护理员入户",
+          "detail": "全程未检测到 ≥2 人有效共现（仅 0.0s），疑似代打卡/未上门",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 0.0,
+            "bedside_care_s": 0.0,
+            "bedside_ratio_pct": 0.0
+          }
+        }
+      ]
+    },
+    "compliance_prod": {
+      "engine_version": "LTC-DETERMINISTIC-V1.0",
+      "certificate_id": "LTC-20261216-0AAABDC3FB13",
+      "audit_fingerprint_sha256": "0aaabdc3fb1323ac47561fa9a39a1a0fa1d12ae27e2e3f077544147b57b004d3",
+      "generated_at_iso": "2026-12-16T06:11:35.823106+00:00",
+      "scope_id": "ASH01202_20261216_135110",
+      "scope_name": "ASH01202_20261216_135110",
+      "audit_mode": "auto",
+      "profile": {
+        "profile_id": "production_ltc",
+        "name": "医保/商保正式监管标准（长护险落地版）",
+        "description": "对齐国家长护险上门护理（30分钟工单）、现场失能评估（10~15分钟）及重度失能日常卧床稽核实务标准的严格确定性规则集。",
+        "min_crc_pass_rate_pct": 99.5,
+        "max_occluded_pct": 8.0,
+        "max_saturated_pct": 5.0,
+        "min_eval_duration_s": 300.0,
+        "min_effective_fps": 1.0,
+        "fd_hard_bed_linked_walk_s": 25.0,
+        "fd_hard_bed_exits": 2,
+        "fd_soft_unlinked_walk_s": 20.0,
+        "fd_min_bed_occupancy_pct": 65.0,
+        "fd_peak_speed_px_s": 12.0,
+        "fa_min_duration_s": 600.0,
+        "fa_hard_short_ratio": 0.35,
+        "fa_min_exam_ratio": 0.25,
+        "fa_hard_no_exam_ratio": 0.1,
+        "fa_rebound_window_s": 300.0,
+        "fa_rebound_walk_s": 15.0,
+        "fs_min_duration_s": 1800.0,
+        "fs_hard_short_ratio": 0.5,
+        "fs_min_bedside_ratio": 0.35,
+        "fs_hard_idle_ratio": 0.15,
+        "fs_min_bedside_quarters": 3,
+        "fs_min_presence_floor_s": 15.0
+      },
+      "overall_verdict": "INCONCLUSIVE",
+      "overall_verdict_label": "证据不足 · 暂不判定",
+      "tamper_detected": false,
+      "integrity_sufficient": false,
+      "integrity": {
+        "total_frames": 581,
+        "elapsed_s": 59.52,
+        "effective_fps": 9.76,
+        "crc_verified_frames": 581,
+        "crc_ok_frames": 581,
+        "crc_pass_rate_pct": 100.0,
+        "vdd_anomaly_frames": 0,
+        "tdie_anomaly_frames": 0,
+        "occluded_frames": 0,
+        "occluded_pct": 0.0,
+        "saturated_frames": 0,
+        "saturated_pct": 0.0,
+        "max_gap_s": 0.26,
+        "gap_count_gt_2s": 0,
+        "reboots_detected": 0,
+        "first_frame_counter": 21835,
+        "last_frame_counter": 22525,
+        "stream_digest_sha256": "0f1bbcb9254c37454ead3c75c853fe4e9ae99c8014a63170179af4c3732e31ec"
+      },
+      "data_gates": [
+        {
+          "clause_id": "G1_CRC_INTEGRITY",
+          "name": "硬件帧 CRC-16 完整性校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "≥ 99.5%",
+          "observed": "100.00% (581 帧已验)",
+          "explanation": "原始 SPI 帧头 CRC-16/CCITT-FALSE 校验通过，数据链路无篡改与错包",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G2_SENSOR_HEALTH",
+          "name": "传感器供电与结温健康校验",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "异常帧率 ≤ 2.0% (VDD 3.0~3.6V)",
+          "observed": "VDD异常 0 帧 · Tdie异常 0 帧 (0.0%)",
+          "explanation": "MI48xx 供电与芯片结温处于规范工作区间",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G3_ANTI_OCCLUSION",
+          "name": "镜头防遮挡与防热饱和作弊检测",
+          "level": "HARD",
+          "status": "PASS",
+          "threshold": "遮挡 ≤ 8% 且热饱和 ≤ 5%",
+          "observed": "低梯度遮挡 0.0% · 高温饱和 0.0%",
+          "explanation": "全程视野空间热梯度正常，未发现镜头遮挡或人为遮盖",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G4_COVERAGE_SUFFICIENCY",
+          "name": "有效观测时长与帧率完备性",
+          "level": "HARD",
+          "status": "FAIL",
+          "threshold": "时长 ≥ 300s 且 ≥ 1.0 FPS",
+          "observed": "时长 59.5s · 有效帧率 9.76 FPS (581 帧)",
+          "explanation": "当前采集时长(59.5s)或帧率不足当前规则集最低门槛(300s)，暂不出具确定性裁定",
+          "evidence_frames": []
+        },
+        {
+          "clause_id": "G5_CALIBRATION_READY",
+          "name": "床位监控区（Bed ROI）标定校验",
+          "level": "SOFT",
+          "status": "PASS",
+          "threshold": "已标定有效床区像素坐标",
+          "observed": "已标定床区",
+          "explanation": "已完成床区标定，支持在离床轨迹与床边护理精准判定",
+          "evidence_frames": []
+        }
+      ],
+      "pillars": {
+        "fake_disability": {
+          "verdict": "INCONCLUSIVE",
+          "verdict_label": "证据不足 · 暂不判定",
+          "objective_adl_reference": {
+            "tier_code": "BEDRIDDEN_CONSISTENT_REF_3_5",
+            "tier_label": "重度卧床依赖特征（参考 3~5 级重度失能移动特征）",
+            "summary": "全程在床率 98.9%，未观测到无陪护自主离床行走，物理运动特征与重度失能申报一致。"
+          },
+          "metrics": {
+            "disability_level": "severe_bedridden",
+            "verdict": "NORMAL_CONSISTENT",
+            "verdict_label": "失能表现吻合",
+            "adl_mobility_index": 0,
+            "autonomous_upright_s": 0.0,
+            "bed_linked_upright_s": 0.0,
+            "unlinked_solo_upright_s": 0.0,
+            "autonomous_off_bed_s": 0.0,
+            "autonomous_distance_px": 0.0,
+            "peak_autonomous_speed_px_s": 0.0,
+            "spatial_cells_covered": 0,
+            "reasons": []
+          },
+          "clauses": [
+            {
+              "clause_id": "FD_GATE_BLOCKED",
+              "name": "前置数据完整性门禁",
+              "level": "HARD",
+              "status": "SKIPPED",
+              "threshold": "有效时长 ≥ 300s 且链路健康",
+              "observed": "时长 59.52s / CRC 100.0%",
+              "explanation": "前置硬件完整性或观测时长不足，不对失能真实性下确定性定论",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_assessment": {
+          "verdict": "INCONCLUSIVE",
+          "verdict_label": "证据不足 · 暂不判定",
+          "metrics": {
+            "active": false,
+            "verdict": "NO_ASSESSMENT",
+            "verdict_label": "未启动评估核验",
+            "reasons": [],
+            "staged_rebound_detected": false,
+            "rebound_watch_remaining_s": 0.0,
+            "rebound_walk_s": 0.0,
+            "session_s": 0.0,
+            "multi_person_s": 0.0,
+            "bedside_exam_s": 0.0,
+            "exam_ratio_pct": 0.0,
+            "min_duration_req_s": 12.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FA_GATE_BLOCKED",
+              "name": "前置数据完整性门禁",
+              "level": "HARD",
+              "status": "SKIPPED",
+              "threshold": "有效时长 ≥ 300s",
+              "observed": "59.52s",
+              "explanation": "观测数据不满足前置门禁，不对评估合规性下确定性结论",
+              "evidence_frames": []
+            }
+          ]
+        },
+        "fake_service": {
+          "verdict": "INCONCLUSIVE",
+          "verdict_label": "证据不足 · 暂不判定",
+          "metrics": {
+            "active": false,
+            "manual": false,
+            "verdict": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+            "verdict_label": "疑似假服务·无护理员入户",
+            "reasons": [
+              "全程未检测到 ≥2 人有效共现（仅 0.0s），疑似代打卡/未上门"
+            ],
+            "session_s": 0.0,
+            "multi_person_s": 0.0,
+            "single_person_s": 0.0,
+            "bedside_care_s": 0.0,
+            "bedside_ratio_pct": 0.0,
+            "patient_response_s": 0.0,
+            "caregiver_avg_speed": 0.0,
+            "max_persons": 0,
+            "active_quarters": 0,
+            "bedside_quarters": 0,
+            "quarters_bedside_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "min_duration_req_s": 15.0,
+            "min_bedside_ratio_pct": 35.0
+          },
+          "clauses": [
+            {
+              "clause_id": "FS_GATE_BLOCKED",
+              "name": "前置数据完整性门禁",
+              "level": "HARD",
+              "status": "SKIPPED",
+              "threshold": "有效时长 ≥ 300s",
+              "observed": "59.52s",
+              "explanation": "观测数据不满足前置门禁，暂不对护理服务履约下确定性结论",
+              "evidence_frames": []
+            }
+          ]
+        }
+      },
+      "stakeholder_views": {
+        "medical_insurance": {
+          "role": "医保部门（基金监管与支付裁定）",
+          "decision_code": "INCONCLUSIVE_RECOLLECT",
+          "decision_label": "证据不足 · 不予违规定性（需补采或核查设备）",
+          "risk_level": "inconclusive",
+          "action_recommendation": "当前数据未达到前置门禁（采集时长不足、硬件异常或未标定床区），严禁仅凭残缺片段作拒付或违规处分，建议延长采集窗口或完成床区标定后复核。"
+        },
+        "insurer_assessor": {
+          "role": "商保公司 / 评估公司（失能核保与评估质控）",
+          "decision_code": "ASSESSMENT_INSUFFICIENT_DATA",
+          "decision_label": "样本不足 · 暂不出具客观定级建议",
+          "risk_level": "inconclusive",
+          "objective_adl_reference": {
+            "tier_code": "BEDRIDDEN_CONSISTENT_REF_3_5",
+            "tier_label": "重度卧床依赖特征（参考 3~5 级重度失能移动特征）",
+            "summary": "全程在床率 98.9%，未观测到无陪护自主离床行走，物理运动特征与重度失能申报一致。"
+          },
+          "action_recommendation": "请先标定床位监控区并满足最低连续观测时长后再出具客观失能等级佐证。"
+        },
+        "service_provider": {
+          "role": "第三方服务公司（上门护理履约与防拒付自证）",
+          "decision_code": "SLA_DATA_INCOMPLETE",
+          "decision_label": "采集窗口不足 · 暂无法签发履约凭证",
+          "risk_level": "inconclusive",
+          "action_recommendation": "当前采集时长未达标或设备链路不完整，请核查现场 4G 网络及设备在线状态。"
+        }
+      },
+      "bed_summary": {
+        "state": "IN_BED",
+        "state_duration_s": 59.2,
+        "bed_calibrated": true,
+        "in_bed_s": 58.9,
+        "bed_edge_s": 0.0,
+        "out_of_bed_s": 0.0,
+        "empty_s": 0.6,
+        "bed_occupancy_pct": 98.9,
+        "bed_exit_count": 0,
+        "autonomous_bed_exit_count": 0,
+        "self_exit_room_leave_count": 0
+      },
+      "fall_summary": {
+        "state": "NORMAL",
+        "confirmed_falls_total": 0
+      },
+      "physical_boundaries": [
+        "【可确定性证明】① 设备原始帧 CRC-16 无篡改与在线时长；② 镜头是否被遮挡/热饱和；③ 房间在场人数、多人共现精确时长与四分段分布；④ 已标定床区下的在离床轨迹、床边近身照护动作及从床起身后的连续直立行走能力；⑤ 评估员离场后瞬间起身走动的行为反差；⑥ 地面跌倒事件。",
+        "【物理边界与协同补齐】热成像为无隐私低分辨率（160×120）辐射轮廓，不采集人脸，故无法单靠热像辨认“进门护理员/评估员的实名身份”及“非床链单人走动者是否为家属”。实际落地须将本设备时间戳与工单系统的「实名定位/NFC打卡」绑定，即可闭环 100% 实名+实景确定性监管。"
+      ],
+      "events": [
+        {
+          "event_id": 1,
+          "timestamp_s": 0.72,
+          "frame_index": 5,
+          "category": "bed",
+          "event_type": "BED_ENTER",
+          "severity": "info",
+          "title": "进入床区（在床）",
+          "detail": "目标 ID#1 进入床区（此前状态：EMPTY）",
+          "track_id": 1,
+          "metrics": {
+            "prev_state": "EMPTY",
+            "person_count": 1
+          }
+        },
+        {
+          "event_id": 2,
+          "timestamp_s": 59.52,
+          "frame_index": 580,
+          "category": "fake_service",
+          "event_type": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+          "severity": "critical",
+          "title": "护理核验结论：疑似假服务·无护理员入户",
+          "detail": "全程未检测到 ≥2 人有效共现（仅 0.0s），疑似代打卡/未上门",
+          "track_id": null,
+          "metrics": {
+            "multi_person_s": 0.0,
+            "bedside_care_s": 0.0,
+            "bedside_ratio_pct": 0.0
+          }
+        }
+      ]
+    },
+    "frame_traces": []
+  },
+  "fps_stress": [
+    {
+      "target_fps": 5.0,
+      "subsampled_frames": 216,
+      "effective_fps": 3.63,
+      "avg_proc_ms": 5.84,
+      "overall_verdict": "DETERMINISTIC_PASS",
+      "pillar_verdicts": {
+        "fake_disability": "DETERMINISTIC_PASS",
+        "fake_assessment": "DETERMINISTIC_PASS",
+        "fake_service": "DETERMINISTIC_PASS"
+      },
+      "confirmed_falls_total": 0,
+      "bed_occupancy_pct": 98.7,
+      "multi_person_s": 5.5,
+      "verdict_matches_native": true
+    },
+    {
+      "target_fps": 2.0,
+      "subsampled_frames": 111,
+      "effective_fps": 1.88,
+      "avg_proc_ms": 5.83,
+      "overall_verdict": "DETERMINISTIC_PASS",
+      "pillar_verdicts": {
+        "fake_disability": "DETERMINISTIC_PASS",
+        "fake_assessment": "DETERMINISTIC_PASS",
+        "fake_service": "DETERMINISTIC_PASS"
+      },
+      "confirmed_falls_total": 0,
+      "bed_occupancy_pct": 98.8,
+      "multi_person_s": 1.0,
+      "verdict_matches_native": true
+    }
+  ],
+  "findings": [
+    {
+      "severity": "ok",
+      "area": "硬件数据完整性",
+      "summary": "CRC-16 校验 100.00%，供电 VDD 与结温状态已核验",
+      "action": "原始帧链路可靠，可直接用于算法研发与合规存证。"
+    },
+    {
+      "severity": "warn",
+      "area": "热像底噪质量",
+      "summary": "时域噪声高达 1.57°C (1573 mK)，疑似 MI48 硬件降噪（STARK/MMS）未开启，会显著增加检测抖动并拉高 4G 上传码率",
+      "action": "优先在设备固件侧打开 MI48 硬件滤波（FILTER_2 STARK + MMS），可同步降低误检与 4G 流量。"
+    },
+    {
+      "severity": "info",
+      "area": "姿态防抖收益",
+      "summary": "单帧原始姿态切换 7 次，经时序防抖后降至 3 次（减少 4 次抖动）",
+      "action": "姿态防抖有效抑制了边界闪烁，同时保持跌倒检测独立即时响应。"
+    },
+    {
+      "severity": "ok",
+      "area": "降帧抗弱网压测",
+      "summary": "降帧至 5 FPS, 2 FPS 后三假合规结论与原始帧率 100% 一致",
+      "action": "验证了三假业务可安全降帧至 2~5 FPS 运行，大幅降低 4G 流量与云端/端侧算力成本。"
+    }
+  ],
+  "source_dir": "d:\\dev\\ts\\data\\samples\\ASH01202_20261216_135110",
+  "invalid_size_bin_files": 0
+}

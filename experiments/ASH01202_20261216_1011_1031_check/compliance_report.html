@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>长护险热成像“三假”确定性核验报告 · LTC-20261216-C5AA00705C09</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --text: #0f172a; --muted: #475569;
+      --pass-bg: #dcfce7; --pass-fg: #166534; --pass-bd: #86efac;
+      --fail-bg: #fee2e2; --fail-fg: #991b1b; --fail-bd: #fca5a5;
+      --warn-bg: #fef3c7; --warn-fg: #92400e; --warn-bd: #fcd34d;
+      --neu-bg: #e2e8f0; --neu-fg: #334155; --neu-bd: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 24px; background: var(--bg); color: var(--text);
+      font-family: "Microsoft YaHei UI", "PingFang SC", "Segoe UI", system-ui, sans-serif;
+      font-size: 13px; line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 14px; }
+    .toolbar button, .toolbar a {
+      padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font-size: 12.5px; cursor: pointer; text-decoration: none;
+    }
+    .toolbar .primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .doc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 26px 30px; box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+    .doc-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #0f172a; padding-bottom: 14px; margin-bottom: 18px; }
+    .doc-head h1 { margin: 0 0 4px; font-size: 20px; }
+    .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 14px; margin-bottom: 18px; background: #f1f5f9; padding: 10px 14px; border-radius: 8px; font-size: 12px; }
+    .meta-item span { display: block; color: var(--muted); font-size: 11px; }
+    .mono { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11.5px; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+    .pill.pass { background: var(--pass-bg); color: var(--pass-fg); border: 1px solid var(--pass-bd); }
+    .pill.fail { background: var(--fail-bg); color: var(--fail-fg); border: 1px solid var(--fail-bd); }
+    .pill.warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+    .pill.neutral { background: var(--neu-bg); color: var(--neu-fg); border: 1px solid var(--neu-bd); }
+    .pill.big { font-size: 14px; padding: 5px 14px; }
+    .roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 20px; }
+    .role-card { border: 1px solid var(--border); border-left-width: 4px; border-radius: 8px; padding: 12px 14px; background: #fff; }
+    .role-card.border-pass { border-left-color: #16a34a; }
+    .role-card.border-fail { border-left-color: #dc2626; }
+    .role-card.border-warn { border-left-color: #d97706; }
+    .role-card.border-neutral { border-left-color: #64748b; }
+    .role-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .role-head h3 { margin: 0; font-size: 14px; }
+    .role-rec { margin: 0; color: #1e293b; font-size: 12.5px; }
+    .sub-box { margin-top: 8px; padding: 8px 10px; background: #f8fafc; border-radius: 6px; font-size: 12px; }
+    .muted { color: var(--muted); }
+    .section { margin-top: 20px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .sec-head h2 { margin: 0; font-size: 15px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .kf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .kf-card { margin: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #000; }
+    .kf-card img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: contain; }
+    .kf-card figcaption { background: #f8fafc; color: var(--text); padding: 6px 8px; font-size: 11.5px; border-top: 1px solid var(--border); }
+    .boundary-box { margin-top: 20px; padding: 12px 14px; background: #f8fafc; border: 1px dashed #94a3b8; border-radius: 8px; font-size: 12px; }
+    .boundary-box ul { margin: 6px 0 0; padding-left: 18px; }
+    .doc-foot { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 11.5px; }
+    @media print {
+      body { padding: 0; background: #fff; }
+      .toolbar { display: none; }
+      .doc { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <a href="../../">返回主监管台</a>
+      <a href="../../person-only" target="_blank">查看纯人像直出</a>
+      <button class="primary" type="button" onclick="window.print()">打印 / 另存 PDF 归档</button>
+    </div>
+    <div class="doc">
+      <header class="doc-head">
+        <div>
+          <h1>长护险热成像“三假”确定性核验报告</h1>
+          <div class="muted">无隐私热辐射（MI1602 160×120）客观物理证据链 · 供医保部门 / 商保评估机构 / 第三方护理服务公司三方核认</div>
+        </div>
+        <div style="text-align:right">
+          <div class="pill big fail">综合结论：确定性违规 / 异常</div>
+          <div class="mono muted" style="margin-top:5px">凭证号：LTC-20261216-C5AA00705C09</div>
+        </div>
+      </header>
+
+      <div class="meta-grid">
+        <div class="meta-item"><span>监测对象 / 数据集</span><strong class="mono">ASH01202_20261216_1011_1031</strong></div>
+        <div class="meta-item"><span>执行规则集</span><strong>快速核验标准（短样本 / 现场演示）</strong></div>
+        <div class="meta-item"><span>核验工单模式</span><strong class="mono">auto</strong></div>
+        <div class="meta-item"><span>有效观测窗口</span><strong class="mono">1153.33s · 11297 帧 (9.8 FPS)</strong></div>
+      </div>
+
+      <section>
+        <div class="sec-head"><h2>三方裁定视图（同一份物理证据 · 按权责输出确定性结论）</h2></div>
+        <div class="roles-grid">
+            <article class="role-card border-fail">
+              <div class="role-head">
+                <h3>医保部门（基金监管与支付裁定）</h3>
+                <span class="pill fail">确定性异常 · 建议拒付并启动稽核立案</span>
+              </div>
+              <p class="role-rec">数据完整性门禁已全部通过，已触发硬性否决条款。建议冻结本笔费用结算，导出无隐私纯人像证据帧与 SHA-256 核验单转入现场稽核程序。</p>
+              
+            </article>
+            
+            <article class="role-card border-pass">
+              <div class="role-head">
+                <h3>商保公司 / 评估公司（失能核保与评估质控）</h3>
+                <span class="pill pass">失能特征与评估过程确定性合规（可作核保免责凭证）</span>
+              </div>
+              <p class="role-rec">被评估人物理运动特征与申报失能等级吻合，评估过程及离场反差核验均无异常，本报告可作为评估公司合规免责附件归档。</p>
+              <div class="sub-box"><strong>客观移动能力参考：</strong>高危跌倒失能特征（参考重度照护优先）<div class="muted">监测期内发生 5 次确认跌倒事件，属于高风险失能人群，临床自动豁免假失能指控并建议加强防跌倒照护。</div></div>
+            </article>
+            
+            <article class="role-card border-fail">
+              <div class="role-head">
+                <h3>第三方服务公司（上门护理履约与防拒付自证）</h3>
+                <span class="pill fail">确定性履约不达标 · 建议内部追责并禁止申报结算</span>
+              </div>
+              <p class="role-rec">检测到无护理员入户、快进快出、挂机刷时长或镜头遮挡等硬性违规，请勿将本工单上报医保结算，立即核查对应护理员履约纪律。</p>
+              
+            </article>
+            </div>
+      </section>
+
+      <section class="section">
+        <div class="sec-head"><h2>前置 5 项数据可信度与防作弊门禁</h2></div>
+        <table>
+          <thead><tr><th>门禁编号</th><th>校验项目</th><th>状态</th><th>标准门槛</th><th>实测指标</th><th>说明</th></tr></thead>
+          <tbody><tr><td class='mono'>G1_CRC_INTEGRITY</td><td>硬件帧 CRC-16 完整性校验</td><td><span class="pill pass">通过</span></td><td class='mono'>≥ 99.0%</td><td class='mono'>100.00% (11297 帧已验)</td><td>原始 SPI 帧头 CRC-16/CCITT-FALSE 校验通过，数据链路无篡改与错包</td></tr><tr><td class='mono'>G2_SENSOR_HEALTH</td><td>传感器供电与结温健康校验</td><td><span class="pill pass">通过</span></td><td class='mono'>异常帧率 ≤ 2.0% (VDD 3.0~3.6V)</td><td class='mono'>VDD异常 0 帧 · Tdie异常 0 帧 (0.0%)</td><td>MI48xx 供电与芯片结温处于规范工作区间</td></tr><tr><td class='mono'>G3_ANTI_OCCLUSION</td><td>镜头防遮挡与防热饱和作弊检测</td><td><span class="pill pass">通过</span></td><td class='mono'>遮挡 ≤ 10% 且热饱和 ≤ 6%</td><td class='mono'>低梯度遮挡 0.0% · 高温饱和 0.0%</td><td>全程视野空间热梯度正常，未发现镜头遮挡或人为遮盖</td></tr><tr><td class='mono'>G4_COVERAGE_SUFFICIENCY</td><td>有效观测时长与帧率完备性</td><td><span class="pill pass">通过</span></td><td class='mono'>时长 ≥ 8s 且 ≥ 1.0 FPS</td><td class='mono'>时长 1153.3s · 有效帧率 9.80 FPS (11297 帧)</td><td>观测窗口时长与帧率满足确定性规则样本量门槛</td></tr><tr><td class='mono'>G5_CALIBRATION_READY</td><td>床位监控区（Bed ROI）标定校验</td><td><span class="pill warn">存疑/需复核</span></td><td class='mono'>已标定有效床区像素坐标</td><td class='mono'>未标定床区（涉及在离床/床边条款将标为暂不可评）</td><td>未标定床区，仅可执行不依赖床区的多人共现与防遮挡核验</td></tr></tbody>
+        </table>
+      </section>
+
+      
+            <section class="section">
+              <div class="sec-head">
+                <h2>一、反假失能核验（客观移动能力 vs 申报失能等级）</h2>
+                <span class="pill pass">确定性合规</span>
+              </div>
+              <table>
+                <thead><tr><th>条款编号</th><th>核验规则</th><th>级别</th><th>结果</th><th>判定阈值</th><th>实测值</th><th>证据帧</th><th>判定依据</th></tr></thead>
+                <tbody><tr><td class='mono'>FD_EXEMPT_REAL_FALL</td><td>真实跌倒临床豁免规则</td><td>硬性确定</td><td><span class="pill pass">通过</span></td><td class='mono'>确认跌倒 = 0 次才触发假失能</td><td class='mono'>确认跌倒 5 次</td><td class='mono'>#1657, #1819, #5576, #6121, #8179</td><td>监测到真实地面跌倒事件，按照临床伦理与医保风控红线自动豁免假失能判定，转入高危看护提示</td></tr></tbody>
+              </table>
+            </section>
+            
+            <section class="section">
+              <div class="sec-head">
+                <h2>二、反假评估核验（现场查体合规性 + 评估后离场反差）</h2>
+                <span class="pill pass">确定性合规</span>
+              </div>
+              <table>
+                <thead><tr><th>条款编号</th><th>核验规则</th><th>级别</th><th>结果</th><th>判定阈值</th><th>实测值</th><th>证据帧</th><th>判定依据</th></tr></thead>
+                <tbody><tr><td class='mono'>FA_H3_STAGED_REBOUND</td><td>评估离场反差核验（防“演戏装失能”）</td><td>硬性确定</td><td><span class="pill pass">通过</span></td><td class='mono'>访客/评估员离开 45s 内不出现无协助起身直立 ≥ 3.5s</td><td class='mono'>未检出评估离场后瞬间自主起身反差</td><td class='mono'>—</td><td>未发现评估前后行为剧烈反差</td></tr></tbody>
+              </table>
+            </section>
+            
+            <section class="section">
+              <div class="sec-head">
+                <h2>三、反假服务核验（护理员共现时长 + 床边照护 + 四分段均匀度）</h2>
+                <span class="pill fail">确定性违规 / 异常</span>
+              </div>
+              <table>
+                <thead><tr><th>条款编号</th><th>核验规则</th><th>级别</th><th>结果</th><th>判定阈值</th><th>实测值</th><th>证据帧</th><th>判定依据</th></tr></thead>
+                <tbody><tr><td class='mono'>FS_H1_CAREGIVER_PRESENCE_DURATION</td><td>护理员真实入户共现时长核验</td><td>硬性确定</td><td><span class="pill fail">不通过(硬否决)</span></td><td class='mono'>共现 ≥ 12s（硬红线 ≥ 7s）</td><td class='mono'>有效多人共现 2.1s</td><td class='mono'>#35, #122, #6178, #6235, #8178, #8223</td><td>护理员入户共现时长不足标准 50%~55% 硬红线，确定性判定为快进快出假服务</td></tr><tr><td class='mono'>FS_H2_BEDSIDE_ACTIVE_CARE</td><td>床边近身有效照护动作占比核验</td><td>硬性确定</td><td><span class="pill fail">不通过(硬否决)</span></td><td class='mono'>床边有效照护占比 ≥ 35%（硬红线 ≥ 15%）</td><td class='mono'>床边照护 0.0s (0.0%) · 被照护人互动响应 0.0s</td><td class='mono'>#35, #122, #6178, #6235, #8178, #8223</td><td>虽有人员在房但全程远离床边或无照护动作，确定性判定为挂机刷时长假服务</td></tr><tr><td class='mono'>FS_S3_QUARTILE_CONTINUITY</td><td>服务全过程四分段覆盖均匀度（防前段摆拍+后段挂机）</td><td>复核线索</td><td><span class="pill neutral">跳过/不适用</span></td><td class='mono'>4 个时间段至少 2 段有有效床边照护</td><td class='mono'>达标 0/4 段（各段照护秒数：[0.0, 0.0, 0.0, 0.0]）</td><td class='mono'>—</td><td>照护互动在服务全过程分布均匀，无集中摆拍特征</td></tr></tbody>
+              </table>
+            </section>
+            
+      
+      
+
+      <div class="boundary-box">
+        <strong>物理可判定边界与三方协同声明（杜绝过拟合与误判）</strong>
+        <ul><li>【可确定性证明】① 设备原始帧 CRC-16 无篡改与在线时长；② 镜头是否被遮挡/热饱和；③ 房间在场人数、多人共现精确时长与四分段分布；④ 已标定床区下的在离床轨迹、床边近身照护动作及从床起身后的连续直立行走能力；⑤ 评估员离场后瞬间起身走动的行为反差；⑥ 地面跌倒事件。</li><li>【物理边界与协同补齐】热成像为无隐私低分辨率（160×120）辐射轮廓，不采集人脸，故无法单靠热像辨认“进门护理员/评估员的实名身份”及“非床链单人走动者是否为家属”。实际落地须将本设备时间戳与工单系统的「实名定位/NFC打卡」绑定，即可闭环 100% 实名+实景确定性监管。</li></ul>
+      </div>
+
+      <footer class="doc-foot mono">
+        <span>算法引擎：LTC-DETERMINISTIC-V1.0</span>
+        <span>证据链 SHA-256：c5aa00705c0904633138f9a4670c9467d2e86e5e9e273106807c8acb91a404eb</span>
+        <span>原始帧流摘要：0931515642fb72fde59bcf79…</span>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

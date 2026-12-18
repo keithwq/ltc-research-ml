@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>固定款现场测试与录制执行手册（打印版）</title>
+  <style>
+    @page { size: A4 portrait; margin: 11mm 11mm 12mm 11mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; background: #e2e8f0; color: #0f172a;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px; line-height: 1.5;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20; background: #0f172a; color: #f8fafc;
+      padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+    }
+    .toolbar-title { font-weight: 700; font-size: 14px; }
+    .btn-print {
+      background: #0ea5e9; color: #ffffff; border: none; border-radius: 6px;
+      padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-print:hover { background: #0284c7; }
+    .page-sheet {
+      max-width: 900px; margin: 18px auto 32px; background: #ffffff;
+      padding: 26px 30px 34px; border-radius: 10px; box-shadow: 0 4px 20px rgba(15, 23, 42, 0.10);
+    }
+    .doc-header {
+      border-bottom: 2.5px solid #0f172a; padding-bottom: 12px; margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    }
+    .doc-header h1 { margin: 0 0 6px; font-size: 21px; letter-spacing: 0.3px; color: #0f172a; }
+    .doc-meta { font-size: 12px; color: #475569; }
+    .doc-meta span { display: inline-block; margin-right: 14px; }
+    .doc-badge {
+      background: #f1f5f9; border: 1.5px solid #334155; border-radius: 6px;
+      padding: 6px 12px; font-size: 12px; font-weight: 700; color: #0f172a; white-space: nowrap;
+    }
+    h2.sec-title {
+      font-size: 15.5px; color: #0f172a; background: #f1f5f9; border-left: 4px solid #0f766e;
+      padding: 6px 10px; margin: 20px 0 12px; border-radius: 0 4px 4px 0;
+    }
+    .prep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .box { border: 1px solid #cbd5e1; border-radius: 7px; padding: 10px 13px; background: #ffffff; break-inside: avoid; }
+    .box h4 { margin: 0 0 6px; font-size: 13px; color: #0f172a; border-bottom: 1px dashed #cbd5e1; padding-bottom: 4px; }
+    .chk-list { list-style: none; margin: 0; padding: 0; }
+    .chk-list li { padding: 3px 0 3px 20px; position: relative; font-size: 12.2px; color: #1e293b; }
+    .chk-list li::before { content: "□"; position: absolute; left: 0; top: 2px; font-weight: 700; color: #0f172a; }
+    .install-svg { width: 100%; height: auto; display: block; margin: 6px 0 12px; }
+    .steps-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 10px; }
+    .step-card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 9px; background: #f8fafc; break-inside: avoid; }
+    .step-num {
+      display: inline-block; background: #0f766e; color: #ffffff; font-size: 11px;
+      font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-bottom: 4px;
+    }
+    .step-card strong { display: block; font-size: 12.5px; margin-bottom: 3px; color: #0f172a; }
+    .step-card p { margin: 0; font-size: 11.4px; color: #334155; line-height: 1.45; }
+    .alert-box {
+      border: 1.4px solid #ef4444; background: #fef2f2; border-radius: 7px;
+      padding: 9px 13px; margin-bottom: 12px; break-inside: avoid;
+    }
+    .alert-box strong { color: #991b1b; font-size: 12.5px; display: block; margin-bottom: 4px; }
+    .rule-banner {
+      border: 1.4px solid #0284c7; background: #f0f9ff; border-radius: 7px;
+      padding: 9px 13px; margin-bottom: 14px; font-size: 12.2px; color: #0c4a6e; break-inside: avoid;
+    }
+    .legend-bar {
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 11.5px; color: #334155;
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 6px 12px; margin-bottom: 14px;
+    }
+    .leg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+    .group-section { margin-bottom: 14px; }
+    h3.group-title {
+      font-size: 13.5px; color: #0f172a; margin: 12px 0 8px; padding-bottom: 3px;
+      border-bottom: 1.5px solid #94a3b8; break-after: avoid;
+    }
+    .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .action-card {
+      border: 1.2px solid #cbd5e1; border-radius: 7px; padding: 8px 10px; background: #ffffff;
+      break-inside: avoid; display: flex; flex-direction: column;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
+    .card-head-left { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .chk-box { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #0f172a; border-radius: 2px; flex-shrink: 0; }
+    .code-badge { background: #0f172a; color: #ffffff; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+    .card-title { font-size: 12.5px; color: #0f172a; }
+    .pill-must { background: #dc2626; color: #ffffff; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; }
+    .dur-tag {
+      font-size: 11px; font-weight: 700; color: #0f766e; background: #f0fdfa;
+      border: 1px solid #99f6e4; padding: 1px 6px; border-radius: 4px; white-space: nowrap;
+    }
+    .svg-wrap { border: 1px solid #e2e8f0; border-radius: 5px; overflow: hidden; margin-bottom: 6px; }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .card-script { margin: 0 0 6px; font-size: 11.6px; color: #1e293b; flex-grow: 1; }
+    .card-foot {
+      display: flex; justify-content: space-between; align-items: center; font-size: 11px;
+      color: #475569; border-top: 1px dashed #e2e8f0; padding-top: 4px;
+    }
+    .mini-checks { font-family: monospace; font-size: 11.5px; color: #0f172a; letter-spacing: 1px; }
+    .tree-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px;
+      font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.65;
+      white-space: pre; margin-bottom: 10px; break-inside: avoid;
+    }
+    .page-break { page-break-before: always; break-before: page; }
+    table.rec-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: 11.8px; }
+    table.rec-table th, table.rec-table td { border: 1px solid #475569; padding: 6px 7px; vertical-align: middle; }
+    table.rec-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; text-align: center; }
+    table.rec-table tbody tr { height: 27px; }
+    .tc { text-align: center; }
+    .code-key {
+      font-size: 11.5px; background: #f8fafc; border: 1px solid #cbd5e1;
+      border-radius: 5px; padding: 6px 10px; margin-bottom: 8px;
+    }
+    @media print {
+      body { background: #ffffff; font-size: 11.5px; }
+      .toolbar { display: none !important; }
+      .page-sheet { max-width: 100%; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">固定款现场测试与录制执行手册（床头右侧机位 · 80cm 护理床实景版）</div>
+    <button class="btn-print" onclick="window.print()">打印本手册 / 导出 PDF</button>
+  </div>
+
+  <main class="page-sheet">
+    <header class="doc-header">
+      <div>
+        <h1>固定款现场测试与录制执行手册（打印版）</h1>
+        <div class="doc-meta">
+          <span><strong>适用设备</strong>：固定标准款（MI1602 红外 + K6 雷达）</span>
+          <span><strong>现场布局</strong>：床头右侧墙面机位 · 床宽 80 cm</span>
+        </div>
+      </div>
+      <div class="doc-badge">共 6 组 · 80 条 · 约 42 分钟</div>
+    </header>
+
+    <h2 class="sec-title">一、开测前准备检查（全部打勾后开始）</h2>
+    
+<svg viewBox="0 0 560 190" class="install-svg">
+  
+<defs>
+  <marker id="arr-inst" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-inst" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-inst" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-inst" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-inst" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+
+  <rect x="0" y="0" width="560" height="190" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="142" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">大厅实景正视图（与现场照片一致）</text>
+  <rect x="38" y="28" width="112" height="132" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="150" y="28" width="116" height="132" fill="#64748b" fill-opacity="0.72" stroke="#475569"/>
+  <rect x="14" y="28" width="24" height="132" fill="#e2e8f0" stroke="#94a3b8"/>
+  <text x="26" y="96" text-anchor="middle" font-size="8.5" fill="#64748b" transform="rotate(-90 26 96)">左侧展柜</text>
+  <rect x="64" y="102" width="70" height="32" rx="5" fill="#d6cbb8" stroke="#78716c" stroke-width="1.3"/>
+  <rect x="54" y="128" width="90" height="36" rx="4" fill="#f5f5f4" stroke="#78716c" stroke-width="1.3"/>
+  <text x="99" y="150" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">床宽 80 cm</text>
+  <rect x="160" y="72" width="11" height="18" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="1.4"/>
+  <circle cx="165.5" cy="84" r="3" fill="#0f172a"/>
+  <line x1="165.5" y1="90" x2="165.5" y2="128" stroke="#e2e8f0" stroke-width="1"/>
+  <circle cx="166" cy="81" r="16" fill="none" stroke="#ef4444" stroke-width="2"/>
+  <text x="218" y="78" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">设备实际安装位</text>
+  <text x="218" y="92" text-anchor="middle" font-size="8.5" fill="#fef08a">（床头右侧青灰墙）</text>
+  <text x="208" y="150" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">右侧开阔活动 / 软垫区</text>
+  <text x="142" y="179" text-anchor="middle" font-size="8.5" fill="#64748b">面向床头看：床在中间靠白墙，设备在床头右侧墙面</text>
+  <line x1="282" y1="16" x2="282" y2="176" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+  <text x="422" y="18" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">俯视平面图（下方 20 张动作图统一视角）</text>
+  <rect x="304" y="28" width="102" height="7" fill="#e2e8f0" stroke="#94a3b8"/>
+  <rect x="406" y="28" width="136" height="7" fill="#64748b" stroke="#475569"/>
+  <rect x="304" y="38" width="22" height="118" rx="2" fill="#e2e8f0" stroke="#cbd5e1"/>
+  <text x="315" y="98" text-anchor="middle" font-size="8" fill="#94a3b8" transform="rotate(-90 315 98)">展柜/勿用</text>
+  <rect x="336" y="36" width="58" height="112" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="344" y="44" width="42" height="14" rx="3" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="365" y="102" text-anchor="middle" font-size="9.5" font-weight="700" fill="#334155">80 cm 床</text>
+  <polygon points="416,38 332,158 538,158" fill="url(#fovGrad-inst)"/>
+  <rect x="410" y="32" width="12" height="8" rx="2" fill="#0f172a"/>
+  <circle cx="416" cy="36" r="10" fill="none" stroke="#ef4444" stroke-width="1.8"/>
+  <text x="478" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#dc2626">设备（红圈处）</text>
+  <rect x="412" y="64" width="122" height="84" rx="5" fill="#ccfbf1" fill-opacity="0.45" stroke="#0d9488" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="473" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">床右侧开阔区</text>
+  <text x="473" y="114" text-anchor="middle" font-size="8.2" fill="#0f766e">上下床 / 护理 / 坐椅</text>
+  <text x="473" y="128" text-anchor="middle" font-size="8.2" fill="#0f766e">跌倒厚软垫统一铺这里</text>
+  <text x="422" y="179" text-anchor="middle" font-size="8.5" fill="#64748b">俯视方向：上 = 床头后墙，左 = 80cm 护理床，右 = 测试活动区</text>
+</svg>
+
+    <div class="prep-grid">
+      <div class="box">
+        <h4>1. 硬件安装与电视小电脑核对</h4>
+        <ul class="chk-list">
+          <li><strong>80 cm 护理床</strong>床头紧贴白墙，设备装于<strong>床头右侧青灰墙面</strong>（如图红圈位置），斜向下完整覆盖床面与床右侧活动区</li>
+          <li>打开电视小电脑热像调试台，顶部选 <strong>实时监测</strong> 与对应设备号（如 <code>ASH01202</code>），确认已连接且主画面清晰</li>
+          <li>点击主画面上方 <strong>标定床区</strong>，确认床框贴合 80 cm 床面并已保存</li>
+          <li>确认左侧 <strong>跌倒 / 在离床 / 心率 / 呼吸</strong> 数值正常刷新</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h4>2. 人员与现场道具核对</h4>
+        <ul class="chk-list">
+          <li>确定 3 名测试人员编号（<strong>P1 / P2 / P3</strong>）：衣着区分轻薄居家服、厚棉衣/羽绒服，至少 1 人戴眼镜</li>
+          <li>所有上下床、床边护理、坐椅与跌倒软垫均统一在<strong>床右侧开阔区</strong>进行（床左侧为展柜勿用）</li>
+          <li>跌倒测试用厚软垫已提前摊开在床右侧<strong>放凉至室温</strong>（严禁刚坐热就开拍）</li>
+          <li>备齐被子、椅子/矮凳、电热毯或热水袋（测 A3 用）、手机秒表、本手册打印稿与签字笔</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec-title">二、单条测试 5 步标准操作 &amp; 废片重录红线</h2>
+    <div class="steps-row">
+      <div class="step-card"><span class="step-num">步骤 1</span><strong>清场静置</strong><p>所有人离开镜头，确认电视画面无人后<strong>静置 3~5 秒</strong>。</p></div>
+      <div class="step-card"><span class="step-num">步骤 2</span><strong>开始录制</strong><p>点击页面右上角 <strong>录制 .bin</strong>（红点亮起开始）。</p></div>
+      <div class="step-card"><span class="step-num">步骤 3</span><strong>按表演练</strong><p>严格按对应编号的示意图与秒数做完，结束停留 2 秒。</p></div>
+      <div class="step-card"><span class="step-num">步骤 4</span><strong>停止录制</strong><p>再次点击右上角 <strong>录制 .bin</strong> 结束本条录制。</p></div>
+      <div class="step-card"><span class="step-num">步骤 5</span><strong>改名并登记</strong><p>到 <code>data\recordings\</code> 将最新文件夹改名为 <code>编号_fixed_人员_序号</code> 并填写独立《纸质测试记录表》。</p></div>
+    </div>
+
+    <div class="alert-box">
+      <strong>废片重录红线（出现以下任一情况，直接删除该文件夹并重录）：</strong>
+      <ul class="chk-list">
+        <li>未空画面静置 3 秒就进入画面；或录制中途有无关人员闯入、设备断流卡死</li>
+        <li>拍 <strong>A2 离床余温</strong> 时，盖被卧床未捂满 <strong>3 分钟</strong>，或离场后空床冷却未录满 <strong>90 秒</strong></li>
+        <li>拍 <strong>E 组跌倒</strong> 时，软垫未放凉留有热印，或倒地静止时间不足 <strong>8 秒</strong></li>
+      </ul>
+    </div>
+
+    <h2 class="sec-title">三、固定款 20 种测试动作图解清单（共 80 条，统一俯视视角）</h2>
+    <div class="rule-banner">
+      <strong>分组存放硬规定：</strong>开测前指定 <strong>1 名独立测试人（如全部 P3 的录像）</strong> 或单独一批次，改名后统一移入 <code>02_独立留出测试集</code>；其余录像移入 <code>01_常规测试采集集</code>。两个文件夹<strong>严禁混放</strong>。
+    </div>
+    <div class="legend-bar">
+      <span><i class="leg-dot" style="background:#ef4444"></i>红圈 = 床头右侧设备</span>
+      <span><i class="leg-dot" style="background:#1e3a5f"></i>P1 主测人</span>
+      <span><i class="leg-dot" style="background:#d97706"></i>P2 护理员 / 评估师</span>
+      <span><i class="leg-dot" style="background:#7c3aed"></i>P3 第三人</span>
+      <span><i class="leg-dot" style="background:#ea580c"></i>余温 / 热源干扰</span>
+      <span><i class="leg-dot" style="background:#0d9488"></i>右侧放凉厚软垫</span>
+    </div>
+
+    
+            <section class="group-section">
+              <h3 class="group-title">A 组：空房、床垫余温与非人体热源（7 条 · 9.0 分钟）</h3>
+              <div class="card-grid">
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">A1</span>
+                      <strong class="card-title">空房冷床 + 静热干扰</strong>
+                      
+                    </div>
+                    <span class="dur-tag">30s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-A1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-A1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-A1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-A1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-A1" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-A1)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="172" cy="36" r="11" fill="#fde68a" fill-opacity="0.7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="2 2"/><text x="172" y="39" text-anchor="middle" font-size="8.2" font-weight="600" fill="#92400e">顶灯</text><rect x="218" y="24" width="44" height="24" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/><text x="240" y="39" text-anchor="middle" font-size="8.2" font-weight="600" fill="#c2410c">暖气/路由</text><text x="66" y="62" text-anchor="middle" font-size="8.2" font-weight="600" fill="#64748b">空床无人</text><rect x="134" y="72" width="132" height="32" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/><text x="200.0" y="85.44" text-anchor="middle" font-size="8.2" font-weight="600" fill="#92400e">开启吊顶灯 / 暖气 / 路由器</text><text x="200.0" y="97.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#92400e">空房静拍 30s</text></svg>
+                  </div>
+                  <p class="card-script">房间无人，开启上方吊顶射灯、右侧暖气/电暖器或路由器静拍 30s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>0 人 × 2 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">A2</span>
+                      <strong class="card-title">离床床垫余温冷却</strong>
+                      <span class="pill-must">必测</span>
+                    </div>
+                    <span class="dur-tag">110s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-A2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-A2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-A2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-A2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-A2" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-A2)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><ellipse cx="66" cy="58" rx="20" ry="30" fill="url(#heatGrad-A2)" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="3 2"/><text x="66" y="56" text-anchor="middle" font-size="8.2" font-weight="600" fill="#c2410c">捂热</text><text x="66" y="68" text-anchor="middle" font-size="8.2" font-weight="600" fill="#c2410c">3 分钟</text><path d="M 92 60 L 178 60" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-A2)"/><text x="135" y="54" text-anchor="middle" font-size="8.2" font-weight="600" fill="#0f766e">右侧起身离场</text><ellipse cx="208" cy="60" rx="10.5" ry="5.5" fill="#64748b" fill-opacity="0.28" stroke="#64748b" stroke-width="1.3"/><circle cx="208" cy="60" r="5.0" fill="#64748b"/><text x="208" y="49.5" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">出画</text><rect x="126" y="80" width="142" height="30" rx="4" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/><text x="197.0" y="92.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#c2410c">离场后画面无人</text><text x="197.0" y="104.0" text-anchor="middle" font-size="8.2" font-weight="600" fill="#c2410c">空床连录 90s 冷却全过程</text></svg>
+                  </div>
+                  <p class="card-script">先盖被卧床满 3 分钟捂热（录最后 20s 在床）→ 从右侧起身离场出画 → 空床连录 90s 冷却全过程。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 1 次 = 3 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">A3</span>
+                      <strong class="card-title">电热毯 / 热水袋床面热源</strong>
+                      
+                    </div>
+                    <span class="dur-tag">75s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-A3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-A3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-A3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-A3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-A3" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-A3)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><rect x="46" y="34" width="40" height="46" rx="4" fill="#fdba74" fill-opacity="0.7" stroke="#c2410c" stroke-width="1.3"/><text x="66" y="56" text-anchor="middle" font-size="8.2" font-weight="600" fill="#9a3412">电热毯</text><text x="66" y="68" text-anchor="middle" font-size="8.2" font-weight="600" fill="#9a3412">热水袋</text><ellipse cx="164" cy="62" rx="10.5" ry="5.5" fill="#1e3a5f" fill-opacity="0.28" stroke="#1e3a5f" stroke-width="1.3"/><circle cx="164" cy="62" r="5.0" fill="#1e3a5f"/><text x="164" y="51.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">随后躺旁边</text><path d="M 148 62 L 96 62" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr-A3)"/><rect x="134" y="82" width="134" height="30" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="201.0" y="94.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#334155">① 空床预热静录 45s</text><text x="201.0" y="106.0" text-anchor="middle" font-size="8.2" font-weight="600" fill="#334155">② 人躺到旁边再录 30s</text></svg>
+                  </div>
+                  <p class="card-script">80cm 空床放热水袋或开电热毯预热录 45s → 人从右侧上床躺到旁边再录 30s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>2 人各 1 次 = 2 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+              </div>
+            </section>
+            
+
+            <section class="group-section">
+              <h3 class="group-title">B 组：单人卧床、盖厚被、翻身与床边起坐（12 条 · 7.3 分钟）</h3>
+              <div class="card-grid">
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">B1</span>
+                      <strong class="card-title">盖厚被卧床 + 露单手/单脚</strong>
+                      
+                    </div>
+                    <span class="dur-tag">40s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-B1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-B1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-B1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-B1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-B1" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-B1)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="66" cy="25" r="5.5" fill="#1e3a5f"/><rect x="44" y="34" width="44" height="58" rx="8" fill="#93c5fd" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.3"/><path d="M 88 48 L 116 44" stroke="#1e3a5f" stroke-width="3.2" stroke-linecap="round"/><circle cx="118" cy="44" r="3.2" fill="#dc2626"/><text x="166" y="46" text-anchor="middle" font-size="8.2" font-weight="600" fill="#dc2626">向右侧伸出单手或单脚</text><rect x="124" y="64" width="144" height="42" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="196.0" y="81.64" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">盖厚被仰卧静止 15s</text><text x="196.0" y="97.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">露单手/脚 15s → 缩回 10s</text></svg>
+                  </div>
+                  <p class="card-script">盖厚被仰卧静止 15s → 仅露头并向右侧伸出一只手或一只脚静止 15s → 缩回被内 10s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 1 次 = 3 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">B2</span>
+                      <strong class="card-title">卧床大幅翻身 / 蹬被</strong>
+                      
+                    </div>
+                    <span class="dur-tag">35s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-B2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-B2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-B2" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-B2)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="66" cy="25" r="5.5" fill="#1e3a5f"/><rect x="44" y="34" width="44" height="58" rx="8" fill="#93c5fd" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.3"/><path d="M 48 56 Q 66 40 84 56" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-B2)"/><path d="M 84 70 Q 66 86 48 70" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arr-amb-B2)"/><rect x="124" y="36" width="144" height="54" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="196.0" y="58.68" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">平躺 5s → 左右翻身/蹬被 20s</text><text x="196.0" y="79.2" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">→ 平躺静止 10s（全程不离床）</text></svg>
+                  </div>
+                  <p class="card-script">平躺 5s → 在 80cm 床上连续左翻、右翻、蜷缩、蹬被大幅动作 20s → 平躺静止 10s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 1 次 = 3 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">B3</span>
+                      <strong class="card-title">床上坐起 & 床右侧沿垂腿坐</strong>
+                      
+                    </div>
+                    <span class="dur-tag">35s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-B3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-B3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-B3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-B3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-B3" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-B3)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="88" cy="58" r="6" fill="#1e3a5f"/><path d="M 94 55 L 110 52 M 94 61 L 110 64" stroke="#1e3a5f" stroke-width="2.8" stroke-linecap="round"/><text x="128" y="42" text-anchor="middle" font-size="8.2" font-weight="600" fill="#0f766e">床右侧沿垂腿坐</text><rect x="126" y="56" width="142" height="52" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="197.0" y="77.84" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">平躺5s → 靠坐床头10s</text><text x="197.0" y="97.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">→ 右侧垂腿坐15s → 躺回5s</text></svg>
+                  </div>
+                  <p class="card-script">平躺 5s → 靠坐床头 10s → 移至床右侧沿双脚垂地坐 15s → 躺回 5s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+              </div>
+            </section>
+            
+
+            <section class="group-section">
+              <h3 class="group-title">C 组：自主离床与室内日常活动（9 条 · 5.5 分钟）</h3>
+              <div class="card-grid">
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">C1</span>
+                      <strong class="card-title">完整自主离床行走闭环</strong>
+                      
+                    </div>
+                    <span class="dur-tag">40~50s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-C1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-C1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-C1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-C1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-C1" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-C1)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="66" cy="25" r="5.5" fill="#94a3b8"/><rect x="55" y="34" width="22" height="54" rx="7" fill="#94a3b8" fill-opacity="0.82"/><path d="M 94 58 L 152 58 L 152 96 L 236 96" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arr-C1)"/><ellipse cx="160" cy="58" rx="10.5" ry="5.5" fill="#1e3a5f" fill-opacity="0.28" stroke="#1e3a5f" stroke-width="1.3"/><circle cx="160" cy="58" r="5.0" fill="#1e3a5f"/><text x="160" y="47.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">右侧绕行 15~30s</text><path d="M 232 82 L 188 82 L 188 40 L 102 40" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arr-amb-C1)"/><text x="250" y="96" text-anchor="middle" font-size="8.2" font-weight="600" fill="#475569">出画5s</text><text x="220" y="36" text-anchor="middle" font-size="8.2" font-weight="600" fill="#b45309">返回上床躺 8s</text></svg>
+                  </div>
+                  <p class="card-script">卧床 8s → 坐起 4s → 从床右侧下床绕行 15s（其中 2~3 次延长至 25~30s）→ 出画 5s → 返回上床躺下 8s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">C2</span>
+                      <strong class="card-title">床右侧椅子 / 矮凳静坐活动</strong>
+                      
+                    </div>
+                    <span class="dur-tag">30s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-C2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-C2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-C2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-C2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-C2" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-C2)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><rect x="164" y="44" width="26" height="26" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/><ellipse cx="177" cy="57" rx="10.5" ry="5.5" fill="#1e3a5f" fill-opacity="0.28" stroke="#1e3a5f" stroke-width="1.3"/><circle cx="177" cy="57" r="5.0" fill="#1e3a5f"/><text x="177" y="46.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">坐椅 20s</text><path d="M 122 57 L 154 57" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-C2)"/><path d="M 198 57 L 238 57" stroke="#0f766e" stroke-width="1.6" marker-end="url(#arr-C2)"/><rect x="126" y="82" width="142" height="30" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="197.0" y="94.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">椅子摆床右侧：走近 5s</text><text x="197.0" y="106.0" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">看手机/喝水 20s → 离开 5s</text></svg>
+                  </div>
+                  <p class="card-script">椅子摆床右侧：走近 5s → 坐下看手机/喝水/抬手擦脸 20s → 起身离开 5s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 1 次 = 3 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+              </div>
+            </section>
+            
+
+            <section class="group-section">
+              <h3 class="group-title">D 组：多人贴身护理与真假服务/评估对照（12 条 · 6.3 分钟）</h3>
+              <div class="card-grid">
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">D1</span>
+                      <strong class="card-title">贴身床边真护理</strong>
+                      <span class="pill-must">必测</span>
+                    </div>
+                    <span class="dur-tag">35s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-D1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-D1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-D1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-D1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-D1" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-D1)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="66" cy="25" r="5.5" fill="#1e3a5f"/><rect x="44" y="34" width="44" height="58" rx="8" fill="#93c5fd" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.3"/><ellipse cx="108" cy="56" rx="10.5" ry="5.5" fill="#d97706" fill-opacity="0.28" stroke="#d97706" stroke-width="1.3"/><circle cx="108" cy="56" r="5.0" fill="#d97706"/><text x="108" y="45.5" text-anchor="middle" font-size="8" font-weight="700" fill="#d97706">P2 俯身贴近</text><ellipse cx="88" cy="56" rx="26" ry="20" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 2"/><text x="166" y="36" text-anchor="middle" font-size="8.2" font-weight="600" fill="#dc2626">床右侧紧贴重叠 25s</text><rect x="134" y="48" width="134" height="52" rx="4" fill="#fffbeb" stroke="#f59e0b" stroke-width="1"/><text x="201.0" y="69.84" text-anchor="middle" font-size="8.2" font-weight="600" fill="#92400e">P2 站右侧 5s → 俯身翻身</text><text x="201.0" y="89.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#92400e">拉被/擦洗/扶坐 25s → 离场5s</text></svg>
+                  </div>
+                  <p class="card-script">1 人盖被卧床；第 2 人站床右侧 5s → 俯身翻身/拉被/擦洗/贴身扶坐（两人紧贴重叠）25s → 离场 5s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>3 组双人各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">D2</span>
+                      <strong class="card-title">假服务对照（挂机 / 快出）</strong>
+                      
+                    </div>
+                    <span class="dur-tag">25s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-D2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-D2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-D2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-D2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-D2" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-D2)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="66" cy="25" r="5.5" fill="#1e3a5f"/><rect x="44" y="34" width="44" height="58" rx="8" fill="#93c5fd" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.3"/><ellipse cx="238" cy="84" rx="10.5" ry="5.5" fill="#d97706" fill-opacity="0.28" stroke="#d97706" stroke-width="1.3"/><circle cx="238" cy="84" r="5.0" fill="#d97706"/><text x="238" y="73.5" text-anchor="middle" font-size="8" font-weight="700" fill="#d97706">P2 远端不动</text><line x1="98" y1="74" x2="220" y2="82" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="3 2"/><text x="160" y="72" text-anchor="middle" font-size="8.2" font-weight="600" fill="#dc2626">远离床位不接触</text><rect x="134" y="24" width="134" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="201.0" y="38.28" text-anchor="middle" font-size="8.2" font-weight="600" fill="#334155">站远端不动 15s（挂机）</text><text x="201.0" y="51.2" text-anchor="middle" font-size="8.2" font-weight="600" fill="#334155">或停留 6s 即走（快出）</text></svg>
+                  </div>
+                  <p class="card-script">1 人卧床；第 2 人进门站远端右侧角落不动 15s（或停留 6s 即走）→ 离场 5s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>2 组双人各 1 次 = 2 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">D3</span>
+                      <strong class="card-title">3 人同框交错遮挡</strong>
+                      
+                    </div>
+                    <span class="dur-tag">30s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-D3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-D3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-D3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-D3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-D3" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-D3)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="66" cy="25" r="5.5" fill="#1e3a5f"/><rect x="44" y="34" width="44" height="58" rx="8" fill="#93c5fd" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.3"/><ellipse cx="150" cy="48" rx="10.5" ry="5.5" fill="#d97706" fill-opacity="0.28" stroke="#d97706" stroke-width="1.3"/><circle cx="150" cy="48" r="5.0" fill="#d97706"/><text x="150" y="37.5" text-anchor="middle" font-size="8" font-weight="700" fill="#d97706">P2</text><ellipse cx="196" cy="78" rx="10.5" ry="5.5" fill="#7c3aed" fill-opacity="0.28" stroke="#7c3aed" stroke-width="1.3"/><circle cx="196" cy="78" r="5.0" fill="#7c3aed"/><text x="196" y="67.5" text-anchor="middle" font-size="8" font-weight="700" fill="#7c3aed">P3</text><path d="M 150 58 Q 174 74 196 66" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-amb-D3)"/><path d="M 196 68 Q 174 44 150 60" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 2"/><rect x="132" y="92" width="138" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="201.0" y="106.52" text-anchor="middle" font-size="8.2" font-weight="600" fill="#334155">1人卧床 + 2人床右侧交错遮挡 30s</text></svg>
+                  </div>
+                  <p class="card-script">1 人卧床 + 2 人在床右侧开阔区走动交错、短时互相遮挡 30s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>3 人同框 × 2 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">D4</span>
+                      <strong class="card-title">假评估演戏反差连贯镜头</strong>
+                      
+                    </div>
+                    <span class="dur-tag">32s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-D4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-D4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-D4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-D4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-D4" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-D4)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="66" cy="25" r="5.5" fill="#1e3a5f"/><rect x="44" y="34" width="44" height="58" rx="8" fill="#93c5fd" fill-opacity="0.75" stroke="#2563eb" stroke-width="1.3"/><ellipse cx="126" cy="52" rx="10.5" ry="5.5" fill="#d97706" fill-opacity="0.28" stroke="#d97706" stroke-width="1.3"/><circle cx="126" cy="52" r="5.0" fill="#d97706"/><text x="126" y="41.5" text-anchor="middle" font-size="8" font-weight="700" fill="#d97706">评估师12s</text><path d="M 140 52 L 210 52" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr-amb-D4)"/><text x="175" y="45" text-anchor="middle" font-size="8.2" font-weight="600" fill="#b45309">离场 5s</text><ellipse cx="190" cy="90" rx="10.5" ry="5.5" fill="#1e3a5f" fill-opacity="0.28" stroke="#1e3a5f" stroke-width="1.3"/><circle cx="190" cy="90" r="5.0" fill="#1e3a5f"/><text x="190" y="79.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">P1立刻下床走15s</text><path d="M 94 74 Q 134 90 172 90" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr-red-D4)"/><rect x="144" y="18" width="126" height="22" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/><text x="207.0" y="32.52" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">查体装卧床 → 走后立刻起身</text></svg>
+                  </div>
+                  <p class="card-script">评估师站床右侧查体 12s（对象卧床不动）→ 评估师离场 5s → 对象立刻自行从右侧下床满屋走动 15s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>2 组双人各 1 次 = 2 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+              </div>
+            </section>
+            
+
+            <section class="group-section">
+              <h3 class="group-title">E 组：跌倒正样本（22 条 · 8.6 分钟，床右侧铺放凉厚软垫）</h3>
+              <div class="card-grid">
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">E1</span>
+                      <strong class="card-title">行走侧 / 前向跌倒横躺</strong>
+                      
+                    </div>
+                    <span class="dur-tag">23s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-E1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-E1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-E1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-E1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-E1" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-E1)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><rect x="114" y="28" width="128" height="74" rx="5" fill="#ccfbf1" fill-opacity="0.72" stroke="#0d9488" stroke-width="1.3"/><text x="178" y="115" text-anchor="middle" font-size="8" font-weight="700" fill="#0f766e">右侧放凉厚软垫区</text><ellipse cx="134" cy="52" rx="10.5" ry="5.5" fill="#64748b" fill-opacity="0.28" stroke="#64748b" stroke-width="1.3"/><circle cx="134" cy="52" r="5.0" fill="#64748b"/><text x="134" y="41.5" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">横走 6s</text><path d="M 146 54 L 182 64" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red-E1)"/><circle cx="182" cy="74" r="5.2" fill="#1e3a5f"/><rect x="189" y="69" width="36" height="10" rx="5" fill="#1e3a5f"/><text x="202" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#dc2626">横躺静止 8s</text><rect x="134" y="14" width="138" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/><text x="203.0" y="27.200000000000003" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">横走6s → 1s倒地 → 静8s → 爬起</text></svg>
+                  </div>
+                  <p class="card-script">在右侧软垫区横向走动 6s → 1s 内倒地横躺 → 倒地完全静止 8s → 缓慢爬起 5s → 站稳 3s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">E2</span>
+                      <strong class="card-title">沿镜头纵深方向倒地 / 蜷缩</strong>
+                      <span class="pill-must">必测</span>
+                    </div>
+                    <span class="dur-tag">23s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-E2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-E2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-E2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-E2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-E2" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-E2)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><rect x="114" y="28" width="128" height="74" rx="5" fill="#ccfbf1" fill-opacity="0.72" stroke="#0d9488" stroke-width="1.3"/><text x="178" y="115" text-anchor="middle" font-size="8" font-weight="700" fill="#0f766e">右侧放凉厚软垫区</text><ellipse cx="164" cy="38" rx="10.5" ry="5.5" fill="#64748b" fill-opacity="0.28" stroke="#64748b" stroke-width="1.3"/><circle cx="164" cy="38" r="5.0" fill="#64748b"/><text x="164" y="27.5" text-anchor="middle" font-size="8" font-weight="700" fill="#64748b">沿床头↔床尾走</text><path d="M 164 48 L 164 66" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red-E2)"/><ellipse cx="164" cy="84" rx="11" ry="13" fill="#1e3a5f" fill-opacity="0.88"/><circle cx="164" cy="70" r="5" fill="#1e3a5f"/><text x="164" y="106" text-anchor="middle" font-size="8" font-weight="700" fill="#dc2626">纵深蜷缩静 8s</text><text x="220" y="62" text-anchor="middle" font-size="8.2" font-weight="600" fill="#dc2626">沿镜头纵深方向</text><text x="220" y="74" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">1s 缩身倒地</text></svg>
+                  </div>
+                  <p class="card-script">在右侧软垫区沿床头↔床尾纵深方向走 6s → 1s 内缩身倒地 → 静止 8s → 爬起 5s → 站稳 3s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">E3</span>
+                      <strong class="card-title">床右侧沿滑坠 / 起床腿软跌落</strong>
+                      <span class="pill-must">必测</span>
+                    </div>
+                    <span class="dur-tag">23s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-E3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-E3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-E3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-E3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-E3" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-E3)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><rect x="114" y="28" width="128" height="74" rx="5" fill="#ccfbf1" fill-opacity="0.72" stroke="#0d9488" stroke-width="1.3"/><text x="178" y="115" text-anchor="middle" font-size="8" font-weight="700" fill="#0f766e">右侧放凉厚软垫区</text><circle cx="90" cy="56" r="5" fill="#94a3b8"/><path d="M 98 56 Q 124 56 140 68" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red-E3)"/><text x="126" y="48" text-anchor="middle" font-size="8.2" font-weight="600" fill="#dc2626">滑坠 1~1.5s</text><circle cx="152" cy="74" r="5.2" fill="#1e3a5f"/><rect x="159" y="69" width="36" height="10" rx="5" fill="#1e3a5f"/><text x="172" y="64" text-anchor="middle" font-size="8" font-weight="700" fill="#dc2626">床边倒地静 8s</text><rect x="134" y="14" width="138" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/><text x="203.0" y="27.200000000000003" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">床右侧坐5s → 滑坠软垫 → 静8s</text></svg>
+                  </div>
+                  <p class="card-script">床右侧沿坐起 5s → 起身瞬间 1~1.5s 滑倒床右侧软垫 → 静止 8s → 爬起或回床 6s → 稳定 3s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">E4</span>
+                      <strong class="card-title">跌倒挣扎 + 第 2 人扶起回床</strong>
+                      
+                    </div>
+                    <span class="dur-tag">26s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-E4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-E4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-E4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-E4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-E4" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-E4)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><rect x="114" y="28" width="128" height="74" rx="5" fill="#ccfbf1" fill-opacity="0.72" stroke="#0d9488" stroke-width="1.3"/><text x="178" y="115" text-anchor="middle" font-size="8" font-weight="700" fill="#0f766e">右侧放凉厚软垫区</text><circle cx="138" cy="72" r="5.2" fill="#1e3a5f"/><rect x="145" y="67" width="36" height="10" rx="5" fill="#1e3a5f"/><text x="158" y="62" text-anchor="middle" font-size="8" font-weight="700" fill="#dc2626">倒地挣扎 8s</text><ellipse cx="224" cy="56" rx="10.5" ry="5.5" fill="#d97706" fill-opacity="0.28" stroke="#d97706" stroke-width="1.3"/><circle cx="224" cy="56" r="5.0" fill="#d97706"/><text x="224" y="45.5" text-anchor="middle" font-size="8" font-weight="700" fill="#d97706">P2 搀扶</text><path d="M 212 60 L 184 68" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr-amb-E4)"/><path d="M 142 60 Q 116 44 88 52" fill="none" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arr-E4)"/><rect x="134" y="14" width="138" height="20" rx="4" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/><text x="203.0" y="27.200000000000003" text-anchor="middle" font-size="8.2" font-weight="600" fill="#991b1b">倒地挣扎8s → P2扶回床躺12s</text></svg>
+                  </div>
+                  <p class="card-script">右侧走动 5s → 1s 内倒地 → 倒地微动挣扎 8s → 第 2 人入场搀扶回床躺下 12s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>2 组双人各 2 次 = 4 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+              </div>
+            </section>
+            
+
+            <section class="group-section">
+              <h3 class="group-title">F 组：类跌倒日常动作（18 条 · 4.9 分钟，床右侧活动区）</h3>
+              <div class="card-grid">
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">F1</span>
+                      <strong class="card-title">快速弯腰捡拖鞋 / 捡物</strong>
+                      
+                    </div>
+                    <span class="dur-tag">12s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-F1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-F1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-F1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-F1" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-F1" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-F1)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><ellipse cx="168" cy="56" rx="10.5" ry="5.5" fill="#1e3a5f" fill-opacity="0.28" stroke="#1e3a5f" stroke-width="1.3"/><circle cx="168" cy="56" r="5.0" fill="#1e3a5f"/><text x="168" y="45.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">快弯摸地 1.5s</text><rect x="184" y="62" width="10" height="5" rx="1.5" fill="#f59e0b"/><path d="M 176 58 L 185 63" stroke="#0f766e" stroke-width="2"/><rect x="126" y="82" width="142" height="30" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="197.0" y="94.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">床右侧站 5s → 快弯捡拖鞋 1.5s</text><text x="197.0" y="106.0" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">→ 立刻直身站稳 5s</text></svg>
+                  </div>
+                  <p class="card-script">床右侧站立 5s → 快速弯腰摸地捡物 1.5s → 立刻直身站稳 5s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">F2</span>
+                      <strong class="card-title">持续下蹲（系鞋带 / 拿矮柜）</strong>
+                      
+                    </div>
+                    <span class="dur-tag">18s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-F2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-F2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-F2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-F2" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-F2" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-F2)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="176" cy="56" r="8" fill="#1e3a5f" fill-opacity="0.22" stroke="#1e3a5f" stroke-width="1.5" stroke-dasharray="2 2"/><circle cx="176" cy="56" r="5" fill="#1e3a5f"/><text x="176" y="41" text-anchor="middle" font-size="8.2" font-weight="600" fill="#0f766e">原地持续下蹲 8s</text><rect x="126" y="78" width="142" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="197.0" y="91.44" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">站 5s → 下蹲系鞋带静止 8s</text><text x="197.0" y="103.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">→ 起身 5s（臀部不着地）</text></svg>
+                  </div>
+                  <p class="card-script">床右侧站立 5s → 下蹲保持静止 8s → 自然起身站稳 5s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 2 次 = 6 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">F3</span>
+                      <strong class="card-title">主动慢坐地板 / 矮凳休息</strong>
+                      
+                    </div>
+                    <span class="dur-tag">21s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-F3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-F3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-F3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-F3" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-F3" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-F3)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><circle cx="176" cy="56" r="6" fill="#1e3a5f"/><path d="M 176 62 L 194 68 M 176 62 L 194 56" stroke="#1e3a5f" stroke-width="2.8" stroke-linecap="round"/><text x="182" y="42" text-anchor="middle" font-size="8.2" font-weight="600" fill="#0f766e">缓慢受控坐地板/矮凳</text><rect x="126" y="78" width="142" height="32" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="197.0" y="91.44" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">站 5s → 慢坐下 4s → 坐稳 8s</text><text x="197.0" y="103.6" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">→ 缓慢起身 4s</text></svg>
+                  </div>
+                  <p class="card-script">床右侧站立 5s → 受控缓慢坐下 4s → 坐稳 8s → 缓慢起身 4s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 1 次 = 3 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+                <article class="action-card">
+                  <div class="card-head">
+                    <div class="card-head-left">
+                      <span class="chk-box"></span>
+                      <span class="code-badge">F4</span>
+                      <strong class="card-title">穿厚衣背对镜头弯腰整理床</strong>
+                      
+                    </div>
+                    <span class="dur-tag">16s</span>
+                  </div>
+                  <div class="svg-wrap">
+                    <svg viewBox="0 0 280 124">
+<defs>
+  <marker id="arr-F4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#0f766e"/>
+  </marker>
+  <marker id="arr-red-F4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#dc2626"/>
+  </marker>
+  <marker id="arr-amb-F4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M 1 1 L 9 5 L 1 9 z" fill="#d97706"/>
+  </marker>
+  <linearGradient id="heatGrad-F4" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#f97316" stop-opacity="0.58"/>
+    <stop offset="100%" stop-color="#f97316" stop-opacity="0.12"/>
+  </linearGradient>
+  <linearGradient id="fovGrad-F4" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.02"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="280" height="124" rx="6" fill="#f8fafc"/><rect x="6" y="4" width="114" height="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.8"/><rect x="120" y="4" width="154" height="6" fill="#64748b" stroke="#475569" stroke-width="0.8"/><rect x="6" y="12" width="22" height="104" rx="2" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="1"/><text x="17" y="66" text-anchor="middle" font-size="7.5" fill="#94a3b8" transform="rotate(-90 17 66)">展柜/勿用</text><rect x="38" y="11" width="56" height="94" rx="4" fill="#eef2f6" stroke="#64748b" stroke-width="1.4"/><rect x="38" y="11" width="56" height="5" rx="1.5" fill="#94a3b8"/><rect x="46" y="19" width="40" height="12" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/><text x="66" y="116" text-anchor="middle" font-size="7.8" font-weight="600" fill="#64748b">80cm 护理床</text><polygon points="126,13 36,112 248,118" fill="url(#fovGrad-F4)"/><rect x="121" y="8" width="10" height="7" rx="1.5" fill="#0f172a"/><circle cx="126" cy="11.5" r="7.5" fill="none" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="2 1.5"/><ellipse cx="118" cy="60" rx="10.5" ry="5.5" fill="#1e3a5f" fill-opacity="0.28" stroke="#1e3a5f" stroke-width="1.3"/><circle cx="118" cy="60" r="5.0" fill="#1e3a5f"/><text x="118" y="49.5" text-anchor="middle" font-size="8" font-weight="700" fill="#1e3a5f">厚衣背对设备</text><path d="M 110 60 L 82 60" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-F4)"/><rect x="134" y="76" width="134" height="34" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/><text x="201.0" y="90.28" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">站床右侧背对床头镜头</text><text x="201.0" y="103.2" text-anchor="middle" font-size="8.2" font-weight="600" fill="#1e293b">大幅弯腰整理床单 8s → 直身</text></svg>
+                  </div>
+                  <p class="card-script">站床右侧背对床头设备 4s → 大幅弯腰整理床单 8s → 直身 4s。</p>
+                  <div class="card-foot">
+                    <span>次数：<strong>P1/P2/P3 各 1 次 = 3 次</strong></span>
+                    <span class="mini-checks">完成打勾：□ □ □ □ □ □</span>
+                  </div>
+                </article>
+                
+              </div>
+            </section>
+            
+
+    <h2 class="sec-title">四、收尾整理与交接清单</h2>
+    <div class="tree-box">YYYYMMDD_固定款测试数据包\
+├── 01_常规测试采集集\        （放入常规测试人的各条录像文件夹，命名如 E2_fixed_P1_01）
+├── 02_独立留出测试集\        （放入单独指定的独立测试人/批次文件夹，严禁与 01 混放）
+└── 03_纸质记录表拍照\        （把填好的独立《纸质测试记录表》逐页清晰拍照放入）</div>
+    <div class="box">
+      <h4>交接前 4 项自检（全部打勾后拷贝交接）</h4>
+      <ul class="chk-list">
+        <li>每个录像文件夹均已按 <code>{编号}_fixed_{人员}_{序号}</code> 重命名，且内部有 <code>.bin</code> 文件</li>
+        <li><code>01_常规测试采集集</code> 与 <code>02_独立留出测试集</code> 已分开，无同一人/同一段录像重复出现在两边</li>
+        <li>纸质记录表已逐页清晰拍照放入 <code>03_纸质记录表拍照</code>，无反光遮挡</li>
+        <li>小电脑上的废片文件夹已删除，未混入交接包</li>
+      </ul>
+    </div>
+
+    </main>
+</body>
+</html>

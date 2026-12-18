@@ -1,0 +1,19 @@
+# Large thermal binary datasets & local caches (NEVER commit raw .bin frames)
+*.bin
+datasets/train_batches/*/
+datasets/holdout_eval/*/
+!datasets/train_batches/.gitkeep
+!datasets/holdout_eval/.gitkeep
+!datasets/DATASET_REGISTRY.md
+!datasets/annotations/**
+datasets/annotations/*.bin
+
+# Secrets & OS / Python
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,868 @@
+{
+  "generated_at_utc": "2026-12-16T15:33:11.240573+00:00",
+  "stress_suite": {
+    "heuristic": {
+      "all_passed": true,
+      "passed_cases": 11,
+      "total_cases": 11
+    },
+    "ml": {
+      "all_passed": true,
+      "passed_cases": 11,
+      "total_cases": 11
+    }
+  },
+  "dataset_runs": [
+    {
+      "dataset": "ASH01202_20261216_1011_1031",
+      "mount_mode": "top_down",
+      "device_profile": "fixed_dual_modal",
+      "requested_backend": "heuristic",
+      "active_backend": "heuristic",
+      "frame_count": 11297,
+      "median_ms": 4.42,
+      "p95_ms": 6.95,
+      "confirmed_falls_total": 1,
+      "fall_events": [
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 83,
+          "wall_time": "10:11:56",
+          "timestamp_s": 8.5,
+          "detail": "目标 ID#3 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 1.00）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 2996,
+          "wall_time": "10:16:59",
+          "timestamp_s": 311.7,
+          "detail": "目标 ID#38 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3201,
+          "wall_time": "10:17:20",
+          "timestamp_s": 332.5,
+          "detail": "目标 ID#39 出现快速下坠与倒地姿态（下坠评分 0.55，姿态 0.55）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3357,
+          "wall_time": "10:17:35",
+          "timestamp_s": 348.2,
+          "detail": "目标 ID#41 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.83）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4218,
+          "wall_time": "10:19:03",
+          "timestamp_s": 435.3,
+          "detail": "目标 ID#52 出现快速下坠与倒地姿态（下坠评分 0.72，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4328,
+          "wall_time": "10:19:13",
+          "timestamp_s": 446.3,
+          "detail": "目标 ID#54 出现快速下坠与倒地姿态（下坠评分 0.82，姿态 0.86）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4534,
+          "wall_time": "10:19:34",
+          "timestamp_s": 467.1,
+          "detail": "目标 ID#60 出现快速下坠与倒地姿态（下坠评分 0.77，姿态 0.60）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4728,
+          "wall_time": "10:19:54",
+          "timestamp_s": 487.0,
+          "detail": "目标 ID#60 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.66）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4941,
+          "wall_time": "10:20:16",
+          "timestamp_s": 508.5,
+          "detail": "目标 ID#60 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.86）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5122,
+          "wall_time": "10:20:34",
+          "timestamp_s": 526.8,
+          "detail": "目标 ID#61 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.63）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5328,
+          "wall_time": "10:20:55",
+          "timestamp_s": 547.9,
+          "detail": "目标 ID#64 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.59）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5339,
+          "wall_time": "10:20:56",
+          "timestamp_s": 548.9,
+          "detail": "目标 ID#64 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.70）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5625,
+          "wall_time": "10:21:25",
+          "timestamp_s": 577.8,
+          "detail": "目标 ID#71 出现快速下坠与倒地姿态（下坠评分 0.62，姿态 0.82）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6097,
+          "wall_time": "10:22:13",
+          "timestamp_s": 625.6,
+          "detail": "目标 ID#77 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.58）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6117,
+          "wall_time": "10:22:15",
+          "timestamp_s": 627.6,
+          "detail": "目标 ID#77 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.57）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6204,
+          "wall_time": "10:22:23",
+          "timestamp_s": 636.3,
+          "detail": "目标 ID#78 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 1.00）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6980,
+          "wall_time": "10:23:42",
+          "timestamp_s": 714.7,
+          "detail": "目标 ID#102 出现快速下坠与倒地姿态（下坠评分 0.88，姿态 0.63）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7044,
+          "wall_time": "10:23:48",
+          "timestamp_s": 721.2,
+          "detail": "目标 ID#94 出现快速下坠与倒地姿态（下坠评分 0.66，姿态 0.59）"
+        },
+        {
+          "event_type": "FALL_CONFIRMED",
+          "frame_index": 7104,
+          "wall_time": "10:23:55",
+          "timestamp_s": 727.4,
+          "detail": "目标 ID#94 跌倒后在地面滞留 1.7s 未起身（综合置信度 100%，长宽比 0.70→0.45）"
+        },
+        {
+          "event_type": "FALL_RECOVERED",
+          "frame_index": 7144,
+          "wall_time": "10:23:59",
+          "timestamp_s": 731.5,
+          "detail": "目标 ID#94 已回到床区，跌倒状态解除"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7289,
+          "wall_time": "10:24:13",
+          "timestamp_s": 746.3,
+          "detail": "目标 ID#111 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.84）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7405,
+          "wall_time": "10:24:25",
+          "timestamp_s": 758.2,
+          "detail": "目标 ID#111 出现快速下坠与倒地姿态（下坠评分 0.57，姿态 0.90）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7503,
+          "wall_time": "10:24:35",
+          "timestamp_s": 768.2,
+          "detail": "目标 ID#111 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.62）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7555,
+          "wall_time": "10:24:41",
+          "timestamp_s": 773.6,
+          "detail": "目标 ID#115 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8125,
+          "wall_time": "10:25:39",
+          "timestamp_s": 831.5,
+          "detail": "目标 ID#131 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 1.00）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8693,
+          "wall_time": "10:26:36",
+          "timestamp_s": 889.0,
+          "detail": "目标 ID#148 出现快速下坠与倒地姿态（下坠评分 0.57，姿态 1.00）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8822,
+          "wall_time": "10:26:52",
+          "timestamp_s": 902.0,
+          "detail": "目标 ID#150 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.84）"
+        }
+      ],
+      "max_concurrent_persons": 4,
+      "zero_person_frames": 2175,
+      "avg_bed_pixels": 0.0,
+      "bed_occupancy_pct": 65.8,
+      "service_verdict": "VERIFIED_GENUINE",
+      "bedside_care_s": 137.3
+    },
+    {
+      "dataset": "ASH01202_20261216_1011_1031",
+      "mount_mode": "top_down",
+      "device_profile": "fixed_dual_modal",
+      "requested_backend": "ml",
+      "active_backend": "ml",
+      "frame_count": 11297,
+      "median_ms": 11.19,
+      "p95_ms": 14.15,
+      "confirmed_falls_total": 0,
+      "fall_events": [
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 50,
+          "wall_time": "10:11:52",
+          "timestamp_s": 5.3,
+          "detail": "目标 ID#3 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.72）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 63,
+          "wall_time": "10:11:54",
+          "timestamp_s": 6.6,
+          "detail": "目标 ID#3 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.59）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 143,
+          "wall_time": "10:12:02",
+          "timestamp_s": 14.6,
+          "detail": "目标 ID#7 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.75）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 2264,
+          "wall_time": "10:15:44",
+          "timestamp_s": 237.2,
+          "detail": "目标 ID#27 出现快速下坠与倒地姿态（下坠评分 0.72，姿态 0.78）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 2327,
+          "wall_time": "10:15:51",
+          "timestamp_s": 243.6,
+          "detail": "目标 ID#29 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.81）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 2355,
+          "wall_time": "10:15:54",
+          "timestamp_s": 246.5,
+          "detail": "目标 ID#29 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 2966,
+          "wall_time": "10:16:57",
+          "timestamp_s": 308.6,
+          "detail": "目标 ID#37 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.68）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 2984,
+          "wall_time": "10:16:58",
+          "timestamp_s": 310.4,
+          "detail": "目标 ID#37 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 2995,
+          "wall_time": "10:16:59",
+          "timestamp_s": 311.6,
+          "detail": "目标 ID#37 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.60）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3124,
+          "wall_time": "10:17:12",
+          "timestamp_s": 324.7,
+          "detail": "目标 ID#40 出现快速下坠与倒地姿态（下坠评分 0.66，姿态 0.71）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3195,
+          "wall_time": "10:17:19",
+          "timestamp_s": 331.8,
+          "detail": "目标 ID#41 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.71）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3363,
+          "wall_time": "10:17:36",
+          "timestamp_s": 348.8,
+          "detail": "目标 ID#46 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.61）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3368,
+          "wall_time": "10:17:36",
+          "timestamp_s": 349.3,
+          "detail": "目标 ID#46 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.79）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3377,
+          "wall_time": "10:17:37",
+          "timestamp_s": 350.3,
+          "detail": "目标 ID#46 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.79）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3405,
+          "wall_time": "10:17:40",
+          "timestamp_s": 353.0,
+          "detail": "目标 ID#46 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3643,
+          "wall_time": "10:18:04",
+          "timestamp_s": 377.1,
+          "detail": "目标 ID#50 出现快速下坠与倒地姿态（下坠评分 0.60，姿态 0.67）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3675,
+          "wall_time": "10:18:07",
+          "timestamp_s": 380.4,
+          "detail": "目标 ID#50 出现快速下坠与倒地姿态（下坠评分 0.69，姿态 0.77）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3747,
+          "wall_time": "10:18:15",
+          "timestamp_s": 387.7,
+          "detail": "目标 ID#52 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.67）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3852,
+          "wall_time": "10:18:25",
+          "timestamp_s": 398.4,
+          "detail": "目标 ID#52 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.80）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4127,
+          "wall_time": "10:18:53",
+          "timestamp_s": 426.2,
+          "detail": "目标 ID#60 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.66）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4329,
+          "wall_time": "10:19:14",
+          "timestamp_s": 446.5,
+          "detail": "目标 ID#61 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.80）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4348,
+          "wall_time": "10:19:15",
+          "timestamp_s": 448.4,
+          "detail": "目标 ID#61 出现快速下坠与倒地姿态（下坠评分 0.51，姿态 0.69）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4479,
+          "wall_time": "10:19:29",
+          "timestamp_s": 461.4,
+          "detail": "目标 ID#68 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.70）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4483,
+          "wall_time": "10:19:29",
+          "timestamp_s": 461.9,
+          "detail": "目标 ID#68 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.66）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4491,
+          "wall_time": "10:19:30",
+          "timestamp_s": 462.6,
+          "detail": "目标 ID#69 出现快速下坠与倒地姿态（下坠评分 0.67，姿态 0.80）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4508,
+          "wall_time": "10:19:31",
+          "timestamp_s": 464.4,
+          "detail": "目标 ID#68 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.66）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4524,
+          "wall_time": "10:19:33",
+          "timestamp_s": 466.1,
+          "detail": "目标 ID#68 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.80）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4530,
+          "wall_time": "10:19:34",
+          "timestamp_s": 466.7,
+          "detail": "目标 ID#70 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.69）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4550,
+          "wall_time": "10:19:36",
+          "timestamp_s": 468.7,
+          "detail": "目标 ID#70 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.78）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 4557,
+          "wall_time": "10:19:37",
+          "timestamp_s": 469.4,
+          "detail": "目标 ID#70 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.74）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5040,
+          "wall_time": "10:20:26",
+          "timestamp_s": 518.5,
+          "detail": "目标 ID#76 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.78）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5125,
+          "wall_time": "10:20:34",
+          "timestamp_s": 527.1,
+          "detail": "目标 ID#80 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5219,
+          "wall_time": "10:20:44",
+          "timestamp_s": 536.7,
+          "detail": "目标 ID#83 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.70）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5242,
+          "wall_time": "10:20:46",
+          "timestamp_s": 539.1,
+          "detail": "目标 ID#83 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.77）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5629,
+          "wall_time": "10:21:25",
+          "timestamp_s": 578.3,
+          "detail": "目标 ID#85 出现快速下坠与倒地姿态（下坠评分 0.59，姿态 0.78）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 5910,
+          "wall_time": "10:21:56",
+          "timestamp_s": 606.6,
+          "detail": "目标 ID#90 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.75）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6061,
+          "wall_time": "10:22:09",
+          "timestamp_s": 622.0,
+          "detail": "目标 ID#90 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.68）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6071,
+          "wall_time": "10:22:10",
+          "timestamp_s": 623.1,
+          "detail": "目标 ID#90 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.77）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6077,
+          "wall_time": "10:22:11",
+          "timestamp_s": 623.7,
+          "detail": "目标 ID#90 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.78）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6082,
+          "wall_time": "10:22:11",
+          "timestamp_s": 624.1,
+          "detail": "目标 ID#90 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.56）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6220,
+          "wall_time": "10:22:25",
+          "timestamp_s": 637.9,
+          "detail": "目标 ID#94 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.61）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6228,
+          "wall_time": "10:22:26",
+          "timestamp_s": 638.7,
+          "detail": "目标 ID#94 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.76）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 6705,
+          "wall_time": "10:23:14",
+          "timestamp_s": 687.0,
+          "detail": "目标 ID#108 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.86）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7032,
+          "wall_time": "10:23:47",
+          "timestamp_s": 720.0,
+          "detail": "目标 ID#112 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.75）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7039,
+          "wall_time": "10:23:48",
+          "timestamp_s": 720.8,
+          "detail": "目标 ID#112 出现快速下坠与倒地姿态（下坠评分 0.68，姿态 0.64）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7042,
+          "wall_time": "10:23:48",
+          "timestamp_s": 721.0,
+          "detail": "目标 ID#112 出现快速下坠与倒地姿态（下坠评分 0.61，姿态 0.80）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7123,
+          "wall_time": "10:23:56",
+          "timestamp_s": 729.4,
+          "detail": "目标 ID#112 出现快速下坠与倒地姿态（下坠评分 0.53，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7286,
+          "wall_time": "10:24:13",
+          "timestamp_s": 746.0,
+          "detail": "目标 ID#121 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7404,
+          "wall_time": "10:24:25",
+          "timestamp_s": 758.0,
+          "detail": "目标 ID#124 出现快速下坠与倒地姿态（下坠评分 0.54，姿态 0.71）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7419,
+          "wall_time": "10:24:27",
+          "timestamp_s": 759.7,
+          "detail": "目标 ID#124 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.56）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7434,
+          "wall_time": "10:24:28",
+          "timestamp_s": 761.2,
+          "detail": "目标 ID#124 出现快速下坠与倒地姿态（下坠评分 0.58，姿态 0.71）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7553,
+          "wall_time": "10:24:40",
+          "timestamp_s": 773.3,
+          "detail": "目标 ID#120 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.71）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 7815,
+          "wall_time": "10:25:07",
+          "timestamp_s": 799.7,
+          "detail": "目标 ID#128 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.78）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8292,
+          "wall_time": "10:25:55",
+          "timestamp_s": 848.3,
+          "detail": "目标 ID#140 出现快速下坠与倒地姿态（下坠评分 0.56，姿态 0.67）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8294,
+          "wall_time": "10:25:56",
+          "timestamp_s": 848.6,
+          "detail": "目标 ID#140 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.71）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8503,
+          "wall_time": "10:26:17",
+          "timestamp_s": 869.8,
+          "detail": "目标 ID#142 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.65）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8585,
+          "wall_time": "10:26:25",
+          "timestamp_s": 878.0,
+          "detail": "目标 ID#142 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.64）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8604,
+          "wall_time": "10:26:27",
+          "timestamp_s": 879.9,
+          "detail": "目标 ID#142 出现快速下坠与倒地姿态（下坠评分 0.72，姿态 0.70）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 8710,
+          "wall_time": "10:26:38",
+          "timestamp_s": 890.7,
+          "detail": "目标 ID#146 出现快速下坠与倒地姿态（下坠评分 0.73，姿态 0.64）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9001,
+          "wall_time": "10:27:07",
+          "timestamp_s": 920.0,
+          "detail": "目标 ID#156 出现快速下坠与倒地姿态（下坠评分 0.70，姿态 0.61）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9029,
+          "wall_time": "10:27:10",
+          "timestamp_s": 922.8,
+          "detail": "目标 ID#156 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.80）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9497,
+          "wall_time": "10:27:58",
+          "timestamp_s": 970.4,
+          "detail": "目标 ID#175 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.70）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9544,
+          "wall_time": "10:28:02",
+          "timestamp_s": 975.1,
+          "detail": "目标 ID#175 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.78）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9593,
+          "wall_time": "10:28:07",
+          "timestamp_s": 980.0,
+          "detail": "目标 ID#179 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.68）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9601,
+          "wall_time": "10:28:08",
+          "timestamp_s": 980.8,
+          "detail": "目标 ID#179 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.74）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9606,
+          "wall_time": "10:28:08",
+          "timestamp_s": 981.3,
+          "detail": "目标 ID#179 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.74）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 9630,
+          "wall_time": "10:28:11",
+          "timestamp_s": 983.7,
+          "detail": "目标 ID#179 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.67）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 10184,
+          "wall_time": "10:29:07",
+          "timestamp_s": 1039.6,
+          "detail": "目标 ID#180 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.77）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 10409,
+          "wall_time": "10:29:30",
+          "timestamp_s": 1062.7,
+          "detail": "目标 ID#183 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.74）"
+        },
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 10422,
+          "wall_time": "10:29:31",
+          "timestamp_s": 1064.1,
+          "detail": "目标 ID#183 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.71）"
+        }
+      ],
+      "max_concurrent_persons": 5,
+      "zero_person_frames": 2051,
+      "avg_bed_pixels": 4025.5,
+      "bed_occupancy_pct": 62.7,
+      "service_verdict": "VERIFIED_GENUINE",
+      "bedside_care_s": 55.7
+    },
+    {
+      "dataset": "ASH01202_20261216_135110",
+      "mount_mode": "side_angled",
+      "device_profile": "fixed_dual_modal",
+      "requested_backend": "heuristic",
+      "active_backend": "heuristic",
+      "frame_count": 581,
+      "median_ms": 4.38,
+      "p95_ms": 7.0,
+      "confirmed_falls_total": 0,
+      "fall_events": [],
+      "max_concurrent_persons": 2,
+      "zero_person_frames": 2,
+      "avg_bed_pixels": 0.0,
+      "bed_occupancy_pct": 98.9,
+      "service_verdict": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+      "bedside_care_s": 0.9
+    },
+    {
+      "dataset": "ASH01202_20261216_135110",
+      "mount_mode": "side_angled",
+      "device_profile": "fixed_dual_modal",
+      "requested_backend": "ml",
+      "active_backend": "ml",
+      "frame_count": 581,
+      "median_ms": 10.98,
+      "p95_ms": 13.73,
+      "confirmed_falls_total": 0,
+      "fall_events": [],
+      "max_concurrent_persons": 2,
+      "zero_person_frames": 2,
+      "avg_bed_pixels": 4851.9,
+      "bed_occupancy_pct": 98.9,
+      "service_verdict": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+      "bedside_care_s": 0.9
+    },
+    {
+      "dataset": "ASH01202_20261216_135110",
+      "mount_mode": "side_angled",
+      "device_profile": "portable_ir_service",
+      "requested_backend": "ml",
+      "active_backend": "ml",
+      "frame_count": 581,
+      "median_ms": 10.12,
+      "p95_ms": 12.84,
+      "confirmed_falls_total": 0,
+      "fall_events": [],
+      "max_concurrent_persons": 2,
+      "zero_person_frames": 2,
+      "avg_bed_pixels": 5357.3,
+      "bed_occupancy_pct": 0.0,
+      "service_verdict": "SUSPECT_FAKE_SERVICE_SHORT_VISIT",
+      "bedside_care_s": 8.7
+    },
+    {
+      "dataset": "ASH01202_20261216_135208",
+      "mount_mode": "side_angled",
+      "device_profile": "fixed_dual_modal",
+      "requested_backend": "heuristic",
+      "active_backend": "heuristic",
+      "frame_count": 4281,
+      "median_ms": 4.24,
+      "p95_ms": 6.52,
+      "confirmed_falls_total": 1,
+      "fall_events": [
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3592,
+          "wall_time": "13:58:06",
+          "timestamp_s": 364.7,
+          "detail": "目标 ID#25 出现快速下坠与倒地姿态（下坠评分 1.00，姿态 0.71）"
+        },
+        {
+          "event_type": "FALL_CONFIRMED",
+          "frame_index": 3632,
+          "wall_time": "13:58:10",
+          "timestamp_s": 368.7,
+          "detail": "目标 ID#25 跌倒后在地面滞留 2.1s 未起身（综合置信度 95%，长宽比 0.37→0.73）"
+        },
+        {
+          "event_type": "FALL_RECOVERED",
+          "frame_index": 3742,
+          "wall_time": "13:58:21",
+          "timestamp_s": 380.0,
+          "detail": "目标 ID#25 已连续直立恢复 2.0s"
+        }
+      ],
+      "max_concurrent_persons": 2,
+      "zero_person_frames": 714,
+      "avg_bed_pixels": 0.0,
+      "bed_occupancy_pct": 69.1,
+      "service_verdict": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+      "bedside_care_s": 0.0
+    },
+    {
+      "dataset": "ASH01202_20261216_135208",
+      "mount_mode": "side_angled",
+      "device_profile": "fixed_dual_modal",
+      "requested_backend": "ml",
+      "active_backend": "ml",
+      "frame_count": 4281,
+      "median_ms": 10.82,
+      "p95_ms": 13.48,
+      "confirmed_falls_total": 1,
+      "fall_events": [
+        {
+          "event_type": "FALL_SUSPECTED",
+          "frame_index": 3592,
+          "wall_time": "13:58:06",
+          "timestamp_s": 364.7,
+          "detail": "目标 ID#35 出现快速下坠与倒地姿态（下坠评分 0.75，姿态 0.87）"
+        },
+        {
+          "event_type": "FALL_CONFIRMED",
+          "frame_index": 3637,
+          "wall_time": "13:58:11",
+          "timestamp_s": 369.2,
+          "detail": "目标 ID#35 跌倒后在地面滞留 2.1s 未起身（综合置信度 81%，长宽比 0.38→0.72）"
+        },
+        {
+          "event_type": "FALL_RECOVERED",
+          "frame_index": 3742,
+          "wall_time": "13:58:21",
+          "timestamp_s": 380.0,
+          "detail": "目标 ID#35 已连续直立恢复 2.0s"
+        }
+      ],
+      "max_concurrent_persons": 3,
+      "zero_person_frames": 567,
+      "avg_bed_pixels": 5571.9,
+      "bed_occupancy_pct": 67.7,
+      "service_verdict": "SUSPECT_FAKE_SERVICE_NO_CAREGIVER",
+      "bedside_care_s": 0.0
+    }
+  ]
+}

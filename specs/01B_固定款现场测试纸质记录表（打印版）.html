@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>固定款现场测试纸质记录表（打印版）</title>
+  <style>
+    @page { size: A4 portrait; margin: 10mm 10mm 10mm 10mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; background: #e2e8f0; color: #0f172a;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px; line-height: 1.45;
+    }
+    .toolbar {
+      position: sticky; top: 0; z-index: 20; background: #0f172a; color: #f8fafc;
+      padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+    }
+    .toolbar-title { font-weight: 700; font-size: 14px; }
+    .btn-print {
+      background: #0ea5e9; color: #ffffff; border: none; border-radius: 6px;
+      padding: 7px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .btn-print:hover { background: #0284c7; }
+    .page-sheet {
+      max-width: 820px; margin: 18px auto 30px; background: #ffffff;
+      padding: 20px 24px 22px; border-radius: 8px; box-shadow: 0 4px 18px rgba(15, 23, 42, 0.10);
+    }
+    .sheet-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      border-bottom: 2px solid #0f172a; padding-bottom: 8px; margin-bottom: 10px;
+    }
+    .sheet-head h1 { margin: 0; font-size: 18px; color: #0f172a; }
+    .page-no { font-size: 12px; color: #334155; font-weight: 600; }
+    table.rec-table { width: 100%; border-collapse: collapse; margin-bottom: 10px; font-size: 11.5px; }
+    table.rec-table th, table.rec-table td { border: 1px solid #334155; padding: 5px 6px; vertical-align: middle; }
+    table.rec-table th { background: #f1f5f9; font-weight: 700; color: #0f172a; text-align: center; }
+    table.info-table tbody tr { height: 26px; }
+    table.log-table tbody tr { height: 29px; }
+    .tc { text-align: center; }
+    .code-key {
+      font-size: 11.3px; background: #f8fafc; border: 1px solid #94a3b8;
+      border-radius: 5px; padding: 6px 10px; margin-bottom: 10px;
+    }
+    .code-key code {
+      font-weight: 700; background: #e2e8f0; padding: 0 4px; border-radius: 3px;
+    }
+    .sign-bar {
+      display: flex; justify-content: space-between; font-size: 12px; color: #1e293b;
+      margin-top: 8px; padding-top: 6px;
+    }
+    @media print {
+      body { background: #ffffff; font-size: 11.5px; }
+      .toolbar { display: none !important; }
+      .page-sheet { max-width: 100%; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-title">固定款现场测试纸质记录表（独立打印版 · 每页 22 条，可按需多印）</div>
+    <button class="btn-print" onclick="window.print()">打印本记录表 / 导出 PDF</button>
+  </div>
+
+  <main class="page-sheet">
+    <header class="sheet-head">
+      <h1>固定款现场测试纸质记录表</h1>
+      <div class="page-no">第 ______ 页 / 共 ______ 页</div>
+    </header>
+
+    <table class="rec-table info-table">
+      <tbody>
+        <tr>
+          <th style="width:16%;">测试日期</th>
+          <td style="width:34%;">2026 年 ____ 月 ____ 日</td>
+          <th style="width:16%;">测试设备号</th>
+          <td style="width:34%;">__________________（如 ASH01202）</td>
+        </tr>
+        <tr>
+          <th>机位 / 床宽</th>
+          <td>□ 床头右侧标准位（床宽 80 cm） □ 其他：______</td>
+          <th>室温 / 空调</th>
+          <td>____ °C　□ 关空调　□ 开空调</td>
+        </tr>
+        <tr>
+          <th>人员编号对照</th>
+          <td colspan="3">P1：________（衣着：________）　P2：________（衣着：________）　P3：________（衣着：________）</td>
+        </tr>
+        <tr>
+          <th>留出集指定</th>
+          <td colspan="3">□ 全部 P3 录像放 02_独立留出测试集　　□ 其他指定：____________________________（严禁与 01 混放）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="code-key">
+      <strong>电视画面异常代码（填数字）：</strong>
+      <code>0</code> 正常　<code>1</code> 余温变人　<code>2</code> 1人拆成2人　<code>3</code> 2人粘成1人　<code>4</code> 跌倒误报　<code>5</code> 跌倒漏报　<code>6</code> 漏检人　<code>7</code> 其他（写备注）
+    </div>
+
+    <table class="rec-table log-table">
+      <thead>
+        <tr>
+          <th style="width:5%;">序号</th>
+          <th style="width:8%;">编号</th>
+          <th style="width:24%;">文件夹名（如 E2_fixed_P1_01）</th>
+          <th style="width:11%;">开始时间</th>
+          <th style="width:13%;">归属文件夹</th>
+          <th style="width:11%;">异常代码</th>
+          <th style="width:28%;">现象备注 / 是否重录</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="tc">1</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">2</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">3</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">4</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">5</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">6</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">7</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">8</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">9</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">10</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">11</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">12</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">13</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">14</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">15</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">16</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">17</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">18</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">19</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">20</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">21</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+        <tr><td class="tc">22</td><td></td><td></td><td class="tc">__:__</td><td class="tc">□01 □02</td><td class="tc"></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <div class="sign-bar">
+      <span>记录人：____________________</span>
+      <span>复核人：____________________</span>
+      <span>交接日期：2026 年 ____ 月 ____ 日</span>
+    </div>
+  </main>
+</body>
+</html>
