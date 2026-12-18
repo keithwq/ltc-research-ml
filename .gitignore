@@ -5,8 +5,11 @@ datasets/holdout_eval/*/
 !datasets/train_batches/.gitkeep
 !datasets/holdout_eval/.gitkeep
 !datasets/DATASET_REGISTRY.md
+!datasets/dataset_configs.json
 !datasets/annotations/**
 datasets/annotations/*.bin
+datasets/annotations/**/*.npz
+*.npz
 
 # Secrets & OS / Python
 .env

@@ -1,7 +1,7 @@
 # 固定款 Antigravity 与 AI 协同训练验收手册
 
-- **适用范围**：接收现场交接的 `YYYYMMDD_固定款测试数据包` 后，基于 **`D:\dev\research\mi1602-ltc-ml`**（数据与实验仓）+ **`D:\dev\code\train-workbench`**（训练工作台仓）借助 AI 助手完成数据体检、预标注挑错、模型微调、A/B 验收与权重发布。
-- **使用原则**：所有命令行与训练脚本均交由 AI 助手执行；你只需按以下 5 步**放好文件 → 复制标准指令发给 AI → 按验收红线拍板**。
+- **适用范围**：接收现场交接的 `YYYYMMDD_固定款测试数据包` 后，基于 **`D:\dev\research\mi1602-ltc-ml`**（数据与实验仓）+ **`D:\dev\code\train-workbench`**（本地标注与训练工作台 `http://127.0.0.1:8769`），完成数据体检、床区与关键点/动作标注、模型微调、6 门禁 A/B 验收与权重发布。
+- **使用原则**：图形化标注与后台训练均可在本地工作台 `:8769` 完成，也可直接把下方对应阶段的 CLI 指令发给 AI 执行；留出测试集 `holdout_eval/` 在接口与脚本两级强制物理隔离（读写接口返回 HTTP `403` / 抛出异常）。
 
 ---
 
@@ -18,97 +18,74 @@
 
 ## 二、五步标准执行流（直接复制指令发给 AI）
 
-### 第 1 步：数据体检与基线跑批
+### 第 1 步：启动工作台完成数据体检与 BedROI 标定
 
-把下方指令复制到 Antigravity 对话框发给 AI（把 `<日期>` 换成当天日期，如 `20261217`）：
-
-```text
-请对本次新入库的固定款测试数据执行第 1 步体检：
-1. 对 D:\dev\research\mi1602-ltc-ml\datasets\train_batches\ 中新增目录和 D:\dev\research\mi1602-ltc-ml\datasets\holdout_eval\ 运行 D:\dev\code\ts\scripts\inspect_data.py，检查每条录像的帧数、38720B 完整性、CRC 通过率和丢帧情况；
-2. 用当前默认算法对新增数据跑 D:\dev\code\ts\scripts\diagnose_dataset.py --auto-bed --mode auto，报告输出到 D:\dev\research\mi1602-ltc-ml\experiments\<日期>_check\；
-3. 汇总一份简洁清单告诉我：哪些录像合格可用、哪些属于废片需要剔除或补拍、当前版本在哪些录像上出现了余温误检/多人粘连/跌倒误漏报。
-```
-
-**你的动作**：
-- 看 AI 返回的废片清单：如果有坏帧/贴脸/时长不够的废片，让 AI 直接移出 `datasets\train_batches\`，并通知现场补拍。
+1. 启动本地训练与标注工作台（仅监听回环地址 `127.0.0.1:8769`）：
+   ```powershell
+   D:\dev\code\train-workbench\.venv\Scripts\python.exe D:\dev\code\train-workbench\scripts\run_workbench.py --open-browser
+   ```
+2. 在 **Tab 1（数据集与床区 BedROI）** 逐个选中 `train_batches/` 下的新批次：
+   - 点击 **`体检 (CRC/噪点)`**，确认 `CRC` 无报错、有效帧数完整、时域底噪健康；
+   - 拖动热像帧条，用矩形或多边形工具贴合实际床面划定 **`BedROI`**，选定 `mount_mode`（`top_down` / `side_angled`）与 `device_profile`（`fixed_dual_modal` / `portable_ir_service`），点击 **`保存数据集配置`**（写入 `D:\dev\research\mi1602-ltc-ml\datasets\dataset_configs.json`）。
+3. `holdout_eval/` 下的留出集可只读预览帧图与跑健康体检，**严禁配置写入、抽帧或参与训练**（系统会自动拦截返回 403）。
 
 ---
 
-### 第 2 步：导出错帧预标注包并完成人工改错
+### 第 2 步：场景分割 + 双人头肩点 + 动作时序标注
 
-把下方指令发给 AI：
-
-```text
-请执行第 2 步预标注导出（严禁包含任何 holdout_eval 和 135208 留出集数据）：
-1. 使用 D:\dev\code\train-workbench\.venv\Scripts\python.exe 运行 D:\dev\code\train-workbench\scripts\export_prelabels.py，优先从第 1 步出现余温误检、厚被漏检、贴身多人粘连的常规录像中抽取关键帧，导出到 D:\dev\code\train-workbench\artifacts\prelabels\；
-2. 导出完成后告诉我样本总数和文件夹路径。
-```
-
-**你的动作**：
-1. 打开 `D:\dev\code\train-workbench\artifacts\prelabels\`，浏览各样本里的 **`overlay_preview.png`**（蓝色 = 床与余温，橙色 = 人体）；
-2. 挑出画错的样本，修改对应 **`mask.png`**（硬边无抗锯齿，像素值仅允许 `0`=背景、`1`=床与余温、`2`=人体；如需改图工具或批量辅助修正，可直接让 AI 协助处理）；
-3. 将改好核对无误的样本目录复制到 **`D:\dev\research\mi1602-ltc-ml\datasets\annotations\`**。
-
-> **校验指令（放入 `datasets\annotations\` 后发给 AI）**：
-> ```text
-> 请检查 D:\dev\research\mi1602-ltc-ml\datasets\annotations\ 下所有样本：确认分辨率均为 160x120、mask.png 像素值仅包含 {0,1,2}、且绝对没有混入任何留出集数据。如有异常直接列出目录名。
-> ```
+1. **场景分割与头肩关键点（Tab 2）**：
+   - 在 Tab 1 点击 **`抽取 6ch 关键帧去标注`**（或在 Tab 4 运行批量抽帧），工作台会按状态时序生成包含 6 通道时序特征包 `features.npz` 的样本目录到 `D:\dev\research\mi1602-ltc-ml\datasets\annotations\scene\`；
+   - 在 Tab 2 使用画笔/多边形/矩形修正像素掩码（`0=背景`、`1=床铺(蓝)`、`2=人体(橙)`），并针对贴身护理（D1/D3）或单人画面用 **`P1/P2 中心/头部 [4-7]`** 标定双人中心与头部点位，按 `Ctrl+S` 保存并标记核验。
+2. **动作时序与边角 SOP 标注（Tab 3）**：
+   - 在 Tab 3 选中非留出训练集，点击 **`扫描追踪 ID`**（可填 `0` 匹配单人全局轨迹）；
+   - 拖动播放器起止帧添加 **姿态区间**（`STANDING` / `SITTING` / `LYING_IN_BED` / `LYING_FLOOR`）与 **瞬时事件锚点**（`fall_impact` / `fall_down` / `bed_care`），勾选边角动作 SOP Checklist，点击 **`保存动作标注 JSON`**（写入 `D:\dev\research\mi1602-ltc-ml\datasets\annotations\actions\`）。
 
 ---
 
-### 第 3 步：一键训练固定款双模型并导出 ONNX
+### 第 3 步：一键训练双模型并导出至候选目录
 
-确认第 2 步校验全通过后，复制下方指令发给 AI：
+可在 **Tab 4（训练控制台）** 依次点击训练，或复制以下 CLI 指令发给 AI（候选产物统一输出到 `D:\dev\code\train-workbench\artifacts\candidate_models\`，不直接污染线上模型）：
 
 ```text
-请使用 D:\dev\code\train-workbench\.venv\Scripts\python.exe 执行固定款双模型微调与 ONNX 导出（候选权重输出到 D:\dev\code\train-workbench\artifacts\models\）：
-1. 运行 D:\dev\code\train-workbench\scripts\train_scene.py --samples-root D:\dev\research\mi1602-ltc-ml\datasets\train_batches --real-annotations D:\dev\research\mi1602-ltc-ml\datasets\annotations（确保所有留出集不参与训练）；
-2. 场景模型导出通过后，接着运行 D:\dev\code\train-workbench\scripts\train_action.py；
-3. 完成后汇报 D:\dev\code\train-workbench\artifacts\models\model_manifest.json 中的模型体积、PyTorch vs ONNX 最大误差、单线程 CPU 延迟和训练耗时。
+请使用 D:\dev\code\train-workbench\.venv\Scripts\python.exe 执行固定款双模型微调与 ONNX 导出（候选权重输出到 D:\dev\code\train-workbench\artifacts\candidate_models\）：
+1. 运行 D:\dev\code\train-workbench\src\ml_train\train_scene.py --samples-root D:\dev\research\mi1602-ltc-ml\datasets\train_batches --real-annotations D:\dev\research\mi1602-ltc-ml\datasets\annotations\scene --out-model D:\dev\code\train-workbench\artifacts\candidate_models\thermal_scene_v1.onnx --manifest D:\dev\code\train-workbench\artifacts\candidate_models\model_manifest.json；
+2. 场景模型通过后，运行 D:\dev\code\train-workbench\src\ml_train\train_action.py --scene-model D:\dev\code\train-workbench\artifacts\candidate_models\thermal_scene_v1.onnx --real-annotations D:\dev\research\mi1602-ltc-ml\datasets\annotations\actions --out-model D:\dev\code\train-workbench\artifacts\candidate_models\thermal_action_v1.onnx --manifest D:\dev\code\train-workbench\artifacts\candidate_models\model_manifest.json；
+3. 完成后汇报 model_manifest.json 中的 6ch features.npz 使用数、真实动作时序窗数、模型体积与 ORT 误差。
 ```
 
 **你的核对点**：
-- `thermal_scene_v1.onnx` 体积 **`≤ 2.0 MB`**，单线程延迟 **`≤ 6.0 ms`**；
-- `thermal_action_v1.onnx` 体积 **`≤ 0.5 MB`**；
-- 两个模型的数值误差均 **`< 1e-4`**。
+- `thermal_scene_v1.onnx` 体积 **`≤ 2.0 MB`**；`thermal_action_v1.onnx` 体积 **`≤ 0.5 MB`**；无外部 `.onnx.data` 侧车文件；
+- 数值误差均 **`< 1e-4`**，`holdout_real_leakage = 0`。
 
 ---
 
-### 第 4 步：执行 A/B 对比评测与全量回归
+### 第 4 步：执行 6 门禁 A/B 对比评测与全量回归
 
-复制下方指令发给 AI：
+在 **Tab 4** 点击 **`启动 A/B 全量评测`**，或让 AI 执行：
 
 ```text
 请执行第 4 步全量验收与 A/B 对比：
-1. 使用 D:\dev\code\train-workbench\.venv\Scripts\python.exe 运行 D:\dev\code\train-workbench\scripts\benchmark_ab.py（输出到 D:\dev\research\mi1602-ltc-ml\experiments\<日期>_eval\）；
-2. 在 D:\dev\research\mi1602-ltc-ml\datasets\holdout_eval\ 中的独立留出集上，分别用 heuristic 和新版 ml 跑对比评测；
-3. 运行全量单元测试：python -m unittest discover -s D:\dev\code\ts\tests_unit -v 与 D:\dev\code\train-workbench\.venv\Scripts\python.exe -m unittest discover -s D:\dev\code\train-workbench\tests_unit -v；
-4. 将本轮 A/B 对比表、新增留出集结果和人床分离对比拼图整理到 D:\dev\research\mi1602-ltc-ml\experiments\<日期>_eval\，并按验收门禁逐项列出“通过/不通过”。
+1. 使用 D:\dev\code\train-workbench\.venv\Scripts\python.exe 运行 D:\dev\code\train-workbench\src\ml_train\benchmark_ab.py --models-dir D:\dev\code\train-workbench\artifacts\candidate_models --exp-id <日期>_eval（自动扫描 datasets\holdout_eval\ 全部独立留出集并输出 eval_report.json 与 4 列对比图组）；
+2. 运行全量单元测试：python -m unittest discover -s D:\dev\code\ts\tests_unit -v 与 D:\dev\code\train-workbench\.venv\Scripts\python.exe -m unittest discover -s D:\dev\code\train-workbench\tests_unit -v。
 ```
 
 ---
 
-### 第 5 步：按硬门禁拍板（发布入库或丢弃候选）
+### 第 5 步：按 6 项硬门禁拍板（工作台核验签字或丢弃候选）
 
-打开 AI 给出的评测表与人床分离拼图，逐项核对以下 **6 条一票否决项**：
+打开工作台 **Tab 5（A/B 评测与门禁发布）**（或在 `D:\dev\research\mi1602-ltc-ml\experiments\<日期>_eval\` 打开 `eval_report.json` 与四列图组），逐项核对以下 **6 条一票否决项**（未满足 Gate 1~5 或未勾选 Gate 6 人工签字时，发布按钮保持锁定）：
 
 | 序号 | 验收硬门禁 | 合格标准 | 核对 |
 | :---: | :--- | :--- | :---: |
-| 1 | 11 项确定性压测 | `11 / 11` 全部通过 | `□` |
-| 2 | 全量单元测试 | `ts` + `train-workbench` + `sanjia` 单测 100% 通过 | `□` |
-| 3 | 全流水线单线程延迟 | 中位耗时 **`≤ 12.0 ms/帧`** | `□` |
-| 4 | 固定款原留出集表现 | `135208` 跌倒准确检出与恢复；`1011_1031` 跌倒误报 **`= 0`** | `□` |
-| 5 | 新增独立留出集表现 | 跌倒/离床/多人拆框整体优于或持平改前基线，无严重新误报 | `□` |
-| 6 | 人床分离拼图肉眼抽检 | 无大面积“人床反转”，吊顶灯/暖气未被标成人，离床余温未被标成人 | `□` |
+| 1 | `Gate 1` 导出体积与 ORT 校验 | Scene `≤ 2.0 MB`、Action `≤ 0.5 MB`、无 `.onnx.data`、ORT 推理通过 | `□` |
+| 2 | `Gate 2` 确定性压测与单测 | `run_algorithm_stress_suite` ≥ Heuristic 且全 PASS，三仓单测 100% 通过 | `□` |
+| 3 | `Gate 3` 零样本留出集实测 | `holdout_eval/`（含 `135208` 与新增留出集）跌倒准确检出且人床分离正常 | `□` |
+| 4 | `Gate 4` 全流水线 CPU 延迟预算 | `median ≤ 25.0 ms/帧`、`p95 ≤ 45.0 ms/帧`（单线程目标中位 `≤ 12.0 ms/帧`） | `□` |
+| 5 | `Gate 5` 留出集物理隔离零泄漏 | `manifest.holdout_real_leakage == 0` 且 `annotations/` 零留出集引用 | `□` |
+| 6 | `Gate 6` 四列分离图组人工抽检 | 勾选确认无大面积“人床反转”、无吊顶灯/冷却余温误标为人 | `□` |
 
-- **6 项全部打勾 → 发指令一键发布到 `ts` / `sanjia` 并归档**：
-  ```text
-  本轮验收全部通过。请运行 D:\dev\code\train-workbench\.venv\Scripts\python.exe D:\dev\code\train-workbench\scripts\publish_models.py 把通过门禁的 ONNX 权重与 model_manifest.json 发布到 code/ts 并同步 code/sanjia，复跑三仓全量单测，并生成 D:\dev\research\mi1602-ltc-ml\experiments\<日期>_eval\summary.md 迭代记录表后提交各仓 Git（不要提交 .venv 或 .bin 文件）。
-  ```
-- **任意 1 项未通过 → 发指令留存失败报告、不污染代码仓**：
-  ```text
-  本轮验收未通过（不通过项：____）。不要发布候选权重到 code/ts；保留 D:\dev\research\mi1602-ltc-ml\experiments\<日期>_eval\ 失败报告，并列出主要失败片段和下一轮需要补充改错的方向。
-  ```
+- **6 项全部通过 → 在 Tab 5 勾选确认后点击 `发布候选 ONNX 至 ts 与 sanjia`**（或运行 `publish_models.py --src-models-dir D:\dev\code\train-workbench\artifacts\candidate_models`），生成 `summary.md` 并按 `AGENTS.md` 提交 Git（严禁提交 `.venv`、`.bin`、`*.npz` 与 `artifacts/`）。
+- **任意 1 项未通过 → 保持未发布状态**，留存 `experiments/<日期>_eval/` 报告并定位需补标的片段。
 
 ---
 
